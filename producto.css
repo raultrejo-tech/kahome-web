@@ -1,0 +1,154 @@
+/* ============================================================
+   KAHOME — páginas por producto. Se carga después de styles.css,
+   tracking.css y v2.css; solo agrega lo que la portada no tiene.
+   ============================================================ */
+
+/* ---------- Menú: «Productos» con las tres páginas ---------- */
+
+.nav-group { position: relative; }
+.nav-sub { list-style: none; }
+.nav-sub a.is-page { color: var(--sand-dark); }
+
+@media (min-width: 768px) {
+  .nav-group > a::before {
+    /* flechita junto a «Productos» */
+    content: "";
+    position: absolute;
+    right: -0.85rem; top: 50%;
+    width: 6px; height: 6px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: translateY(-70%) rotate(45deg);
+  }
+  .nav-group { margin-right: 1rem; }
+  .nav-sub {
+    position: absolute;
+    top: calc(100% + 0.6rem);
+    left: -1rem;
+    min-width: 220px;
+    padding: 0.5rem;
+    background: var(--white);
+    border: 1px solid rgba(28, 26, 23, 0.08);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lift);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-4px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+  }
+  /* puente invisible para que el menú no se cierre al bajar el mouse */
+  .nav-sub::before { content: ""; position: absolute; inset: -0.7rem 0 auto; height: 0.7rem; }
+  .nav-group:hover .nav-sub,
+  .nav-group:focus-within .nav-sub { opacity: 1; visibility: visible; transform: none; }
+  .nav-sub a { display: block; padding: 0.55rem 0.75rem; border-radius: 8px; white-space: nowrap; }
+  .nav-sub a::after { display: none; }
+  .nav-sub a:hover { background: var(--paper); }
+}
+
+@media (max-width: 767px) {
+  .nav-group { width: 100%; }
+  .nav-sub { padding-left: 1rem; border-left: 2px solid var(--cream-dark); margin-bottom: 0.4rem; }
+  .nav .nav-sub a { padding: 0.55rem 0; font-size: 1rem; }
+}
+
+/* tablet: igual que la portada, «Preguntas» no cabe junto al logo */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .nav a[href="/#faq"] { display: none; }
+}
+
+/* ---------- Inicio de la página ---------- */
+
+.crumbs { font-size: 0.88rem; color: var(--ink-soft); margin-bottom: 1rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.2rem; }
+/* botón para regresar a los productos de la portada */
+.p-back {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.4rem 0.95rem;
+  border: 1.5px solid var(--ink); border-radius: 999px;
+  color: var(--ink); font-weight: 500; font-size: 0.9rem; text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.p-back span { display: inline-block; transition: transform 0.25s ease; }
+.p-back:hover { background: var(--ink); color: var(--paper); }
+.p-back:hover span { transform: translateX(-3px); }
+.p-back:focus-visible { outline: 3px solid var(--sand-dark); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .p-back span { transition: none; } }
+.crumbs ol { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.crumbs li + li::before { content: "›"; margin-right: 0.4rem; color: var(--sand-dark); }
+.crumbs a { color: var(--ink-soft); text-decoration: underline; text-underline-offset: 3px; }
+
+.p-hero .hero-img { aspect-ratio: 4 / 5; }
+.btn-wa-lg { display: inline-flex; align-items: center; gap: 0.55rem; }
+.btn-wa-lg svg { flex-shrink: 0; }
+
+/* ---------- Para qué espacio ---------- */
+
+.esp { background: var(--white); }
+.esp-grid { list-style: none; display: grid; gap: 1.2rem; margin-top: 2.4rem; }
+@media (min-width: 640px) { .esp-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1100px) { .esp-grid { grid-template-columns: repeat(4, 1fr); } }
+
+.esp-card {
+  background: var(--paper);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+.esp-photo { aspect-ratio: 4 / 3; overflow: hidden; background: var(--cream); }
+.esp-photo img { width: 100%; height: 100%; object-fit: cover; }
+.esp-body { padding: 1.1rem 1.2rem 1.3rem; }
+.esp-card h3 { font-size: 1.15rem; }
+.esp-card p { color: var(--ink-soft); font-size: 0.94rem; margin-top: 0.4rem; }
+.esp-fix { display: block; margin-top: 0.7rem; font-size: 0.85rem; font-weight: 500; color: var(--sand-dark); }
+
+/* sin foto propia todavía: tarjeta de texto, sin hueco vacío */
+.esp-card--texto { background: var(--cream); grid-template-rows: 1fr; align-content: end; }
+.esp-card--texto .esp-body { padding-top: 2.4rem; }
+.esp-card--texto h3::before {
+  content: "";
+  display: block;
+  width: 32px; height: 2px;
+  background: var(--sand-dark);
+  margin-bottom: 1rem;
+}
+
+/* ---------- Tipos ---------- */
+
+.tipos { background: var(--paper); }
+.tipo-grid { display: grid; gap: 1.2rem; margin-top: 2.4rem; }
+@media (min-width: 900px) { .tipo-grid { grid-template-columns: repeat(3, 1fr); } }
+.tipo-card {
+  background: var(--white);
+  border: 1px solid rgba(28, 26, 23, 0.08);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem 1.4rem 1.6rem;
+}
+.tipo-card h3 { font-size: 1.25rem; }
+.tipo-card .tipo-lead { color: var(--sand-dark); font-weight: 500; font-size: 0.92rem; margin-top: 0.3rem; }
+.tipo-card p:not(.tipo-lead) { color: var(--ink-soft); font-size: 0.95rem; margin-top: 0.7rem; }
+.tipos .compare { margin-top: 3rem; }
+
+/* ---------- Cómo trabajamos: 5 pasos ---------- */
+
+@media (min-width: 960px) {
+  .process-steps--5 { grid-template-columns: repeat(5, 1fr); gap: 1.6rem; }
+}
+
+/* ---------- Obras ---------- */
+
+.obras { background: var(--white); }
+.obra-colonia { display: block; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sand-dark); margin-bottom: 0.3rem; }
+
+/* ---------- Cierre ---------- */
+
+.p-cierre { background: var(--ink); color: var(--cream); text-align: center; }
+.p-cierre h2 { margin-inline: auto; color: var(--paper); }
+.p-cierre .section-sub { color: rgba(237, 232, 220, 0.8); margin-inline: auto; }
+.p-cierre .hero-actions { justify-content: center; }
+.p-cierre .btn-ghost { color: var(--paper); border-color: rgba(237, 232, 220, 0.5); }
+.p-cierre .btn-ghost:hover { background: rgba(237, 232, 220, 0.1); }
+.p-otros { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem 1.6rem; margin-top: 2.4rem; font-size: 0.98rem; }
+.p-otros a { color: var(--sand); text-decoration: none; border-bottom: 1px solid rgba(200, 169, 126, 0.5); padding-bottom: 2px; }
+.p-otros a:hover { color: var(--paper); border-color: var(--paper); }
+.crumbs .p-back { text-decoration: none; color: var(--ink); }
+.crumbs .p-back:hover { color: var(--paper); }

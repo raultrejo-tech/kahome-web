@@ -21,9 +21,10 @@ Mejoras acordadas tras el análisis de competencia (2026-07-11). No implementar 
 ## Después (requiere definir negocio primero)
 
 - [ ] **Sección/badge de garantías** — primero definir la política de garantía real (qué cubre, cuánto tiempo).
-- [ ] **Páginas individuales por producto para SEO** (`/cortinas-merida`, `/persianas-merida`, `/muro-pvc`,
-      `/lambrin`, `/piso-pvc`, `/pasto-artificial`) — acordado 2026-07-11. Hacerlas **después** de tener
-      fotos y reseñas reales: una página de producto sin foto real posiciona pero no convierte.
+- [x] ~~**Páginas individuales por producto para SEO**~~ — reemplazado por `PLAN-paginas-por-producto.md`
+      (t148, 29 nov 2026): `/persianas/`, `/cortinas/` y `/papel-tapiz/`, con URL cortas sin «-merida».
+      Lambrín, muro de TV, pisos, deck y follaje no llevan página por ahora. Quedan fotos y datos `PENDIENTE`
+      en cada página (buscar `PENDIENTE` y `CONFIRMAR`).
 
 ## Hecho (análisis de conversión 2026-07-11)
 

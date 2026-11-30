@@ -372,3 +372,19 @@
   line-height: 1.55;
 }
 .location-details svg { color: var(--sand-dark); margin-top: 0.2em; }
+
+/* ---------- Productos: enlace a la página propia de cada producto ---------- */
+
+.product-page-link {
+  display: inline-block;
+  margin: -0.3rem 1.1rem 1.1rem;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1.5px solid var(--sand);
+  padding-bottom: 2px;
+}
+.product-page-link span { display: inline-block; transition: transform 0.25s ease; }
+.product-page-link:hover span { transform: translateX(3px); }
+.product-page-link:focus-visible { outline: 3px solid var(--sand-dark); outline-offset: 3px; border-radius: 2px; }
+@media (prefers-reduced-motion: reduce) { .product-page-link span { transition: none; } }
