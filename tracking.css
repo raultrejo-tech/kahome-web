@@ -64,3 +64,10 @@
   .marketing-actions button { flex: 1 1 0; min-width: 0; }
   .marketing-actions .marketing-optout { flex: 0 1 auto; }
 }
+
+/* celular: aviso compacto, con el mismo texto y las mismas opciones */
+@media (max-width: 767px) {
+  .marketing-consent { padding: 10px 20px; font-size: 13px; line-height: 1.4; }
+  .marketing-consent h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .marketing-actions { margin-top: 6px; }
+}

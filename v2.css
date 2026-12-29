@@ -443,6 +443,8 @@
 .wa-bar { display: none; }
 @media (max-width: 959.98px) {
   .wa-float { display: none; }
+  /* la barra ya tiene WhatsApp: no repetir el botón verde en la primera pantalla */
+  .hero .btn-wa { display: none; }
   .wa-bar {
     position: fixed;
     inset: auto 0 var(--consent-h, 0px);

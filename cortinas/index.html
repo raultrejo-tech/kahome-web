@@ -29,9 +29,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
-  <link rel="stylesheet" href="/tracking.css">
-  <link rel="stylesheet" href="/v2.css?v=20261229">
-  <link rel="stylesheet" href="/producto.css?v=20261229">
+  <link rel="stylesheet" href="/tracking.css?v=20261229b">
+  <link rel="stylesheet" href="/v2.css?v=20261229b">
+  <link rel="stylesheet" href="/producto.css?v=20261229b">
 
   <!-- Datos estructurados: el servicio (sin precios ni ofertas), sus preguntas y la ruta de navegación -->
   <script type="application/ld+json">
@@ -106,6 +106,7 @@
       <img src="/assets/logo-kahome.png" alt="Kahome Decoración — Profesionales en decoración" width="150" height="45">
     </a>
     <nav class="nav" id="nav" aria-label="Navegación principal">
+      <a href="/">Inicio</a>
       <a href="/persianas/">Persianas</a>
       <a href="/cortinas/" class="is-page" aria-current="page">Cortinas</a>
       <a href="/papel-tapiz/">Papel tapiz</a>
@@ -126,11 +127,12 @@
   <section class="hero p-hero" id="inicio">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <!-- Solo en celular: en pantalla grande los productos ya se ven en el menú -->
+        <!-- Solo en celular: en pantalla grande «Inicio» y los productos ya se ven en el menú -->
+        <a href="/" class="p-inicio"><span aria-hidden="true">←</span> Inicio</a>
         <nav class="p-tabs" aria-label="Cambiar de producto">
-          <a href="/persianas/">Persianas</a>
-          <a href="/cortinas/" class="is-page" aria-current="page">Cortinas</a>
-          <a href="/papel-tapiz/">Papel tapiz</a>
+          <a href="/persianas/"><img src="/assets/obra-ventanal-jardin-persiana.jpg" alt="" width="900" height="1125" loading="lazy"><span>Persianas</span></a>
+          <a href="/cortinas/" class="is-page" aria-current="page"><img src="/assets/cortinas-sheer-visillo-sala.jpeg" alt="" width="1201" height="1309" loading="lazy"><span>Cortinas</span></a>
+          <a href="/papel-tapiz/"><img src="/assets/papel-tapiz-espiga-sala.jpg" alt="" width="900" height="1125" loading="lazy"><span>Papel tapiz</span></a>
         </nav>
         <nav class="crumbs" aria-label="Ruta">
           <ol>
@@ -494,9 +496,9 @@
     <button type="button" id="marketingReject" class="marketing-optout">No usar publicidad</button>
   </div>
 </section>
-<script src="/tracking.js?v=20261229"></script>
+<script src="/tracking.js?v=20261229b"></script>
 <script src="/origen.js"></script>
-<script src="/producto.js?v=20261229"></script>
+<script src="/producto.js?v=20261229b"></script>
 </body>
 </html>
 

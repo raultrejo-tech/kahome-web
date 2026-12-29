@@ -12,18 +12,28 @@
 
 .p-hero .hero-img { aspect-ratio: 4 / 5; }
 
-/* pestañas para cambiar de producto (celular) */
-.p-tabs { display: flex; gap: 0.4rem; margin-bottom: 1rem; }
-.p-tabs a {
-  flex: 1;
-  min-height: 44px;
-  display: grid; place-items: center;
-  border: 1.5px solid rgba(28, 26, 23, 0.25); border-radius: 999px;
-  color: var(--ink); font-size: 0.95rem; font-weight: 500; text-decoration: none; white-space: nowrap;
+/* celular: regresar al inicio y cambiar de producto con foto (como en la portada) */
+.p-inicio {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  min-height: 44px; margin-bottom: 0.4rem;
+  color: var(--ink); font-weight: 500; text-decoration: none;
 }
+.p-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; margin-bottom: 1.4rem; }
+.p-tabs a {
+  background: var(--white);
+  border: 1px solid rgba(28, 26, 23, 0.1); border-radius: var(--radius);
+  overflow: hidden;
+  color: var(--ink); font-weight: 500; text-align: center; text-decoration: none;
+}
+.p-tabs img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.p-tabs span { display: block; padding: 0.45rem 0.2rem; font-size: 0.95rem; line-height: 1.3; }
 .p-tabs a.is-page { background: var(--ink); border-color: var(--ink); color: var(--paper); }
-.p-tabs a:focus-visible { outline: 3px solid var(--sand-dark); outline-offset: 2px; }
-@media (min-width: 768px) { .p-tabs { display: none; } }
+.p-tabs a:focus-visible, .p-inicio:focus-visible { outline: 3px solid var(--sand-dark); outline-offset: 2px; }
+@media (max-width: 767.98px) {
+  .crumbs { display: none; }
+  .p-hero { padding-top: calc(var(--header-h) + 0.6rem); }
+}
+@media (min-width: 768px) { .p-tabs, .p-inicio { display: none; } }
 
 /* ---------- Barra fija con las secciones de la página ---------- */
 
