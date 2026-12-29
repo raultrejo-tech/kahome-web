@@ -5,6 +5,7 @@
 /PLAN-*         /  301
 /docs/*         /  301
 /tests/*        /  301
+/herramientas/* /  301
 # Versión anterior (tenía reseñas genéricas y datos viejos): solo se guarda en el repo
 /index2.html    /  301
 /index2         /  301

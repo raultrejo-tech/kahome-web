@@ -224,9 +224,11 @@ section.obras { padding-bottom: 0; }
 .footer-cols h2 { font: 700 1.7rem/1 var(--titular); letter-spacing: 0; text-transform: none; }
 .footer-tagline { letter-spacing: 0; text-transform: none; font-size: 1rem; }
 
-/* ---------- Cuatro productos en los accesos con foto y en el menú ---------- */
+/* ---------- Cinco productos en los accesos con foto y en el menú ---------- */
 
-.p-tabs, .hero-prod { grid-template-columns: repeat(4, 1fr); gap: 0.45rem; }
-.p-tabs span, .hero-prod span { font-size: 0.9rem; white-space: nowrap; }
-@media (min-width: 768px) and (max-width: 1023px) { .nav { gap: 0.8rem; } .nav a { font-size: 0.88rem; } .header-logo img { width: 112px; } }
-@media (max-width: 359px) { .p-tabs, .hero-prod { gap: 0.3rem; } .p-tabs span, .hero-prod span { font-size: 0.78rem; padding-inline: 0; } }
+.p-tabs, .hero-prod { grid-template-columns: repeat(5, 1fr); gap: 0.4rem; }
+.p-tabs a, .hero-prod a { display: grid; grid-template-rows: auto 1fr; height: 100%; }
+.p-tabs span, .hero-prod span { font-size: 0.82rem; line-height: 1.2; padding-inline: 0; }
+/* entre celular y pantalla grande no caben todos: el logo ya lleva al inicio */
+@media (min-width: 768px) and (max-width: 1099.98px) { .nav { gap: 0.8rem; } .nav a { font-size: 0.88rem; } .header-logo img { width: 112px; } .nav a[href="/"], .nav a[href="#inicio"] { display: none; } .nav-cta-largo { display: none; } }
+@media (max-width: 374.98px) { .p-tabs, .hero-prod { gap: 0.3rem; } .p-tabs span, .hero-prod span { font-size: 0.74rem; } }

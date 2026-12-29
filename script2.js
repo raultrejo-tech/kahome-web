@@ -63,6 +63,7 @@ const PROBLEMAS = {
   privacidad: { nombre: "Privacidad sin perder luz", medida: "ventanas" },
   piso: { nombre: "Piso nuevo o con humedad", medida: "piso" },
   muro: { nombre: "Renovar un muro", medida: "muro" },
+  tv: { nombre: "Muro de TV", medida: "muro" },
   otro: { nombre: "Otro acabado", medida: "otro" },
 };
 // ?producto=… lo mandan las páginas por producto. Cortinas y persianas pueden resolver
@@ -72,6 +73,7 @@ const PRODUCTOS = {
   cortinas: { nombre: "Cortinas", prefiere: "Cortina" },
   "papel-tapiz": { nombre: "Papel tapiz", problema: "muro" },
   "piso-spc": { nombre: "Piso SPC", problema: "piso" },
+  "muro-tv": { nombre: "Muro de TV", problema: "tv" },
 };
 let productoInteres = "";
 

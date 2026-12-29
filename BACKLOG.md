@@ -23,7 +23,8 @@ Mejoras acordadas tras el análisis de competencia (2026-07-11). No implementar 
 - [ ] **Sección/badge de garantías** — primero definir la política de garantía real (qué cubre, cuánto tiempo).
 - [x] ~~**Páginas individuales por producto para SEO**~~ — reemplazado por `PLAN-paginas-por-producto.md`
       (t148, 29 nov 2026): `/persianas/`, `/cortinas/` y `/papel-tapiz/`, con URL cortas sin «-merida».
-      Lambrín, muro de TV, pisos, deck y follaje no llevan página por ahora. Quedan fotos y datos `PENDIENTE`
+      Piso SPC y muros de TV (placa tipo mármol y lambrín) ya tienen página desde dic 2026; antes de publicar
+      `/muro-tv/` hay que tener costos nuevos. Deck y follaje no llevan página por ahora. Quedan fotos y datos `PENDIENTE`
       en cada página (buscar `PENDIENTE` y `CONFIRMAR`).
 
 ## Hecho (análisis de conversión 2026-07-11)
