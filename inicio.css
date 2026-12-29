@@ -5,6 +5,8 @@
 
 /* ---------- La ventana de la portada (lo demás está en gesto.css) ---------- */
 
+.luz-apoyo { display: block; margin-top: 0.7rem; font: 500 clamp(1.15rem, 1.9cqw, 1.7rem)/1.2 var(--font); }
+
 .luz .hero-prod { margin-top: 0; max-width: none; }
 .luz .hero-prod a { border: 0; border-radius: 0; background: none; text-align: left; box-shadow: none; }
 .luz .hero-prod span { padding: 0.35rem 0; }
