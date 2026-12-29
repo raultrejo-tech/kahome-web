@@ -237,7 +237,7 @@ section.obras { padding-bottom: 0; }
 
 .prod-titulo { font: 700 1.55rem/1 var(--titular); }
 .luz-productos .prod-titulo { margin-bottom: 0.6rem; }
-.prod-cabeza { display: flex; align-items: center; justify-content: space-between; }
+@media (max-width: 767.98px) { .prod-cabeza { display: flex; align-items: center; justify-content: space-between; } }
 .prod-cabeza .p-inicio { margin: 0; }
 .subir {
   position: fixed; z-index: 35;
