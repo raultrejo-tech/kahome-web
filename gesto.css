@@ -402,6 +402,7 @@
   left: 22%; top: 11%; width: 56%; height: 24.5%; transform: none;
   display: grid; place-items: center; text-align: center;
   font-size: calc(var(--alto) * 0.13); line-height: 0.88;
+  padding-inline: max(0px, (var(--alto) * 1.12 - 100cqw) / 2 + 1.25rem); /* en celular angosto el muro es más ancho que la pantalla */
   text-shadow: 0 2px 10px rgba(12, 16, 6, 0.75), 0 0 calc(var(--luz, 1) * 34px) rgba(255, 196, 92, var(--brillo, 0.85));
 }
 [data-tela="patio-pasto"] .luz-frase { --brillo: 0.3; } /* sobre el muro claro el brillo borraría la letra */

@@ -267,10 +267,12 @@ section.obras { padding-bottom: 0; }
 .nota-google .stars { color: #966500; letter-spacing: 1px; }
 .nota-google a:focus-visible, .testimonial-grid:focus-visible { outline: 3px solid var(--sand-dark); outline-offset: 2px; }
 
-/* ---------- «Nuestros productos» en celular: igual en la portada y en cada producto, sin marcar ninguno ---------- */
+/* ---------- «Nuestros productos» en celular: mismo formato en la portada y en cada producto; en el producto se marca en cuál estás, sin cambiar tamaños ---------- */
 .p-tabs a, .luz .hero-prod a { border: 0; border-radius: 0; background: none; color: var(--ink); text-align: left; box-shadow: none; }
 .p-tabs img, .hero-prod img { aspect-ratio: 16 / 10; }
 .p-tabs span, .luz .hero-prod span { padding: 0.35rem 0; }
+.p-tabs a.is-page { background: var(--ink); color: var(--paper); font-weight: 600; box-shadow: 0 0 0 2px var(--ink); }
+.p-tabs a.is-page span { padding-left: 0.4rem; }
 .p-luz .p-tabs { margin-bottom: 0.9rem; }
 @media (max-width: 767.98px) {
   .prod-cabeza { margin-bottom: 0.6rem; }
