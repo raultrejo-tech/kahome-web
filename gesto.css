@@ -116,7 +116,6 @@
 .luz-pie { display: grid; gap: 1.1rem; padding-block: 1rem 2rem; }
 .luz-telas { display: grid; gap: 0.5rem; }
 .luz-telas-botones { display: grid; grid-template-columns: repeat(3, 1fr); border: 1.5px solid var(--ink); }
-.luz-telas-botones--2 { grid-template-columns: repeat(2, 1fr); }
 .luz-telas-botones button {
   min-height: 46px; padding: 0 0.4rem;
   border: 0; background: none; color: var(--ink);
@@ -216,6 +215,7 @@
 .lienzo { --papel: url("assets/papel-espiga.jpg"); --papel-ancho: max(100cqw, 355cqh); }
 .lienzo::before { content: ""; position: absolute; inset: 0; background: rgba(24, 16, 8, 0.18); }
 [data-tela="papel-hojas"] .lienzo { --papel: url("assets/papel-hojas.svg"); --papel-ancho: clamp(230px, 27cqw, 420px); --rollo: linear-gradient(#24452f, #8fae92 35%, #3f6b50 70%, #142a1e); }
+[data-tela="papel-arcos"] .lienzo { --papel: url("assets/papel-arcos.svg"); --papel-ancho: clamp(210px, 25cqw, 400px); --rollo: linear-gradient(#1b4356, #8fb3c0 35%, #37657a 70%, #0f2733); }
 .lienzo:nth-of-type(n + 5) { display: none; }
 @media (min-width: 700px) { .lienzo:nth-of-type(n + 5) { display: block; } }
 /* el rollo: solo se ve mientras ese lienzo baja */
