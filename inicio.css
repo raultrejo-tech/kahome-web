@@ -10,7 +10,8 @@
 .luz .hero-prod { margin-top: 0; max-width: none; }
 .luz .hero-prod a { border: 0; border-radius: 0; background: none; text-align: left; box-shadow: none; }
 .luz .hero-prod span { padding: 0.35rem 0; }
-@media (min-width: 960px) { .luz .hero-prod { display: none; } } /* los productos están justo abajo y en el menú */
+.luz-productos { padding-block: 0.6rem 0.9rem; }
+@media (min-width: 768px) { .luz-productos { display: none; } } /* los productos están en el menú */
 
 /* ---------- Productos: fotos de orilla a orilla ---------- */
 

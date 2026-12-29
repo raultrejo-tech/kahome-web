@@ -132,7 +132,6 @@
 .luz-que a { color: var(--sand-dark); font-weight: 600; text-underline-offset: 3px; }
 .luz-titulo h1 { font-size: clamp(2.1rem, 3.4vw, 3rem); font-weight: 600; line-height: 1; }
 .luz .hero-actions { margin-top: 1rem; }
-.luz .hero-prod { order: 1; }
 .luz-titulo { order: 2; }
 @media (max-width: 959.98px) { .luz .btn-wa { display: none; } }
 @media (min-width: 960px) {

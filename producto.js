@@ -48,10 +48,12 @@
 
   /* ---- Barra de secciones: marca la que se está viendo ---- */
   const sub = document.getElementById("pSub");
-  const subItems = [...sub.querySelectorAll("a")].map((link) => ({
+  const subItems = [...sub.querySelectorAll(".p-sub-links a")].map((link) => ({
     link,
     target: document.querySelector(link.getAttribute("href")),
   }));
+  const subLinks = sub.querySelector(".p-sub-links");
+  let marcada = null;
   const markCurrent = () => {
     const line = sub.getBoundingClientRect().bottom + window.innerHeight * 0.25;
     let current = null;
@@ -62,6 +64,9 @@
       if (item === current) item.link.setAttribute("aria-current", "location");
       else item.link.removeAttribute("aria-current");
     });
+    // en celular no caben todas: la sección actual se acerca sola
+    if (current !== marcada) subLinks.scrollLeft = current ? current.link.offsetLeft : 0;
+    marcada = current;
   };
   markCurrent();
   window.addEventListener("scroll", markCurrent, { passive: true });
