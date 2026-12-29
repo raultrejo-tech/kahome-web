@@ -64,6 +64,7 @@ const PROBLEMAS = {
   piso: { nombre: "Piso nuevo o con humedad", medida: "piso" },
   muro: { nombre: "Renovar un muro", medida: "muro" },
   tv: { nombre: "Muro de TV", medida: "muro" },
+  patio: { nombre: "Pasto o follaje artificial", medida: ["piso", "muro"] },
   otro: { nombre: "Otro acabado", medida: "otro" },
 };
 // ?producto=… lo mandan las páginas por producto. Cortinas y persianas pueden resolver
@@ -74,6 +75,7 @@ const PRODUCTOS = {
   "papel-tapiz": { nombre: "Papel tapiz", problema: "muro" },
   "piso-spc": { nombre: "Piso SPC", problema: "piso" },
   "muro-tv": { nombre: "Muro de TV", problema: "tv" },
+  "pasto-y-follaje": { nombre: "Pasto y follaje artificial", problema: "patio" },
 };
 let productoInteres = "";
 
@@ -131,7 +133,7 @@ document.getElementById("qAddWin").hidden = false;
 
 const problemasElegidos = () =>
   [...form.querySelectorAll('input[name="problema"]:checked')].map((i) => i.value);
-const tiposMedida = () => [...new Set(problemasElegidos().map((p) => PROBLEMAS[p].medida))];
+const tiposMedida = () => [...new Set(problemasElegidos().flatMap((p) => PROBLEMAS[p].medida))];
 const valorRadio = (name) => form.querySelector(`input[name="${name}"]:checked`)?.value || "";
 const valores = (name) => [...form.querySelectorAll(`input[name="${name}"]:checked`)].map((i) => i.value);
 

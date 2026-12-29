@@ -1,5 +1,5 @@
 /* KAHOME — la escena que se mueve al inicio de cada página (estilos en gesto.css).
-   data-gesto="y": persiana que sube y baja. data-gesto="x": cortina que abre y cierra, papel que se cuelga o muro de TV que se arma.
+   data-gesto="y": persiana que sube y baja. data-gesto="x": cortina que abre y cierra, papel que se cuelga, o muro de TV y patio que se arman.
    data-min: lo más abierto que llega. data-largo: parte del ancho que recorre el tirador (solo "x").
    Sin JS la escena queda quieta, y el tirador y los botones de tela no se ven. */
 (function () {
@@ -13,7 +13,7 @@
   let baja = parseFloat(getComputedStyle(escena).getPropertyValue("--baja"));
   let anim = 0;
   let final = baja;
-  const seInstala = botones.length > 0 && /^(papel|piso|muro)/.test(botones[0].dataset.poneTela);
+  const seInstala = botones.length > 0 && /^(papel|piso|muro|patio)/.test(botones[0].dataset.poneTela);
   const conMovimiento = window.matchMedia("(prefers-reduced-motion: no-preference)").matches;
 
   const piezas = escena.querySelector(".piezas");
@@ -53,14 +53,57 @@
       })
     );
   }
+
+  // Patio: tres rollos de pasto de 2 m y paneles de follaje de medio metro sobre un muro de 6 m.
+  // Las medidas salen del render (ver gesto.css): el muro va del 0 al 63.33 % de alto.
+  function armarPatio() {
+    const tipo = escena.dataset.tela;
+    const orilla = Math.max(0, (piezas.offsetWidth - escena.offsetWidth) / 2 / piezas.offsetWidth) * 100;
+    const nuevas = [];
+    const poner = (clase, datos) => {
+      const el = document.createElement("div");
+      el.className = clase;
+      for (const k in datos) el.style.setProperty(`--${k}`, datos[k].toFixed(4));
+      if (clase === "rollo") el.append(document.createElement("i"));
+      nuevas.push(el);
+    };
+    if (tipo !== "patio-pasto") {
+      const acerca = 1.0092; // las hojas salen del muro y se ven un poco más grandes
+      const lista = [];
+      for (let fila = 0; fila < 4; fila++) {
+        for (let col = -1; col < 13; col++) {
+          const x = 50 + ((col - 6) / 12) * 100 * acerca;
+          const y = 6.67 + (46.66 - fila * 16.667 - 6.67) * acerca;
+          const azar = (Math.abs(col * 7 + fila * 13) % 5) / 5; // siempre el mismo, para que no brinque al cambiar de tamaño
+          if (x + 8.4 > orilla && x < 100 - orilla) lista.push({ x, y, h: Math.min(16.82, 63.4 - y), gira: azar * 24 - 10, turno: col + fila * 1.6 + azar * 2.4 });
+        }
+      }
+      lista.sort((p, q) => p.turno - q.turno);
+      const hasta = tipo === "patio-dos" ? 0.6 : 1;
+      const paso = hasta / (lista.length + 9);
+      lista.forEach(({ x, y, h, gira }, i) => poner("panel", { x, y, h, gira, s: i * paso, d: paso * 10 }));
+    }
+    if (tipo !== "patio-follaje") {
+      const desde = tipo === "patio-dos" ? 0.36 : 0;
+      const largo = 1 - desde;
+      const turnos = [0, 1, 2].map((i) => ({ a: -50 + i * 33.333, s: desde + i * largo * 0.17, d: largo * 0.66 }));
+      turnos.forEach((t) => poner("tira", t));
+      turnos.forEach((t) => poner("rollo", t));
+    }
+    piezas.replaceChildren(...nuevas);
+  }
+
+  const esPatio = escena.dataset.tela.startsWith("patio");
+  const armar = esPatio ? armarPatio : armarMuro;
   if (piezas) {
-    armarMuro();
-    window.addEventListener("resize", armarMuro);
+    armar();
+    window.addEventListener("resize", armar);
     // las otras opciones se bajan cuando la página ya cargó, para que al elegirlas no parpadeen
     window.addEventListener("load", () => {
       const chico = window.matchMedia("(max-width: 699.98px)").matches ? "-m" : "";
-      botones.forEach((b) => ["", "-luz"].forEach((luz) => {
-        new Image().src = `/assets/muro-tv/${b.dataset.poneTela.replace("muro-", "")}${luz}${chico}.webp`;
+      const carpeta = esPatio ? "pasto-follaje" : "muro-tv";
+      botones.forEach((b) => (esPatio ? ["-luz"] : ["", "-luz"]).forEach((luz) => {
+        new Image().src = `/assets/${carpeta}/${b.dataset.poneTela.split("-")[1]}${luz}${chico}.webp`;
       }));
     });
   }
@@ -73,13 +116,19 @@
     tirador.setAttribute("aria-valuetext", tirador.dataset.valor.replace("{n}", pct));
   }
 
-  function mover(hasta, ms) {
+  // el patio se queda un momento como está, para que se entienda, y arranca despacio
+  const suave = piezas && escena.dataset.tela.startsWith("patio");
+  const curva = suave ? (k) => (1 - Math.cos(Math.PI * k)) / 2 : (k) => 1 - Math.pow(1 - k, 3);
+  const espera = suave ? 900 : 0;
+  const dura = suave ? 4200 : 3200;
+
+  function mover(hasta, ms, pausa = 0) {
     cancelAnimationFrame(anim);
     const desde = baja;
-    const t0 = performance.now();
+    const t0 = performance.now() + pausa;
     const paso = (t) => {
       const k = Math.min(1, Math.max(0, (t - t0) / ms));
-      poner(desde + (hasta - desde) * (1 - Math.pow(1 - k, 3)));
+      poner(desde + (hasta - desde) * curva(k));
       if (k < 1) anim = requestAnimationFrame(paso);
     };
     anim = requestAnimationFrame(paso);
@@ -115,7 +164,7 @@
   botones.forEach((b) =>
     b.addEventListener("click", () => {
       escena.dataset.tela = b.dataset.poneTela;
-      if (piezas) armarMuro();
+      if (piezas) armar();
       botones.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
       const a = document.createElement("a");
       a.href = b.dataset.href;
@@ -124,7 +173,7 @@
       // papel o piso: se quita el anterior, se ve lo viejo y se instala el nuevo
       if (seInstala && conMovimiento) {
         poner(0);
-        mover(final, piezas ? 3200 : 1900);
+        mover(final, piezas ? dura : 1900, espera);
       }
     })
   );
@@ -135,6 +184,6 @@
   // una sola entrada: la tela se cierra (o el papel se cuelga) al abrir la página
   if (!location.hash && conMovimiento) {
     poner(seInstala ? 0 : horizontal ? 0.25 : 0.3);
-    setTimeout(() => mover(final, piezas ? 3200 : 1500), 350);
+    setTimeout(() => mover(final, piezas ? dura : 1500, espera), 350);
   }
 })();

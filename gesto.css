@@ -199,16 +199,16 @@
 /* Papel tapiz: se cuelga lienzo por lienzo, de izquierda a derecha */
 .luz-escena--papel {
   --n: 4; --baja: 0.9; --bloqueo: 0;
-  /* piso, zoclo y muro */
-  background: linear-gradient(#6d655d, #585049) 0 100% / 100% 30px no-repeat,
-    linear-gradient(#b9b5aa, #e6e3da 3px, #dbd8ce) 0 calc(100% - 30px) / 100% 16px no-repeat,
-    url("assets/muro-viejo.jpg") 100% 0 / cover; /* pared dibujada, no es de un cliente */
+  background: url("assets/muro-viejo.jpg") 100% 0 / cover; /* pared dibujada, no es de un cliente */
 }
+.luz-escena--papel > * { --pie: clamp(76px, 24cqh, 170px); } /* piso SPC, fijo: solo se mueve el papel */
+.luz-escena--papel .suelo { inset: auto 0 0; height: var(--pie); }
+.luz-escena--papel .suelo-plano { background: linear-gradient(rgba(20, 14, 10, 0.5), transparent 16%), url("assets/piso-miel.jpg") 50% 0 / max(33.4cqw, 76cqh) 100%; }
 @media (min-width: 700px) { .luz-escena--papel { --n: 6; } }
 .lienzo {
   --baja-lienzo: clamp(0, var(--baja) * var(--n) - var(--i), 1);
   position: absolute; top: 0; left: calc(var(--i) * 100cqw / var(--n));
-  width: calc(100cqw / var(--n) + 0.5px); height: calc(var(--baja-lienzo) * (100% - 46px));
+  width: calc(100cqw / var(--n) + 0.5px); height: calc(var(--baja-lienzo) * (100% - var(--pie)));
   background: var(--papel) calc(var(--i) * -100cqw / var(--n)) 0 / var(--papel-ancho) auto;
   box-shadow: inset -1px 0 rgba(30, 20, 10, 0.28);
 }
@@ -231,13 +231,13 @@
 }
 .luz-escena--papel .luz-frase {
   inset: 0; width: auto; transform: none;
-  display: flex; align-items: center; padding: 0 1.25rem 3.5rem max(1.25rem, 50cqw - 560px);
+  display: flex; align-items: center; padding: 0 1.25rem var(--pie) max(1.25rem, 50cqw - 560px);
   /* se descubre con el papel: solo sobre los lienzos ya colgados */
-  clip-path: inset(0 calc(100% - round(down, var(--baja) * var(--n), 1) * 100% / var(--n)) 46px 0);
+  clip-path: inset(0 calc(100% - round(down, var(--baja) * var(--n), 1) * 100% / var(--n)) var(--pie) 0);
 }
 .luz-escena--papel .luz-frase span { max-width: 74cqw; }
 @media (min-width: 700px) { .luz-escena--papel .luz-frase span { max-width: 62cqw; } }
-.luz-escena--papel .luz-tirador { left: clamp(6rem, var(--baja) * 100cqw, calc(100% - 6rem)); top: calc(100% - 78px); }
+.luz-escena--papel .luz-tirador { left: clamp(6rem, var(--baja) * 100cqw, calc(100% - 6rem)); top: calc(100% - var(--pie) - 6px); }
 
 /* Piso SPC: cuarto en perspectiva; cada tabla entra desde el frente y se acomoda junto a la anterior */
 .luz-escena--piso {
@@ -330,3 +330,71 @@
 }
 .luz-escena--muro .luz-tirador { left: clamp(6rem, var(--baja) * 100cqw, calc(100% - 6rem)); top: calc(100% - 36px); }
 .luz-escena--muro .luz-credito { top: 0; bottom: auto; }
+
+/* Pasto y follaje: render de un patio por capas (herramientas/patio-pasto-follaje.py).
+   base = patio de cemento con su barda; las piezas son recortes del patio instalado: los rollos descubren el pasto en su
+   lugar y los paneles llegan al muro; al frente, los muebles, que están desde el inicio; al final, todo de noche con los focos prendidos.
+   En el render el piso empieza al 63.33 % de alto y todo se fuga hacia (50 %, 6.67 %). */
+.luz-escena--patio {
+  --baja: 1; --bloqueo: 0; --abierta: 1; background: #a9603f;
+  --capa-base: url("assets/pasto-follaje/base.webp"); --sin-luz: url("assets/pasto-follaje/dos.webp"); --capa-frente: url("assets/pasto-follaje/frente.webp");
+}
+.luz-escena--patio > * { --alto: max(100cqh, 50cqw); }
+[data-tela="patio-dos"] { --con-luz: url("assets/pasto-follaje/dos-luz.webp"); }
+[data-tela="patio-pasto"] { --con-luz: url("assets/pasto-follaje/pasto-luz.webp"); }
+[data-tela="patio-follaje"] { --con-luz: url("assets/pasto-follaje/follaje-luz.webp"); }
+@media (max-width: 699.98px) {
+  .luz-escena--patio { --capa-base: url("assets/pasto-follaje/base-m.webp"); --sin-luz: url("assets/pasto-follaje/dos-m.webp"); --capa-frente: url("assets/pasto-follaje/frente-m.webp"); }
+  [data-tela="patio-dos"] { --con-luz: url("assets/pasto-follaje/dos-luz-m.webp"); }
+  [data-tela="patio-pasto"] { --con-luz: url("assets/pasto-follaje/pasto-luz-m.webp"); }
+  [data-tela="patio-follaje"] { --con-luz: url("assets/pasto-follaje/follaje-luz-m.webp"); }
+}
+.luz-escena--patio .sala { top: calc((100cqh - var(--alto)) * 0.3); }
+.luz-escena--patio .piezas { inset: 0; perspective: none; }
+/* panel de follaje: llega de frente y se aprieta contra el muro */
+.panel, .tira, .rollo { --e: clamp(0, (var(--pone) - var(--s)) / var(--d), 1); }
+.panel {
+  --falta: calc((1 - var(--e)) * (1 - var(--e)));
+  position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); width: calc(8.409% + 0.6px); height: calc(var(--h) * 1% + 0.6px);
+  background: var(--sin-luz) calc(var(--x) * var(--alto) * -0.02) calc(var(--y) * var(--alto) * -0.01) / calc(var(--alto) * 2) var(--alto) no-repeat;
+  transform: translateY(calc(var(--falta) * 34%)) rotate(calc(var(--falta) * var(--gira) * 1deg)) scale(calc(1 + var(--falta) * 0.7));
+  opacity: clamp(0, var(--e) * 14, 1);
+  box-shadow: 0 calc(var(--falta) * 26px) calc(var(--falta) * 34px) rgba(20, 14, 10, 0.55);
+}
+/* tira de pasto: no se mueve, el rollo la va descubriendo del muro hacia el frente.
+   --z = cuánto crece todo al acercarse; --a = orilla izquierda junto al muro, medida desde el centro */
+.tira, .rollo { --z: calc(6.6 / (6.6 - 3 * var(--e))); --suelo: calc(6.67% + 56.66% * var(--z)); }
+.tira {
+  position: absolute; inset: 0;
+  background: var(--sin-luz) 0 0 / 100% 100% no-repeat;
+  clip-path: polygon(
+    calc(50% + var(--a) * 1%) 63.1%, calc(50% + (var(--a) + 33.4) * 1%) 63.1%,
+    calc(50% + (var(--a) + 33.4) * 1% * var(--z)) var(--suelo), calc(50% + var(--a) * 1% * var(--z)) var(--suelo));
+  opacity: clamp(0, var(--e) * 40, 1);
+}
+.rollo { /* se adelgaza al desenrollarse, pero crece al acercarse */
+  --gordo: calc((11.5 - 7 * var(--e)) * var(--z));
+  position: absolute; left: calc(50% + var(--a) * 1% * var(--z)); top: calc(var(--suelo) - var(--gordo) * 0.94%);
+  width: calc(33.4% * var(--z)); height: calc(var(--gordo) * 1%);
+  opacity: clamp(0, var(--e) * 14, 1); isolation: isolate;
+}
+.rollo i { position: absolute; inset: 0; background: url("assets/pasto-follaje/rollo.webp") 0 0 / 100% 100% no-repeat; }
+.rollo::before { /* sombra en el piso */
+  content: ""; position: absolute; z-index: -1; left: 0; right: 0; bottom: -16%; height: 44%;
+  background: radial-gradient(50% 50%, rgba(20, 14, 10, 0.6) 40%, transparent);
+}
+.rollo::after { /* costuras del respaldo: hacen ver que gira */
+  content: ""; position: absolute; inset: 3% 1.6% 17%;
+  background: repeating-linear-gradient(rgba(255, 255, 255, 0.13) 0 1px, transparent 1px 25%) 0 calc(var(--e) * var(--alto) * 0.9);
+  -webkit-mask: linear-gradient(transparent, #000 30% 70%, transparent); mask: linear-gradient(transparent, #000 30% 70%, transparent);
+}
+/* la frase va sobre el muro y se enciende como letrero cuando prenden los focos */
+.luz-escena--patio .luz-frase {
+  left: 22%; top: 11%; width: 56%; height: 24.5%; transform: none;
+  display: grid; place-items: center; text-align: center;
+  font-size: calc(var(--alto) * 0.13); line-height: 0.88;
+  text-shadow: 0 2px 10px rgba(12, 16, 6, 0.75), 0 0 calc(var(--luz, 1) * 34px) rgba(255, 196, 92, var(--brillo, 0.85));
+}
+[data-tela="patio-pasto"] .luz-frase { --brillo: 0.3; } /* sobre el muro claro el brillo borraría la letra */
+.luz-escena--patio .luz-tirador { left: clamp(6rem, var(--baja) * 100cqw, calc(100% - 6rem)); top: calc(100% - 36px); }
+.luz-escena--patio .luz-credito { top: 0; bottom: auto; }

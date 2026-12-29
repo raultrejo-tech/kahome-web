@@ -57,6 +57,7 @@
   .lugar-item--muro { grid-template: 1fr / 1fr 1.7fr; }
   .lugar-item--muro .lugar-foto { order: 2; }
 }
+.lugar-item--patio { background: #3b6120; }
 .lugar-mas { padding-block: 1.8rem 0; display: grid; gap: 1rem; }
 .lugar-mas .also-strip { margin: 0; padding: 0; border: 0; }
 .lugar-mas .compare-note { margin: 0; }

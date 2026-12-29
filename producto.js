@@ -1,5 +1,5 @@
 /* ============================================================
-   KAHOME — páginas por producto (/persianas/, /cortinas/, /papel-tapiz/)
+   KAHOME — páginas por producto (/persianas/, /cortinas/, /papel-tapiz/, /piso-spc/, /muro-tv/, /pasto-y-follaje/)
    No carga script2.js: ese archivo es de la portada (cotizador y tarjetas).
    Orden de carga en la página: tracking.js → origen.js → producto.js
    ============================================================ */
