@@ -9,16 +9,22 @@
   const frase = (window.KAHOME_ORIGEN && window.KAHOME_ORIGEN.frase) || "Vi su página";
   // cada página dice qué le interesa en <body data-wa-interes="Me interesan persianas a la medida">
   const interes = document.body.dataset.waInteres || "Me interesan sus productos";
-  const mensaje = `¡Hola Kahome! ${frase}. ${interes} y me gustaría una cotización.`;
-  const waUrl = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
+  // un botón puede ser más específico con su propio data-wa-interes («Me interesan persianas screen»)
+  const waUrl = (que) =>
+    `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`¡Hola Kahome! ${frase}. ${que} y me gustaría una cotización.`)}`;
 
   // en el navegador de Facebook/Instagram se abre en la misma pestaña (igual que en la portada)
   const enAppDeMeta = /FBAN|FBAV|FB_IAB|Instagram/i.test(navigator.userAgent);
   document.querySelectorAll("[data-wa-link]").forEach((el) => {
-    el.href = waUrl;
+    el.href = waUrl(el.dataset.waInteres || interes);
     if (enAppDeMeta) return;
     el.target = "_blank";
     el.rel = "noopener";
+  });
+
+  /* ---- Saltos suaves solo cuando la página ya cargó (ver v2.css) ---- */
+  window.addEventListener("load", () => {
+    setTimeout(() => document.documentElement.classList.add("is-loaded"), 100);
   });
 
   /* ---- Header: transparente sobre el inicio, sólido al hacer scroll ---- */
@@ -39,6 +45,27 @@
     navToggle.setAttribute("aria-expanded", String(open));
   });
   nav.querySelectorAll("a").forEach((a) => a.addEventListener("click", closeNav));
+
+  /* ---- Barra de secciones: marca la que se está viendo ---- */
+  const sub = document.getElementById("pSub");
+  const subItems = [...sub.querySelectorAll("a")].map((link) => ({
+    link,
+    target: document.querySelector(link.getAttribute("href")),
+  }));
+  const markCurrent = () => {
+    const line = sub.getBoundingClientRect().bottom + window.innerHeight * 0.25;
+    let current = null;
+    subItems.forEach((item) => {
+      if (item.target.getBoundingClientRect().top <= line) current = item;
+    });
+    subItems.forEach((item) => {
+      if (item === current) item.link.setAttribute("aria-current", "location");
+      else item.link.removeAttribute("aria-current");
+    });
+  };
+  markCurrent();
+  window.addEventListener("scroll", markCurrent, { passive: true });
+  window.addEventListener("resize", markCurrent);
 
   /* ---- Aparecer al hacer scroll (.reveal empieza oculto en styles.css) ---- */
   if ("IntersectionObserver" in window) {

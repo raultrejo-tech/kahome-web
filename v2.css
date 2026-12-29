@@ -50,29 +50,32 @@
 .sol-card h3 { font-size: 1.15rem; }
 .sol-pain { color: var(--ink-soft); font-size: 0.93rem; }
 .sol-fix { font-size: 0.85rem; color: var(--sand-dark); font-weight: 500; }
-.sol-quote {
+.sol-quote,
+.sol-ver {
   justify-self: start;
   background: none; border: 0; padding: 0 0 2px;
   font: inherit; font-weight: 600; color: var(--ink);
   border-bottom: 1.5px solid var(--sand);
   cursor: pointer;
 }
-.sol-quote span { display: inline-block; transition: transform 0.25s ease; }
-/* el botón cubre toda la tarjeta: se puede tocar en cualquier parte */
-.sol-card .sol-quote::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
-.sol-card .sol-quote:focus-visible { outline: none; }
-.sol-card:has(.sol-quote:focus-visible) { box-shadow: 0 0 0 3px var(--sand); }
+.sol-ver { text-decoration: none; }
+.sol-ver span, .sol-quote span { display: inline-block; transition: transform 0.25s ease; }
+.sol-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.3rem 1rem; }
+/* el enlace cubre toda la tarjeta; «Cotizar esto» queda encima */
+.sol-ver::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.sol-actions .sol-quote { position: relative; z-index: 1; padding: 0.6rem 0; border: 0; font-weight: 500; color: var(--ink-soft); text-decoration: underline; text-underline-offset: 4px; }
+.sol-ver:focus-visible { outline: none; }
+.sol-card:has(.sol-ver:focus-visible) { box-shadow: 0 0 0 3px var(--sand); }
 
 @media (hover: hover) {
   .sol-card.is-visible:hover { transform: translateY(-6px); box-shadow: var(--shadow-lift); }
   .sol-card:hover .sol-photo img { transform: scale(1.05); }
-  .sol-card:hover .sol-quote,
-  .sol-quote:hover { color: var(--sand-dark); }
-  .sol-card:hover .sol-quote span,
+  .sol-quote:hover { color: var(--ink); }
+  .sol-card:hover .sol-ver span,
   .sol-quote:hover span { transform: translateX(4px); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .sol-card, .sol-photo img, .sol-quote span { transition: none; }
+  .sol-card, .sol-photo img, .sol-ver span, .sol-quote span { transition: none; }
   .sol-card.is-visible:hover { transform: none; }
   .sol-card:hover .sol-photo img { transform: none; }
 }
@@ -123,7 +126,8 @@
   .header-logo img { width: 128px; }
   .nav { gap: 1rem; }
   .nav a { font-size: 0.92rem; }
-  .nav a[href="#faq"] { display: none; }
+  .nav a[href$="#faq"] { display: none; }
+  .nav-cta-largo { display: none; }
   .nav .nav-cta { white-space: nowrap; padding: 0.55rem 1.1rem; }
 }
 
@@ -255,7 +259,10 @@
 .q-nav { display: flex; justify-content: space-between; gap: 0.6rem; flex-wrap: wrap; }
 .q-nav .btn:only-child,
 .q-nav #qNext, .q-nav #qSend { margin-left: auto; }
-.btn-wa { background: var(--wa); color: #fff; border: 0; }
+/* texto oscuro sobre el verde: el blanco no se lee bien (contraste 2.0 contra 8.7) */
+.btn-wa { background: var(--wa); color: var(--ink); border: 0; }
+.btn-wa-lg { display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem; }
+.btn-wa-lg svg { flex-shrink: 0; }
 .btn-wa:hover { background: #1ebe5b; box-shadow: var(--shadow); transform: translateY(-2px); }
 /* sin JS solo existe el botón de enviar */
 .quote-form:not(.is-stepped) #qBack,
@@ -263,28 +270,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .q-bar i, .q-tile span { transition: none; }
-}
-
-/* ---------- Productos: botón para cerrar el panel de opciones ---------- */
-
-.product-detail .panel-body { position: relative; }
-.product-detail .sub-list { padding-right: 2.6rem; }
-.product-detail-close {
-  position: absolute;
-  top: 0.7rem; right: 0.7rem;
-  width: 36px; height: 36px;
-  display: grid; place-items: center;
-  border: 1px solid var(--cream-dark);
-  border-radius: 50%;
-  background: var(--white);
-  color: var(--ink);
-  font: 400 1.4rem/1 var(--font);
-  cursor: pointer;
-  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
-}
-.product-detail-close:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(200, 169, 126, 0.45); }
-@media (hover: hover) {
-  .product-detail-close:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); transform: rotate(90deg); }
 }
 
 /* ---------- Comparativa: resaltar la fila bajo el mouse ---------- */
@@ -308,8 +293,7 @@
   .compare-table tbody tr:hover td { color: var(--ink); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .product-detail-close, .compare-table tbody tr, .compare-table tbody th, .compare-table tbody th::before, .compare-table td { transition: none; }
-  .product-detail-close:hover { transform: none; }
+  .compare-table tbody tr, .compare-table tbody th, .compare-table tbody th::before, .compare-table td { transition: none; }
 }
 
 /* ---------- Reseñas: invitación visible a dejar una reseña en Google ---------- */
@@ -345,9 +329,14 @@
 .review-band-star { display: inline-block; transition: transform 0.25s ease; }
 @media (prefers-reduced-motion: reduce) { .review-band-star { transition: none; } }
 
-.footer-links { flex-wrap: wrap; justify-content: center; }
-.footer-links a.footer-review { color: var(--sand); font-weight: 500; }
-.footer-links a.footer-review:hover { color: var(--cream); }
+/* pie de página: productos, contacto y redes */
+.footer-cols { width: 100%; display: grid; gap: 1.8rem; text-align: left; margin-bottom: 1.6rem; }
+@media (min-width: 640px) { .footer-cols { grid-template-columns: 1fr 1.4fr 1fr; } }
+.footer-cols h2 { font-size: 0.85rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sand); margin-bottom: 0.4rem; }
+.footer-cols a { display: block; width: fit-content; padding: 0.45rem 0; color: var(--cream); text-decoration: none; }
+.footer-cols a:hover { color: var(--sand); }
+.footer-cols a.footer-review { color: var(--sand); font-weight: 500; }
+.footer-cols p { margin-top: 0.4rem; font-size: 0.93rem; color: rgba(237, 232, 220, 0.8); }
 .form-note a { color: inherit; text-decoration: underline; }
 .footer-privacy { color: rgba(237, 232, 220, 0.85); font-size: 0.85rem; text-decoration: underline; text-underline-offset: 3px; }
 .footer-privacy:hover { color: var(--sand); }
@@ -373,18 +362,112 @@
 }
 .location-details svg { color: var(--sand-dark); margin-top: 0.2em; }
 
-/* ---------- Productos: enlace a la página propia de cada producto ---------- */
+/* ---------- Menú: página del producto que se está viendo ---------- */
 
-.product-page-link {
-  display: inline-block;
-  margin: -0.3rem 1.1rem 1.1rem;
-  font-weight: 600;
-  color: var(--ink);
-  text-decoration: none;
-  border-bottom: 1.5px solid var(--sand);
-  padding-bottom: 2px;
+.nav a.is-page { color: var(--ink); }
+.nav a.is-page::after { transform: scaleX(1); }
+@media (max-width: 767px) {
+  .nav a.is-page { font-weight: 600; }
+  .nav a.is-page::after { display: none; }
 }
-.product-page-link span { display: inline-block; transition: transform 0.25s ease; }
-.product-page-link:hover span { transform: translateX(3px); }
-.product-page-link:focus-visible { outline: 3px solid var(--sand-dark); outline-offset: 3px; border-radius: 2px; }
-@media (prefers-reduced-motion: reduce) { .product-page-link span { transition: none; } }
+
+/* ---------- Inicio: accesos a los tres productos ---------- */
+
+.hero-prod { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; margin-top: 1.5rem; max-width: 520px; }
+.hero-prod a {
+  display: block;
+  background: var(--white);
+  border: 1px solid rgba(28, 26, 23, 0.1);
+  border-radius: var(--radius);
+  overflow: hidden;
+  color: var(--ink); font-weight: 500; text-align: center; text-decoration: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.hero-prod img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+.hero-prod span { display: block; padding: 0.5rem 0.2rem; font-size: 0.98rem; line-height: 1.3; }
+.hero-prod a:focus-visible { outline: 3px solid var(--sand-dark); outline-offset: 2px; }
+@media (hover: hover) { .hero-prod a:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); } }
+
+/* ---------- Productos: toda la tarjeta lleva a la página del producto ---------- */
+
+.prod-grid { display: grid; gap: 1.2rem; margin-top: 2.4rem; }
+@media (min-width: 860px) { .prod-grid { grid-template-columns: repeat(3, 1fr); } }
+.prod-card {
+  position: relative;
+  display: flex; flex-direction: column;
+  background: var(--paper);
+  border: 1px solid rgba(28, 26, 23, 0.08);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: opacity 0.6s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+.prod-photo { aspect-ratio: 4 / 3; overflow: hidden; background: var(--cream); }
+.prod-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+.prod-body { flex: 1; display: flex; flex-direction: column; padding: 1.1rem 1.2rem 0.9rem; }
+.prod-body h3 { font-size: 1.25rem; }
+.prod-body > p { margin-top: 0.35rem; color: var(--ink-soft); font-size: 0.95rem; }
+.prod-link { color: inherit; text-decoration: none; }
+.prod-link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.prod-link:focus-visible { outline: none; }
+.prod-card:has(.prod-link:focus-visible) { box-shadow: 0 0 0 3px var(--sand-dark); }
+.prod-tipos { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.9rem 0 0.6rem; }
+.prod-tipos a {
+  position: relative; z-index: 1;
+  display: grid; place-items: center;
+  min-height: 40px; padding: 0 0.85rem;
+  border: 1px solid var(--cream-dark); border-radius: 999px;
+  background: var(--white); color: var(--ink);
+  font-size: 0.9rem; text-decoration: none;
+}
+.prod-tipos a:hover { border-color: var(--ink); }
+.prod-actions { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1rem; }
+.prod-ver { font-weight: 600; border-bottom: 1.5px solid var(--sand); }
+.prod-ver span { display: inline-block; transition: transform 0.25s ease; }
+.prod-wa { position: relative; z-index: 1; padding: 0.65rem 0; color: var(--ink-soft); font-size: 0.95rem; font-weight: 500; text-underline-offset: 4px; }
+.prod-wa:hover { color: var(--ink); }
+.prod-tipos a:focus-visible, .prod-wa:focus-visible { outline: 3px solid var(--sand-dark); outline-offset: 2px; }
+@media (hover: hover) {
+  .prod-card.is-visible:hover { transform: translateY(-4px); box-shadow: var(--shadow-lift); }
+  .prod-card:hover .prod-photo img { transform: scale(1.04); }
+  .prod-card:hover .prod-ver span { transform: translateX(4px); }
+}
+
+.q-interes { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.q-interes b { font-weight: 600; }
+
+/* ---------- Barra de WhatsApp y llamada (celular y tablet) ---------- */
+
+.wa-bar { display: none; }
+@media (max-width: 959.98px) {
+  .wa-float { display: none; }
+  .wa-bar {
+    position: fixed;
+    inset: auto 0 var(--consent-h, 0px);
+    z-index: 40;
+    display: flex; gap: 0.6rem;
+    padding: 0.6rem 1rem calc(0.6rem + env(safe-area-inset-bottom, 0px));
+    background: var(--paper);
+    border-top: 1px solid rgba(28, 26, 23, 0.1);
+    transition: transform 0.25s ease, visibility 0.25s;
+  }
+  .wa-bar a {
+    display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+    min-height: 48px; padding: 0 1.1rem;
+    border-radius: 999px;
+    color: var(--ink); font-weight: 500; text-decoration: none; white-space: nowrap;
+  }
+  .wa-bar-wa { flex: 1; background: var(--wa); }
+  .wa-bar-tel { border: 1.5px solid var(--ink); }
+  .wa-bar a:focus-visible { outline: 3px solid var(--sand-dark); outline-offset: 2px; }
+  .en-cotizador .wa-bar { transform: translateY(110%); visibility: hidden; }
+  .footer { padding-bottom: calc(2.2rem + 70px); }
+}
+
+/* ---------- Aparecer al bajar: solo desvanecido ----------
+   Sin deslizamiento: movía el destino de los enlaces con # y el título quedaba bajo la barra fija. */
+.reveal { transform: none; }
+
+/* Al llegar con un # desde otra página el salto es directo: animado se desviaba si la letra
+   terminaba de cargar a medio camino. Ya cargada la página, los saltos vuelven a ser suaves. */
+html { scroll-behavior: auto; }
+@media (prefers-reduced-motion: no-preference) { html.is-loaded { scroll-behavior: smooth; } }

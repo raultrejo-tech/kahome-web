@@ -14,14 +14,25 @@ const CONFIG = {
 const waUrl = (texto) =>
   `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(texto)}`;
 
+// mensaje de un botón: con data-wa-interes dice el producto («Me interesan persianas a la medida»)
+const mensajeDe = (el) =>
+  el.dataset.waInteres
+    ? `¡Hola Kahome! ${FRASE_ORIGEN}. ${el.dataset.waInteres} y me gustaría una cotización.`
+    : CONFIG.mensajeDefault;
+
 /* ---- Links directos a WhatsApp (botón flotante, canal de contacto) ---- */
 // en el navegador de Facebook/Instagram se abre en la misma pestaña (ver abrirWhatsApp)
 const enAppDeMeta = /FBAN|FBAV|FB_IAB|Instagram/i.test(navigator.userAgent);
 document.querySelectorAll("[data-wa-link]").forEach((el) => {
-  el.href = waUrl(CONFIG.mensajeDefault);
+  el.href = waUrl(mensajeDe(el));
   if (enAppDeMeta) return;
   el.target = "_blank";
   el.rel = "noopener";
+});
+
+/* ---- Saltos suaves solo cuando la página ya cargó (ver v2.css) ---- */
+window.addEventListener("load", () => {
+  setTimeout(() => document.documentElement.classList.add("is-loaded"), 100);
 });
 
 /* ---- Header: transparente sobre el hero, sólido al hacer scroll ---- */
@@ -45,85 +56,7 @@ navToggle.addEventListener("click", () => {
 });
 nav.querySelectorAll("a").forEach((a) => a.addEventListener("click", closeNav));
 
-/* ---- Productos ----
-   Móvil: acordeón dentro de cada tarjeta.
-   Pantalla grande: las tarjetas no cambian de tamaño; los subproductos
-   se muestran en un panel compartido debajo del grid. */
-const cards = document.querySelectorAll(".product-card");
-const productDetail = document.getElementById("productDetail");
-const productDetailInner = productDetail.querySelector(".product-detail-inner");
-const desktopMq = window.matchMedia("(min-width: 640px)");
-const wideMq = window.matchMedia("(min-width: 960px)");
-const productGrid = document.getElementById("productGrid");
-
-// coloca el panel justo debajo de la fila de la tarjeta elegida y apunta la pestaña hacia ella
-const placeDetail = (card) => {
-  const row = [...cards].filter((c) => c.offsetTop === card.offsetTop);
-  row[row.length - 1].after(productDetail);
-  const gridBox = productGrid.getBoundingClientRect();
-  const cardBox = card.getBoundingClientRect();
-  productDetail.style.setProperty("--notch-x", `${cardBox.left - gridBox.left + cardBox.width / 2}px`);
-};
-
-const closeProducts = () => {
-  cards.forEach((c) => {
-    c.classList.remove("is-open", "is-active");
-    c.querySelector(".product-head").setAttribute("aria-expanded", "false");
-  });
-  productDetail.classList.remove("is-open");
-  if (productDetail.parentElement === productGrid) productGrid.after(productDetail); // regresa a su lugar original
-};
-
-cards.forEach((card) => {
-  const head = card.querySelector(".product-head");
-  head.addEventListener("click", () => {
-    const wasOpen = card.classList.contains(desktopMq.matches ? "is-active" : "is-open");
-    closeProducts();
-    if (wasOpen) return;
-    head.setAttribute("aria-expanded", "true");
-    if (desktopMq.matches) {
-      card.classList.add("is-active");
-      const body = card.querySelector(".panel-body").cloneNode(true);
-      // botón para cerrar el panel; regresa el foco a la tarjeta que lo abrió
-      const closeBtn = document.createElement("button");
-      closeBtn.type = "button";
-      closeBtn.className = "product-detail-close";
-      closeBtn.setAttribute("aria-label", `Cerrar opciones de ${card.dataset.product}`);
-      closeBtn.innerHTML = "&times;";
-      closeBtn.addEventListener("click", () => {
-        closeProducts();
-        head.focus({ preventScroll: true });
-      });
-      body.prepend(closeBtn);
-      productDetailInner.replaceChildren(body);
-      placeDetail(card);
-      requestAnimationFrame(() => productDetail.classList.add("is-open"));
-      // al terminar de abrir, si quedó cortado abajo, baja lo justo para verlo
-      setTimeout(() => productDetail.scrollIntoView({ behavior: "smooth", block: "nearest" }), 380);
-    } else {
-      card.classList.add("is-open");
-      requestAnimationFrame(() =>
-        card.scrollIntoView({ behavior: "smooth", block: "nearest" })
-      );
-    }
-  });
-});
-
-// al cruzar el breakpoint, resetear estados para no mezclar ambos modos
-// Esc también cierra el panel (si no hay una ventana de foto abierta)
-document.addEventListener("keydown", (e) => {
-  if (e.key !== "Escape" || !productDetail.classList.contains("is-open")) return;
-  if (document.querySelector("dialog[open]")) return;
-  const active = document.querySelector(".product-card.is-active .product-head");
-  closeProducts();
-  active?.focus({ preventScroll: true });
-});
-
-desktopMq.addEventListener("change", closeProducts);
-wideMq.addEventListener("change", closeProducts); // de 2 a 3 columnas cambian las filas
-
-/* ---- "Cotizar": desde las soluciones o desde un producto ----
-   Delegado en document porque los botones del panel compartido son clones. */
+/* ---- «Cotizar esto» (soluciones) y producto con el que llega el visitante ---- */
 const PROBLEMAS = {
   sol: { nombre: "Sol y calor de la tarde", medida: "ventanas" },
   oscuro: { nombre: "Dormir en oscuridad total", medida: "ventanas" },
@@ -132,95 +65,47 @@ const PROBLEMAS = {
   muro: { nombre: "Renovar un muro", medida: "muro" },
   otro: { nombre: "Otro acabado", medida: "otro" },
 };
-// cortinas y persianas pueden resolver varios problemas: ahí el cliente elige en el paso 1
-const PRODUCTO_A_PROBLEMA = {
-  "Papel tapiz": "muro",
+// ?producto=… lo mandan las páginas por producto. Cortinas y persianas pueden resolver
+// varios problemas: ahí el cliente elige en el paso 1; papel tapiz ya implica el muro.
+const PRODUCTOS = {
+  persianas: { nombre: "Persianas", prefiere: "Persiana" },
+  cortinas: { nombre: "Cortinas", prefiere: "Cortina" },
+  "papel-tapiz": { nombre: "Papel tapiz", problema: "muro" },
 };
 let productoInteres = "";
 
-document.addEventListener("click", (e) => {
-  const sol = e.target.closest(".sol-quote");
-  const prod = e.target.closest(".btn-quote");
-  if (!sol && !prod) return;
-  if (prod && productModal.open) productModal.close();
-  productoInteres = prod ? prod.dataset.quote : "";
-  const problema = sol ? sol.dataset.problem : PRODUCTO_A_PROBLEMA[productoInteres];
-  const check = problema && form.querySelector(`input[name="problema"][value="${problema}"]`);
-  if (check) check.checked = true;
-  // desde «Cotizar cortinas/persianas» ya sabemos qué prefiere para sus ventanas
-  const prefiere = { "Cortinas tradicionales": "Cortina", "Persianas enrollables": "Persiana" }[productoInteres];
-  if (prefiere) form.querySelector(`input[name="prefiere"][value="${prefiere}"]`).checked = true;
-  // con el problema ya elegido se salta al paso 2; el cliente puede regresar
-  showStep(check ? 1 : 0, false);
-  form.scrollIntoView({ behavior: "smooth", block: "start" });
-});
+const form = document.getElementById("contactForm");
 
-/* ---- Ventana de detalle: clic en la foto de un producto ----
-   Muestra la foto grande con la descripción, las opciones y el botón de cotizar.
-   El clic en el resto de la tarjeta sigue abriendo las opciones como antes. */
-const productModal = document.createElement("dialog");
-productModal.className = "product-modal";
-productModal.setAttribute("aria-labelledby", "productModalTitle");
-productModal.innerHTML = `
-  <button type="button" class="product-modal-close" aria-label="Cerrar">&times;</button>
-  <div class="product-modal-media"></div>
-  <div class="product-modal-body">
-    <h3 id="productModalTitle"></h3>
-    <p class="product-modal-desc"></p>
-    <div class="product-modal-detail"></div>
-  </div>`;
-document.body.appendChild(productModal);
-
-const openProductModal = (card) => {
-  const img = card.querySelector(".product-visual img");
-  if (!img) return;
-  const big = img.cloneNode();
-  big.loading = "eager";
-  productModal.querySelector(".product-modal-media").replaceChildren(big);
-  productModal.querySelector("h3").textContent = card.querySelector(".product-title h3").textContent;
-  productModal.querySelector(".product-modal-desc").textContent = card.querySelector(".product-title p").textContent;
-  const detail = card.querySelector(".panel-body").cloneNode(true);
-  detail.querySelectorAll(".btn-photo").forEach((b) => b.remove());
-  productModal.querySelector(".product-modal-detail").replaceChildren(detail);
-  document.documentElement.classList.add("has-modal");
-  productModal.showModal();
+const marcar = (name, value, on) => {
+  const input = form.querySelector(`input[name="${name}"][value="${value}"]`);
+  if (input) input.checked = on;
 };
 
-productModal.addEventListener("close", () => document.documentElement.classList.remove("has-modal"));
-productModal.querySelector(".product-modal-close").addEventListener("click", () => productModal.close());
-// clic fuera de la ventana (en el fondo oscuro) la cierra
-productModal.addEventListener("click", (e) => {
-  if (e.target === productModal) productModal.close();
+// clave de PRODUCTOS, o "" para quitarlo; el aviso arriba del paso 1 dice qué se está cotizando
+function fijarProducto(clave) {
+  const nuevo = PRODUCTOS[clave];
+  productoInteres = nuevo ? nuevo.nombre : "";
+  document.getElementById("qInteres").hidden = !nuevo;
+  document.getElementById("qInteresNombre").textContent = productoInteres;
+  if (nuevo?.prefiere) marcar("prefiere", nuevo.prefiere, true);
+  if (nuevo?.problema) marcar("problema", nuevo.problema, true);
+}
+
+document.getElementById("qInteresQuitar").addEventListener("click", () => {
+  form.querySelectorAll('input[name="prefiere"]').forEach((i) => (i.checked = false));
+  fijarProducto("");
+  showStep(step);
 });
 
-cards.forEach((card) => {
-  const img = card.querySelector(".product-visual img");
-  if (!img) return;
-  card.classList.add("has-photo");
-  img.addEventListener("click", (e) => {
-    e.preventDefault();
-    e.stopPropagation();
-    openProductModal(card);
-  });
-  // para teclado y lectores de pantalla: botón "Ver foto" dentro de las opciones
-  const photoBtn = document.createElement("button");
-  photoBtn.type = "button";
-  photoBtn.className = "btn btn-ghost btn-photo";
-  photoBtn.dataset.photo = card.dataset.product;
-  photoBtn.textContent = "Ver foto";
-  const quote = card.querySelector(".panel-body .btn-quote");
-  quote.before(photoBtn);
-});
-
-// delegado: los botones del panel compartido (pantalla grande) son clones
 document.addEventListener("click", (e) => {
-  const btn = e.target.closest(".btn-photo");
-  if (!btn) return;
-  const card = document.querySelector(`.product-card[data-product="${btn.dataset.photo}"]`);
-  if (card) openProductModal(card);
+  const sol = e.target.closest(".sol-quote");
+  if (!sol) return;
+  fijarProducto("");
+  marcar("problema", sol.dataset.problem, true);
+  // con el problema ya elegido se salta al paso 2; el cliente puede regresar
+  showStep(1, false);
+  form.scrollIntoView({ behavior: "smooth", block: "start" });
 });
-
-const form = document.getElementById("contactForm");
 
 /* ---- Cotizador por pasos → mensaje de WhatsApp ----
    Sin JS se ven los 4 pasos juntos; con JS se muestra uno a la vez. */
@@ -372,6 +257,8 @@ qBack.addEventListener("click", () => showStep(step - 1));
 
 form.addEventListener("change", (e) => {
   if (e.target.name === "problema") document.getElementById("qErrProblema").hidden = true;
+  // si cambia de opinión (cortina ↔ persiana) manda lo que eligió, no la página de la que vino
+  if (e.target.name === "prefiere") fijarProducto("");
   updateMedidas();
   updatePreview();
 });
@@ -408,7 +295,14 @@ function abrirWhatsApp(url) {
   else location.href = url;
 }
 
-showStep(0, false);
+const claveProducto = new URLSearchParams(location.search).get("producto");
+if (Object.keys(PRODUCTOS).includes(claveProducto)) fijarProducto(claveProducto);
+showStep(problemasElegidos().length ? 1 : 0, false);
+
+// la barra de WhatsApp se esconde mientras se llena el cotizador: ahí el envío es el del formulario
+new IntersectionObserver(([entry]) =>
+  document.body.classList.toggle("en-cotizador", entry.isIntersecting)
+).observe(form);
 
 /* ---- Reveal on scroll ---- */
 const observer = new IntersectionObserver(

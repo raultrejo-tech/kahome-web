@@ -116,7 +116,7 @@
   document.addEventListener("click", (event) => {
     const link = event.target.closest("a[data-wa-link]");
     if (!link) return;
-    trackWhatsApp(link.classList.contains("wa-float") ? "floating_button" : "website_link");
+    trackWhatsApp(link.classList.contains("wa-float") || link.classList.contains("wa-bar-wa") ? "floating_button" : "website_link");
   });
   // The form emits this only after its existing validation succeeds.
   document.addEventListener("kahome:whatsapp-form", () => trackWhatsApp("quote_form"));
