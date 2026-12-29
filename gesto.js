@@ -1,18 +1,16 @@
-/* KAHOME — ventana interactiva del inicio: subir/bajar la persiana y cambiar de tela.
-   Sin JS se ve la persiana a media altura con su frase; los botones y el tirador se ocultan. */
+/* KAHOME — la escena que se mueve al inicio de cada página (estilos en gesto.css).
+   data-gesto="y": persiana que sube y baja. data-gesto="x": cortina que abre y cierra, o papel que se cuelga.
+   data-min: lo más abierto que llega. data-largo: parte del ancho que recorre el tirador (solo "x").
+   Sin JS la escena queda quieta, y el tirador y los botones de tela no se ven. */
 (function () {
-  const escena = document.getElementById("luz");
+  const escena = document.querySelector("[data-gesto]");
   if (!escena) return;
-  const tirador = document.getElementById("luzTirador");
+  const tirador = escena.querySelector(".luz-tirador");
   const botones = [...document.querySelectorAll("[data-pone-tela]")];
-  const que = document.getElementById("luzQue");
-  const TELAS = {
-    blackout: ["Oscuridad total y más fresco.", "Ver blackout", "/persianas/#blackout"],
-    screen: ["Filtra el sol y conserva la vista.", "Ver screen", "/persianas/#screen"],
-    sheer: ["Muévela y las franjas se cruzan.", "Ver sheer elegance", "/persianas/#sheer-elegance"],
-  };
-  const MIN = 0.12;
-  let baja = parseFloat(getComputedStyle(escena).getPropertyValue("--baja")) || 0.72;
+  const que = document.querySelector(".luz-que");
+  const horizontal = escena.dataset.gesto === "x";
+  const MIN = Number(escena.dataset.min);
+  let baja = parseFloat(getComputedStyle(escena).getPropertyValue("--baja"));
   let anim = 0;
 
   function poner(v) {
@@ -20,7 +18,7 @@
     escena.style.setProperty("--baja", baja.toFixed(4));
     const pct = Math.round(((baja - MIN) / (1 - MIN)) * 100);
     tirador.setAttribute("aria-valuenow", pct);
-    tirador.setAttribute("aria-valuetext", pct === 0 ? "Persiana arriba" : pct === 100 ? "Persiana hasta abajo" : `Persiana ${pct}% abajo`);
+    tirador.setAttribute("aria-valuetext", tirador.dataset.valor.replace("{n}", pct));
   }
 
   function mover(hasta, ms) {
@@ -36,19 +34,21 @@
   }
 
   // en celular solo se arrastra desde el tirador, para no estorbar al bajar por la página
-  const altoVentana = () => document.getElementById("luzLienzo").offsetHeight * 0.72;
+  const recorrido = () =>
+    horizontal ? escena.offsetWidth * Number(escena.dataset.largo) : escena.querySelector(".luz-lienzo").offsetHeight * 0.72;
+  const punto = (e) => (horizontal ? e.clientX : e.clientY);
   let arrastre = null;
   escena.addEventListener("pointerdown", (e) => {
     const enTirador = tirador.contains(e.target);
     if (e.button !== 0 || (!enTirador && e.pointerType !== "mouse")) return;
     cancelAnimationFrame(anim);
-    arrastre = { y: e.clientY, baja };
+    arrastre = { desde: punto(e), baja };
     escena.setPointerCapture(e.pointerId);
     e.preventDefault();
     tirador.focus({ preventScroll: true });
   });
   escena.addEventListener("pointermove", (e) => {
-    if (arrastre) poner(arrastre.baja + (e.clientY - arrastre.y) / altoVentana());
+    if (arrastre) poner(arrastre.baja + (punto(e) - arrastre.desde) / recorrido());
   });
   ["pointerup", "pointercancel"].forEach((n) => escena.addEventListener(n, () => (arrastre = null)));
 
@@ -62,23 +62,21 @@
 
   botones.forEach((b) =>
     b.addEventListener("click", () => {
-      const tela = b.dataset.poneTela;
-      escena.dataset.tela = tela;
+      escena.dataset.tela = b.dataset.poneTela;
       botones.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-      const [texto, enlace, href] = TELAS[tela];
       const a = document.createElement("a");
-      a.href = href;
-      a.textContent = enlace;
-      que.replaceChildren(`${texto} `, a);
+      a.href = b.dataset.href;
+      a.textContent = b.dataset.enlace;
+      que.replaceChildren(`${b.dataset.texto} `, a);
     })
   );
 
   escena.classList.add("lista");
   const final = baja;
   poner(final);
-  // una sola entrada: la persiana baja al abrir la página
+  // una sola entrada: la tela se cierra (o el papel se cuelga) al abrir la página
   if (!location.hash && window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
-    poner(0.3);
+    poner(horizontal ? 0.25 : 0.3);
     setTimeout(() => mover(final, 1500), 350);
   }
 })();

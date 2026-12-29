@@ -1,0 +1,235 @@
+/* ============================================================
+   KAHOME — la escena que se mueve al inicio de cada página (con gesto.js).
+   Persianas: sube y baja. Cortinas: abre y cierra. Papel tapiz: se cuelga por lienzos.
+   --baja va de 0 (abierto) a 1 (cerrado o cubierto).
+   ============================================================ */
+
+/* ---------- La ventana ---------- */
+
+.luz { padding-top: var(--header-h); background: var(--paper); }
+.luz-escena {
+  --abierta: 0.8;
+  --baja: 0.8; /* 0 = arriba, 1 = hasta el piso */
+  container-type: size;
+  position: relative;
+  height: clamp(300px, 43svh, 440px);
+  overflow: hidden;
+  background: var(--tela);
+}
+.luz-escena > * {
+  --alto: max(100cqh, 54.42cqw);                      /* alto de la foto al cubrir la escena */
+  --borde: calc(var(--baja) * 0.72 * var(--alto));    /* orilla de abajo de la persiana */
+}
+.luz-lienzo {
+  position: absolute; top: 0; left: 50%;
+  height: var(--alto); width: calc(var(--alto) * 1.8377);
+  transform: translateX(-50%);
+}
+.luz-lienzo > * { position: absolute; }
+.luz-foto { inset: 0; width: 100%; height: 100%; max-width: none; }
+
+/* sol que entra: resplandor en el vidrio y mancha en el piso */
+.luz-sol {
+  inset: 0;
+  opacity: calc(1 - var(--baja) * var(--bloqueo));
+  background:
+    radial-gradient(55% 80% at 76% 0%, rgba(255, 205, 100, 0.95), transparent 75%),
+    linear-gradient(215deg, rgba(255, 176, 60, 0.5), rgba(255, 176, 60, 0.12) 75%);
+  mix-blend-mode: screen;
+}
+.luz-piso {
+  left: 4%; right: 14%; top: 72.5%; bottom: 0;
+  clip-path: polygon(14% 0, 100% 0, 84% 100%, -10% 100%);
+  background: linear-gradient(rgba(255, 210, 110, 0.75), rgba(255, 210, 110, 0.2));
+  mix-blend-mode: overlay;
+  opacity: calc(1 - var(--baja) * var(--bloqueo));
+}
+/* el cuarto (todo menos el vidrio) se oscurece según la tela y cuánto baja */
+.luz-cuarto {
+  inset: 0;
+  background: #0d0b08;
+  opacity: calc(var(--baja) * var(--bloqueo) * 0.72);
+  clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 11.6% 0, 11.6% 72%, 93.6% 72%, 93.6% 0, 11.6% 0);
+}
+.luz-persiana {
+  left: 10.4%; width: 86.4%; top: 0; height: var(--borde);
+  filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.35));
+}
+.luz-tela { position: absolute; inset: 0; }
+.luz-persiana::after { /* barra de peso */
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 9px;
+  background: linear-gradient(#8b7b70, #443a33);
+}
+
+/* telas */
+[data-tela="blackout"] { --bloqueo: 1; }
+[data-tela="screen"] { --bloqueo: 0.45; }
+[data-tela="sheer"] { --bloqueo: 0.65; }
+[data-tela="blackout"] .luz-tela { background: linear-gradient(rgba(40, 30, 24, 0.28), rgba(40, 30, 24, 0.28)), var(--tela) url("assets/tela-persiana.jpg") bottom / 100% calc(0.72 * var(--alto)); }
+[data-tela="screen"] .luz-tela {
+  background:
+    repeating-linear-gradient(0deg, rgba(20, 24, 22, 0.55) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(20, 24, 22, 0.55) 0 1px, transparent 1px 3px),
+    rgba(38, 42, 39, 0.66);
+}
+/* dos capas de franjas que se cruzan al subir o bajar, como en la persiana real;
+   en la altura inicial (--abierta) están alineadas y dejan pasar luz */
+[data-tela="sheer"] .luz-tela { --franja: clamp(24px, 6cqh, 40px); background: rgba(70, 58, 50, 0.6); }
+[data-tela="sheer"] .luz-tela::before,
+[data-tela="sheer"] .luz-tela::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(0deg, #5b4d44 50%, transparent 50%) 0 100% / 100% calc(2 * var(--franja));
+}
+[data-tela="sheer"] .luz-tela::after { opacity: 0.85; background-position-y: calc(100% + (var(--baja) - var(--abierta)) * 12 * var(--franja)); }
+
+.luz-frase {
+  position: absolute; top: var(--borde);
+  left: max(1.25rem, calc(50% - var(--alto) * 0.7277 + 2.5rem)); /* siempre dentro de la tela */
+  width: min(100% - 2.5rem, 1050px, var(--alto) * 1.45);
+  transform: translateY(calc(-100% - 2.1rem));
+  color: #fff;
+  font: 700 clamp(3.3rem, 11.2cqw, 9.4rem)/0.86 var(--titular);
+  text-shadow: 0 1px 14px rgba(20, 14, 10, 0.45);
+  text-wrap: balance;
+  pointer-events: none;
+}
+.luz-tirador {
+  position: absolute; left: 50%; top: var(--borde);
+  transform: translate(-50%, -50%);
+  display: flex; align-items: center; gap: 0.5rem;
+  width: max-content; min-height: 48px; padding: 0 1.1rem;
+  border-radius: 999px;
+  background: var(--sand); color: var(--ink);
+  font-weight: 600; white-space: nowrap;
+  cursor: grab; touch-action: none; user-select: none;
+}
+.luz-tirador svg { flex: none; }
+.luz-tirador:active { cursor: grabbing; }
+.luz-tirador:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.luz-credito {
+  position: absolute; right: 0; bottom: 0;
+  padding: 0.2rem 0.6rem;
+  background: rgba(23, 33, 27, 0.78); color: #fff;
+  font-size: 0.78rem;
+}
+
+.luz-pie { display: grid; gap: 1.1rem; padding-block: 1rem 2rem; }
+.luz-telas { display: grid; gap: 0.5rem; }
+.luz-telas-botones { display: grid; grid-template-columns: repeat(3, 1fr); border: 1.5px solid var(--ink); }
+.luz-telas-botones button {
+  min-height: 46px; padding: 0 0.4rem;
+  border: 0; background: none; color: var(--ink);
+  font: 500 1rem var(--font); cursor: pointer;
+}
+.luz-telas-botones button + button { border-left: 1.5px solid var(--ink); }
+.luz-telas-botones [aria-pressed="true"] { background: var(--ink); color: #fff; }
+.luz-telas-botones button:focus-visible { outline: 3px solid var(--sand-dark); outline-offset: 2px; }
+/* sin JS no hay nada que mover */
+.luz-escena:not(.lista) .luz-tirador,
+.luz-escena:not(.lista) ~ .luz-pie .luz-telas-botones { visibility: hidden; }
+.luz-que { font-size: 0.98rem; color: var(--ink-soft); }
+.luz-que a { color: var(--sand-dark); font-weight: 600; text-underline-offset: 3px; }
+.luz-titulo h1 { font-size: clamp(2.1rem, 3.4vw, 3rem); font-weight: 600; line-height: 1; }
+.luz .hero-actions { margin-top: 1rem; }
+.luz .hero-prod { order: 1; }
+.luz-titulo { order: 2; }
+@media (max-width: 959.98px) { .luz .btn-wa { display: none; } }
+@media (min-width: 960px) {
+  .luz-escena { --abierta: 0.72; --baja: 0.72; height: clamp(400px, calc(100svh - var(--header-h) - 212px), 860px); }
+  .luz-pie { grid-template-columns: 1.25fr 1fr; gap: 3rem; align-items: center; padding-block: 1.3rem; }
+  .luz-telas { order: 3; }
+  .luz .hero-actions { margin-top: 0.9rem; }
+}
+
+/* ---------- Páginas de producto ---------- */
+
+.p-luz .p-antes { padding-top: 0.6rem; }
+.p-luz .p-tabs { margin-bottom: 1rem; }
+.p-luz .crumbs { margin: 0; padding-block: 0.7rem; }
+.p-luz .luz-frase { font-size: clamp(3rem, 9cqw, 7.6rem); }
+.p-luz .hero-sub { margin: 0; max-width: 60ch; }
+.p-luz .hero-badges { margin-top: 0.9rem; }
+.luz-pista { font-size: 1.05rem; color: var(--ink-soft); }
+.luz-pista a { color: var(--sand-dark); font-weight: 600; text-underline-offset: 3px; }
+.luz-tirador--x { cursor: ew-resize; touch-action: pan-y; }
+@media (max-width: 959.98px) { .p-luz .luz-escena { height: clamp(290px, 42svh, 420px); } }
+@media (min-width: 960px) {
+  .p-luz .luz-escena { height: clamp(380px, calc(100svh - var(--header-h) - 262px), 800px); }
+  .p-luz .luz-pie { align-items: start; }
+}
+
+/* Persianas */
+.luz-escena--persiana { --abierta: 0.68; --baja: 0.68; }
+@media (min-width: 960px) { .luz-escena--persiana { --abierta: 0.54; --baja: 0.54; } }
+
+/* Cortinas: la tela se recorre y los pliegues se juntan contra la pared */
+.luz-escena--cortina { --baja: 0.86; }
+.luz-escena--cortina > * { --hoja: calc(0.13 + 0.87 * var(--baja)); --izq: calc(66cqw * var(--hoja)); }
+.luz-escena--cortina .luz-cuarto,
+.luz-escena--cortina .luz-sol,
+.luz-escena--cortina .luz-piso { transition: opacity 0.3s; }
+.pano {
+  position: absolute; top: 0; left: 0;
+  width: var(--ancho); height: min(100%, 0.91 * var(--alto));
+  overflow: hidden;
+  background: url("assets/tela-cortina.jpg") 0 0 / 100% 100%;
+}
+.pano--izq { --ancho: calc(66cqw * var(--hoja)); }
+.pano--der { --ancho: calc(34cqw * var(--hoja)); left: auto; right: 0; transform: scaleX(-1); }
+.sombra-pano { position: absolute; top: 0; bottom: 0; left: var(--izq); right: calc(34cqw * var(--hoja)); box-shadow: inset 16px 0 18px -10px rgba(20, 14, 10, 0.5), inset -16px 0 18px -10px rgba(20, 14, 10, 0.5); }
+.pano--sheer { display: none; filter: grayscale(0.85) brightness(1.75) contrast(0.75); opacity: 0.8; }
+[data-tela="cortina-blackout"] { --bloqueo: 0.9; }
+[data-tela="cortina-doble"] { --bloqueo: 0.95; }
+[data-tela="cortina-sheer"] { --bloqueo: 0.3; }
+[data-tela="cortina-sheer"] .pano--sheer,
+[data-tela="cortina-doble"] .pano--sheer { display: block; }
+[data-tela="cortina-sheer"] .pano--tela { display: none; }
+[data-tela="cortina-doble"] .pano--sheer.pano--izq { --ancho: 66cqw; }
+[data-tela="cortina-doble"] .pano--sheer.pano--der { --ancho: 34cqw; }
+.luz-escena--cortina .luz-frase {
+  left: 0; top: 0; width: var(--izq); height: min(100%, 0.91 * var(--alto));
+  transform: none; overflow: hidden; line-height: 0.88;
+}
+/* la frase va estampada: al abrir se va con la tela hacia la pared */
+.luz-escena--cortina .luz-frase span {
+  position: absolute; right: 0; top: 50%; transform: translateY(-62%);
+  width: calc(66cqw * 0.8782); padding: 0 1rem 0 max(1.25rem, 50cqw - 560px);
+}
+[data-tela="cortina-sheer"] .luz-frase { color: var(--ink); text-shadow: none; }
+.luz-escena--cortina .luz-tirador { left: clamp(5.8rem, var(--izq), calc(100% - 5.8rem)); top: 80%; }
+
+/* Papel tapiz: se cuelga lienzo por lienzo, de izquierda a derecha */
+.luz-escena--papel {
+  --n: 4; --baja: 0.9; --bloqueo: 0;
+  /* piso, zoclo y muro */
+  background: linear-gradient(#6d655d, #585049) 0 100% / 100% 30px no-repeat,
+    linear-gradient(#b9b5aa, #e6e3da 3px, #dbd8ce) 0 calc(100% - 30px) / 100% 16px no-repeat,
+    linear-gradient(100deg, #cfcdc3, #dedcd3 55%, #d2d0c6);
+}
+@media (min-width: 700px) { .luz-escena--papel { --n: 6; } }
+.lienzo {
+  --baja-lienzo: clamp(0, var(--baja) * var(--n) - var(--i), 1);
+  position: absolute; top: 0; left: calc(var(--i) * 100cqw / var(--n));
+  width: calc(100cqw / var(--n) + 0.5px); height: calc(var(--baja-lienzo) * (100% - 46px));
+  background: linear-gradient(rgba(24, 16, 8, 0.18), rgba(24, 16, 8, 0.18)),
+    url("assets/papel-espiga.jpg") calc(var(--i) * -100cqw / var(--n)) 0 / max(100cqw, 355cqh) auto;
+  box-shadow: inset -1px 0 rgba(30, 20, 10, 0.28);
+}
+.lienzo:nth-of-type(n + 5) { display: none; }
+@media (min-width: 700px) { .lienzo:nth-of-type(n + 5) { display: block; } }
+/* el rollo: solo se ve mientras ese lienzo baja */
+.lienzo::after {
+  content: ""; position: absolute; left: -3px; right: -3px; bottom: -11px; height: 22px;
+  background: linear-gradient(#6d5a3f, #c2ab84 35%, #8f7853 70%, #4c3e2b);
+  box-shadow: 0 8px 12px rgba(20, 14, 10, 0.35);
+  opacity: min(clamp(0, (1 - var(--baja-lienzo)) * 40, 1), clamp(0, var(--baja-lienzo) * 40, 1));
+}
+.luz-escena--papel .luz-frase {
+  inset: 0; width: auto; transform: none;
+  display: flex; align-items: center; padding: 0 1.25rem 3.5rem max(1.25rem, 50cqw - 560px);
+  /* se descubre con el papel: solo sobre los lienzos ya colgados */
+  clip-path: inset(0 calc(100% - round(down, var(--baja) * var(--n), 1) * 100% / var(--n)) 46px 0);
+}
+.luz-escena--papel .luz-frase span { max-width: 74cqw; }
+@media (min-width: 700px) { .luz-escena--papel .luz-frase span { max-width: 62cqw; } }
+.luz-escena--papel .luz-tirador { left: clamp(6rem, var(--baja) * 100cqw, calc(100% - 6rem)); top: calc(100% - 78px); }

@@ -28,11 +28,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Sofia+Sans+Extra+Condensed:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=20261229e">
-  <link rel="stylesheet" href="/tracking.css?v=20261229e">
-  <link rel="stylesheet" href="/v2.css?v=20261229e">
-  <link rel="stylesheet" href="/producto.css?v=20261229e">
-  <link rel="stylesheet" href="/tema.css?v=20261229e">
+  <link rel="stylesheet" href="/styles.css?v=20261229f">
+  <link rel="stylesheet" href="/tracking.css?v=20261229f">
+  <link rel="stylesheet" href="/v2.css?v=20261229f">
+  <link rel="stylesheet" href="/producto.css?v=20261229f">
+  <link rel="stylesheet" href="/tema.css?v=20261229f">
+  <link rel="stylesheet" href="/gesto.css?v=20261229f">
 
   <!-- Datos estructurados: el servicio (sin precios ni ofertas), sus preguntas y la ruta de navegación -->
   <script type="application/ld+json">
@@ -124,25 +125,49 @@
 <main>
 
   <!-- ============ INICIO ============ -->
-  <section class="hero p-hero" id="inicio">
-    <div class="container hero-grid">
-      <div class="hero-copy">
-        <!-- Solo en celular: en pantalla grande «Inicio» y los productos ya se ven en el menú -->
-        <a href="/" class="p-inicio"><span aria-hidden="true">←</span> Inicio</a>
-        <nav class="p-tabs" aria-label="Cambiar de producto">
-          <a href="/persianas/" class="is-page" aria-current="page"><img src="/assets/obra-ventanal-jardin-persiana.jpg" alt="" width="900" height="1125" loading="lazy"><span>Persianas</span></a>
-          <a href="/cortinas/"><img src="/assets/cortinas-sheer-visillo-sala.jpeg" alt="" width="1201" height="1309" loading="lazy"><span>Cortinas</span></a>
-          <a href="/papel-tapiz/"><img src="/assets/papel-tapiz-espiga-sala.jpg" alt="" width="900" height="1125" loading="lazy"><span>Papel tapiz</span></a>
-        </nav>
-        <nav class="crumbs" aria-label="Ruta">
-          <ol>
-            <li><a href="/">Inicio</a></li>
-            <li><a href="/#productos">Productos</a></li>
-            <li aria-current="page">Persianas</li>
-          </ol>
-        </nav>
-        <p class="eyebrow">Persianas enrollables</p>
-        <h1>Persianas a la medida en Mérida</h1>
+  <section class="luz p-luz" id="inicio">
+    <div class="container p-antes">
+      <!-- Solo en celular: en pantalla grande «Inicio» y los productos ya se ven en el menú -->
+      <a href="/" class="p-inicio"><span aria-hidden="true">←</span> Inicio</a>
+      <nav class="p-tabs" aria-label="Cambiar de producto">
+        <a href="/persianas/" class="is-page" aria-current="page"><img src="/assets/obra-ventanal-jardin-persiana.jpg" alt="" width="900" height="1125" loading="lazy"><span>Persianas</span></a>
+        <a href="/cortinas/"><img src="/assets/cortinas-sheer-visillo-sala.jpeg" alt="" width="1201" height="1309" loading="lazy"><span>Cortinas</span></a>
+        <a href="/papel-tapiz/"><img src="/assets/papel-tapiz-espiga-sala.jpg" alt="" width="900" height="1125" loading="lazy"><span>Papel tapiz</span></a>
+      </nav>
+      <nav class="crumbs" aria-label="Ruta">
+        <ol>
+          <li><a href="/">Inicio</a></li>
+          <li><a href="/#productos">Productos</a></li>
+          <li aria-current="page">Persianas</li>
+        </ol>
+      </nav>
+    </div>
+    <div class="luz-escena luz-escena--persiana" data-tela="screen" data-gesto="y" data-min="0.12">
+      <div class="luz-lienzo">
+        <!-- Recorte de assets/obra-ventanal-jardin-persiana.jpg (obra de Kahome confirmada). Lo que se mueve encima es simulado. -->
+        <img class="luz-foto" src="/assets/ventana-jardin.jpg" alt="Ventanal de una casa hacia un jardín con palma y muro de piedra" width="1676" height="912" fetchpriority="high">
+        <div class="luz-sol"></div>
+        <div class="luz-piso"></div>
+        <div class="luz-cuarto"></div>
+        <div class="luz-persiana"><div class="luz-tela"></div></div>
+      </div>
+      <h1 class="luz-frase"><span>Persianas a la medida en Mérida</span></h1>
+      <div class="luz-tirador" role="slider" tabindex="0" aria-label="Altura de la persiana" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70" data-valor="Persiana {n}% abajo">
+        <svg viewBox="0 0 16 20" width="14" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l5-5 5 5M3 13l5 5 5-5"/></svg>
+        Súbela o bájala
+      </div>
+      <p class="luz-credito">Foto: obra de Kahome. Persiana simulada.</p>
+    </div>
+    <div class="container luz-pie">
+      <div class="luz-telas">
+        <div class="luz-telas-botones" role="group" aria-label="Prueba una tela">
+          <button type="button" data-pone-tela="blackout" data-texto="Oscuridad total y más fresco." data-enlace="Ver blackout" data-href="#blackout" aria-pressed="false">Blackout</button>
+          <button type="button" data-pone-tela="screen" data-texto="Filtra el sol y conserva la vista." data-enlace="Ver screen" data-href="#screen" aria-pressed="true">Screen</button>
+          <button type="button" data-pone-tela="sheer" data-texto="Muévela y las franjas se cruzan." data-enlace="Ver sheer elegance" data-href="#sheer-elegance" aria-pressed="false">Sheer elegance</button>
+        </div>
+        <p class="luz-que" aria-live="polite">Filtra el sol y conserva la vista. <a href="#screen">Ver screen</a></p>
+      </div>
+      <div class="luz-titulo">
         <p class="hero-sub">Screen, blackout y sheer elegance para frenar el sol de la tarde, dormir a oscuras o ganar privacidad sin cerrarte a la vista. Te asesoramos con muestras, medimos e instalamos en toda Mérida.</p>
         <div class="hero-actions">
           <a href="#" class="btn btn-wa btn-lg btn-wa-lg" data-wa-link>
@@ -156,10 +181,6 @@
           <li>Hecho a la medida</li>
           <li>Instalación profesional</li>
         </ul>
-      </div>
-      <div class="hero-visual">
-        <!-- Obra de Kahome confirmada por Karla (ver index.html, sección #proyectos) -->
-        <img src="/assets/obra-ventanal-jardin-persiana.jpg" alt="Persiana enrollable instalada por Kahome en un ventanal hacia el jardín" class="hero-img" width="900" height="1125" loading="eager">
       </div>
     </div>
   </section>
@@ -494,8 +515,9 @@
     <button type="button" id="marketingReject" class="marketing-optout">No usar publicidad</button>
   </div>
 </section>
-<script src="/tracking.js?v=20261229e"></script>
+<script src="/tracking.js?v=20261229f"></script>
 <script src="/origen.js"></script>
-<script src="/producto.js?v=20261229e"></script>
+<script src="/producto.js?v=20261229f"></script>
+<script src="/gesto.js?v=20261229f"></script>
 </body>
 </html>

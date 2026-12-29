@@ -179,7 +179,7 @@ section.obras { padding-bottom: 0; }
 .testimonial-grid { gap: 2rem; }
 .testimonial { padding: 1.2rem 0 0; background: none; border-top: 2px solid var(--ink); }
 .testimonial p { font-size: 1.12rem; }
-.testimonial .stars, .location-rating .stars { color: #a87200; }
+.testimonial .stars, .location-rating .stars { color: #966500; }
 .review-avatar { background: var(--sand); color: var(--ink); }
 .review-band { background: none; border: 0; border-top: 1px solid var(--linea); padding: 1.6rem 0 0; }
 

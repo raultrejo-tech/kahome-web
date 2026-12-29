@@ -28,11 +28,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Sofia+Sans+Extra+Condensed:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=20261229e">
-  <link rel="stylesheet" href="/tracking.css?v=20261229e">
-  <link rel="stylesheet" href="/v2.css?v=20261229e">
-  <link rel="stylesheet" href="/producto.css?v=20261229e">
-  <link rel="stylesheet" href="/tema.css?v=20261229e">
+  <link rel="stylesheet" href="/styles.css?v=20261229f">
+  <link rel="stylesheet" href="/tracking.css?v=20261229f">
+  <link rel="stylesheet" href="/v2.css?v=20261229f">
+  <link rel="stylesheet" href="/producto.css?v=20261229f">
+  <link rel="stylesheet" href="/tema.css?v=20261229f">
+  <link rel="stylesheet" href="/gesto.css?v=20261229f">
 
   <!-- Datos estructurados: el servicio (sin precios ni ofertas), sus preguntas y la ruta de navegación -->
   <script type="application/ld+json">
@@ -122,25 +123,42 @@
 <main>
 
   <!-- ============ INICIO ============ -->
-  <section class="hero p-hero" id="inicio">
-    <div class="container hero-grid">
-      <div class="hero-copy">
-        <!-- Solo en celular: en pantalla grande «Inicio» y los productos ya se ven en el menú -->
-        <a href="/" class="p-inicio"><span aria-hidden="true">←</span> Inicio</a>
-        <nav class="p-tabs" aria-label="Cambiar de producto">
-          <a href="/persianas/"><img src="/assets/obra-ventanal-jardin-persiana.jpg" alt="" width="900" height="1125" loading="lazy"><span>Persianas</span></a>
-          <a href="/cortinas/"><img src="/assets/cortinas-sheer-visillo-sala.jpeg" alt="" width="1201" height="1309" loading="lazy"><span>Cortinas</span></a>
-          <a href="/papel-tapiz/" class="is-page" aria-current="page"><img src="/assets/papel-tapiz-espiga-sala.jpg" alt="" width="900" height="1125" loading="lazy"><span>Papel tapiz</span></a>
-        </nav>
-        <nav class="crumbs" aria-label="Ruta">
-          <ol>
-            <li><a href="/">Inicio</a></li>
-            <li><a href="/#productos">Productos</a></li>
-            <li aria-current="page">Papel tapiz</li>
-          </ol>
-        </nav>
-        <p class="eyebrow">Papel tapiz</p>
-        <h1>Papel tapiz con instalación en Mérida</h1>
+  <section class="luz p-luz" id="inicio">
+    <div class="container p-antes">
+      <!-- Solo en celular: en pantalla grande «Inicio» y los productos ya se ven en el menú -->
+      <a href="/" class="p-inicio"><span aria-hidden="true">←</span> Inicio</a>
+      <nav class="p-tabs" aria-label="Cambiar de producto">
+        <a href="/persianas/"><img src="/assets/obra-ventanal-jardin-persiana.jpg" alt="" width="900" height="1125" loading="lazy"><span>Persianas</span></a>
+        <a href="/cortinas/"><img src="/assets/cortinas-sheer-visillo-sala.jpeg" alt="" width="1201" height="1309" loading="lazy"><span>Cortinas</span></a>
+        <a href="/papel-tapiz/" class="is-page" aria-current="page"><img src="/assets/papel-tapiz-espiga-sala.jpg" alt="" width="900" height="1125" loading="lazy"><span>Papel tapiz</span></a>
+      </nav>
+      <nav class="crumbs" aria-label="Ruta">
+        <ol>
+          <li><a href="/">Inicio</a></li>
+          <li><a href="/#productos">Productos</a></li>
+          <li aria-current="page">Papel tapiz</li>
+        </ol>
+      </nav>
+    </div>
+    <div class="luz-escena luz-escena--papel" data-gesto="x" data-min="0" data-largo="1">
+      <div class="lienzo" style="--i:0"></div>
+      <div class="lienzo" style="--i:1"></div>
+      <div class="lienzo" style="--i:2"></div>
+      <div class="lienzo" style="--i:3"></div>
+      <div class="lienzo" style="--i:4"></div>
+      <div class="lienzo" style="--i:5"></div>
+      <h1 class="luz-frase"><span>Papel tapiz con instalación en Mérida</span></h1>
+      <div class="luz-tirador luz-tirador--x" role="slider" tabindex="0" aria-label="Cuánto muro está cubierto" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70" data-valor="{n}% del muro cubierto">
+        <svg viewBox="0 0 20 16" width="18" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3L2 8l5 5M13 3l5 5-5 5"/></svg>
+        Cuelga el papel
+      </div>
+      <p class="luz-credito">Muro simulado.</p>
+    </div>
+    <div class="container luz-pie">
+      <div class="luz-telas">
+        <p class="luz-pista">Texturizado, liso o en fibra de vidrio: lo elegimos contigo, con muestras frente a tu muro. <a href="#tipos">Ver tipos de papel</a></p>
+      </div>
+      <div class="luz-titulo">
         <p class="hero-sub">Un muro sin chiste se convierte en el punto focal de la sala, la cabecera de la recámara o la cara de tu recepción. Sin obra ni polvo: te asesoramos con muestras, medimos e instalamos en toda Mérida.</p>
         <div class="hero-actions">
           <a href="#" class="btn btn-wa btn-lg btn-wa-lg" data-wa-link>
@@ -154,10 +172,6 @@
           <li>Sin obra ni polvo</li>
           <li>Instalación profesional</li>
         </ul>
-      </div>
-      <div class="hero-visual">
-        <!-- CONFIRMAR con Karla: que la foto del papel tapiz en espiga sea obra de Kahome (mismo pendiente que en la portada) -->
-        <img src="/assets/papel-tapiz-espiga-sala.jpg" alt="Muro de sala con papel tapiz en espiga" class="hero-img" width="900" height="1125" loading="eager">
       </div>
     </div>
   </section>
@@ -428,9 +442,10 @@
     <button type="button" id="marketingReject" class="marketing-optout">No usar publicidad</button>
   </div>
 </section>
-<script src="/tracking.js?v=20261229e"></script>
+<script src="/tracking.js?v=20261229f"></script>
 <script src="/origen.js"></script>
-<script src="/producto.js?v=20261229e"></script>
+<script src="/producto.js?v=20261229f"></script>
+<script src="/gesto.js?v=20261229f"></script>
 </body>
 </html>
 
