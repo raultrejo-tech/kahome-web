@@ -219,7 +219,7 @@
 [data-tela="papel-lineas"] .lienzo { --papel: url("assets/papel-lineas.svg"); --papel-ancho: clamp(240px, 27cqw, 430px); --rollo: linear-gradient(#a59e90, #fbf8f1 35%, #cfc8ba 70%, #8a8376); }
 [data-tela="papel-lineas"] .lienzo::before { display: none; }
 [data-tela="papel-lineas"] .luz-frase { color: var(--ink); text-shadow: 0 0 14px #e7e1d6, 0 0 5px #e7e1d6; }
-.luz-escena--papel ~ .luz-pie .luz-telas-botones { grid-template-columns: repeat(4, 1fr); }
+.luz-escena--papel ~ .luz-pie .luz-telas-botones { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 1fr; } /* sirve con 3 o 4 diseños */
 .lienzo:nth-of-type(n + 5) { display: none; }
 @media (min-width: 700px) { .lienzo:nth-of-type(n + 5) { display: block; } }
 /* el rollo: solo se ve mientras ese lienzo baja */
