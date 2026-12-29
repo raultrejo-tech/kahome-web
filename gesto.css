@@ -116,6 +116,7 @@
 .luz-pie { display: grid; gap: 1.1rem; padding-block: 1rem 2rem; }
 .luz-telas { display: grid; gap: 0.5rem; }
 .luz-telas-botones { display: grid; grid-template-columns: repeat(3, 1fr); border: 1.5px solid var(--ink); }
+.luz-telas-botones--2 { grid-template-columns: repeat(2, 1fr); }
 .luz-telas-botones button {
   min-height: 46px; padding: 0 0.4rem;
   border: 0; background: none; color: var(--ink);
@@ -149,8 +150,6 @@
 .p-luz .luz-frase { font-size: clamp(3rem, 9cqw, 7.6rem); }
 .p-luz .hero-sub { margin: 0; max-width: 60ch; }
 .p-luz .hero-badges { margin-top: 0.9rem; }
-.luz-pista { font-size: 1.05rem; color: var(--ink-soft); }
-.luz-pista a { color: var(--sand-dark); font-weight: 600; text-underline-offset: 3px; }
 .luz-tirador--x { cursor: ew-resize; touch-action: pan-y; }
 @media (max-width: 959.98px) { .p-luz .luz-escena { height: clamp(290px, 42svh, 420px); } }
 @media (min-width: 960px) {
@@ -204,23 +203,25 @@
   /* piso, zoclo y muro */
   background: linear-gradient(#6d655d, #585049) 0 100% / 100% 30px no-repeat,
     linear-gradient(#b9b5aa, #e6e3da 3px, #dbd8ce) 0 calc(100% - 30px) / 100% 16px no-repeat,
-    linear-gradient(100deg, #cfcdc3, #dedcd3 55%, #d2d0c6);
+    url("assets/muro-viejo.jpg") 100% 0 / cover; /* pared dibujada, no es de un cliente */
 }
 @media (min-width: 700px) { .luz-escena--papel { --n: 6; } }
 .lienzo {
   --baja-lienzo: clamp(0, var(--baja) * var(--n) - var(--i), 1);
   position: absolute; top: 0; left: calc(var(--i) * 100cqw / var(--n));
   width: calc(100cqw / var(--n) + 0.5px); height: calc(var(--baja-lienzo) * (100% - 46px));
-  background: linear-gradient(rgba(24, 16, 8, 0.18), rgba(24, 16, 8, 0.18)),
-    url("assets/papel-espiga.jpg") calc(var(--i) * -100cqw / var(--n)) 0 / max(100cqw, 355cqh) auto;
+  background: var(--papel) calc(var(--i) * -100cqw / var(--n)) 0 / var(--papel-ancho) auto;
   box-shadow: inset -1px 0 rgba(30, 20, 10, 0.28);
 }
+.lienzo { --papel: url("assets/papel-espiga.jpg"); --papel-ancho: max(100cqw, 355cqh); }
+.lienzo::before { content: ""; position: absolute; inset: 0; background: rgba(24, 16, 8, 0.18); }
+[data-tela="papel-hojas"] .lienzo { --papel: url("assets/papel-hojas.svg"); --papel-ancho: clamp(230px, 27cqw, 420px); --rollo: linear-gradient(#24452f, #8fae92 35%, #3f6b50 70%, #142a1e); }
 .lienzo:nth-of-type(n + 5) { display: none; }
 @media (min-width: 700px) { .lienzo:nth-of-type(n + 5) { display: block; } }
 /* el rollo: solo se ve mientras ese lienzo baja */
 .lienzo::after {
   content: ""; position: absolute; left: -3px; right: -3px; bottom: -11px; height: 22px;
-  background: linear-gradient(#6d5a3f, #c2ab84 35%, #8f7853 70%, #4c3e2b);
+  background: var(--rollo, linear-gradient(#6d5a3f, #c2ab84 35%, #8f7853 70%, #4c3e2b));
   box-shadow: 0 8px 12px rgba(20, 14, 10, 0.35);
   opacity: min(clamp(0, (1 - var(--baja-lienzo)) * 40, 1), clamp(0, var(--baja-lienzo) * 40, 1));
 }

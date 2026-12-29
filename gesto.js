@@ -12,6 +12,9 @@
   const MIN = Number(escena.dataset.min);
   let baja = parseFloat(getComputedStyle(escena).getPropertyValue("--baja"));
   let anim = 0;
+  let final = baja;
+  const papel = !botones.length ? false : botones[0].dataset.poneTela.startsWith("papel");
+  const conMovimiento = window.matchMedia("(prefers-reduced-motion: no-preference)").matches;
 
   function poner(v) {
     baja = Math.min(1, Math.max(MIN, v));
@@ -68,15 +71,20 @@
       a.href = b.dataset.href;
       a.textContent = b.dataset.enlace;
       que.replaceChildren(`${b.dataset.texto} `, a);
+      // otro diseño: se quita el anterior, se ve la pared y se cuelga el nuevo
+      if (papel && conMovimiento) {
+        poner(0);
+        mover(final, 1900);
+      }
     })
   );
 
   escena.classList.add("lista");
-  const final = baja;
+  final = baja;
   poner(final);
   // una sola entrada: la tela se cierra (o el papel se cuelga) al abrir la página
-  if (!location.hash && window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
-    poner(horizontal ? 0.25 : 0.3);
+  if (!location.hash && conMovimiento) {
+    poner(papel ? 0 : horizontal ? 0.25 : 0.3);
     setTimeout(() => mover(final, 1500), 350);
   }
 })();
