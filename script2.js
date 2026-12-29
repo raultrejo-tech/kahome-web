@@ -71,6 +71,7 @@ const PRODUCTOS = {
   persianas: { nombre: "Persianas", prefiere: "Persiana" },
   cortinas: { nombre: "Cortinas", prefiere: "Cortina" },
   "papel-tapiz": { nombre: "Papel tapiz", problema: "muro" },
+  "piso-spc": { nombre: "Piso SPC", problema: "piso" },
 };
 let productoInteres = "";
 

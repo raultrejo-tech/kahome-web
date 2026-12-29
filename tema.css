@@ -15,6 +15,7 @@
   --sand-dark: #2c5a40;  /* hoja: enlaces y foco */
   --tela: #5f5148;       /* la persiana de la foto */
   --hoja: #24402f;
+  --petroleo: #23495a;   /* el muro del cuarto de pisos */
   --linea: rgba(23, 33, 27, 0.22);
   --radius: 0;
   --radius-lg: 0;
@@ -27,6 +28,7 @@
 }
 .de-cortinas { --prod: var(--sand); --prod-texto: var(--ink); }
 .de-papel { --prod: var(--hoja); }
+.de-piso { --prod: var(--petroleo); }
 
 /* ---------- Letra ---------- */
 
@@ -128,6 +130,9 @@ main.legal h2 { font-size: 1.8rem; font-weight: 700; line-height: 1.05; }
 .muestra--blackout::before { background: var(--tela) url("assets/tela-persiana.jpg") bottom / cover; }
 .muestra--sheer::before { background: repeating-linear-gradient(0deg, #5b4d44 0 22px, rgba(91, 77, 68, 0.5) 22px 44px); }
 
+.muestra--piso { background: var(--tablas) 0 30% / 100% auto; }
+.muestra--piso::before { display: none; }
+
 /* ---------- Comparativa ---------- */
 
 .compare h3 { font: 700 clamp(2rem, 3.6vw, 2.9rem)/0.95 var(--titular); letter-spacing: 0; }
@@ -214,3 +219,10 @@ section.obras { padding-bottom: 0; }
 .p-otros a, .p-otros a:hover { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; color: inherit; text-decoration: underline; text-underline-offset: 5px; }
 .footer-cols h2 { font: 700 1.7rem/1 var(--titular); letter-spacing: 0; text-transform: none; }
 .footer-tagline { letter-spacing: 0; text-transform: none; font-size: 1rem; }
+
+/* ---------- Cuatro productos en los accesos con foto y en el menú ---------- */
+
+.p-tabs, .hero-prod { grid-template-columns: repeat(4, 1fr); gap: 0.45rem; }
+.p-tabs span, .hero-prod span { font-size: 0.9rem; white-space: nowrap; }
+@media (min-width: 768px) and (max-width: 1023px) { .nav { gap: 0.8rem; } .nav a { font-size: 0.88rem; } .header-logo img { width: 112px; } }
+@media (max-width: 359px) { .p-tabs, .hero-prod { gap: 0.3rem; } .p-tabs span, .hero-prod span { font-size: 0.78rem; padding-inline: 0; } }
