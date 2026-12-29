@@ -31,7 +31,7 @@
   display: inline-flex; align-items: center; min-height: 44px;
   color: inherit; font-weight: 500; text-underline-offset: 4px;
 }
-.lugar-wa { font-weight: 600; }
+.lugar-wa { gap: 0.28em; font-weight: 600; }
 .lugar-tipos a:focus-visible, .lugar-wa:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
 .lugar-item--persianas { background: var(--tela); }
 .lugar-item--cortinas { background: var(--sand); color: var(--ink); }
@@ -66,3 +66,20 @@
 .luz-titulo .nota-google { margin-top: 0.2rem; }
 .resenas { padding-bottom: 0; }
 .resenas .testimonial-grid { margin-top: 1.6rem; }
+
+/* Celular y tablet: los productos en tarjetas de dos en dos. En celular solo foto, nombre, frase corta y «Cotizar»;
+   los tipos están en la página de cada producto. */
+@media (max-width: 959.98px) {
+  .lugar { display: grid; grid-template-columns: 1fr 1fr; }
+  .lugar-item { grid-template-rows: auto 1fr; }
+  .lugar-foto { aspect-ratio: 4 / 3; }
+  .lugar-texto { display: flex; flex-direction: column; align-items: flex-start; }
+  .lugar-wa { margin-top: auto; }
+}
+@media (max-width: 767.98px) {
+  .lugar-texto { padding: 0.9rem 0.9rem 0.4rem 1.25rem; }
+  .lugar-item:nth-child(even) .lugar-texto { padding-left: 0.9rem; }
+  .lugar-item h2 { font-size: clamp(1.8rem, 8vw, 2.6rem); }
+  .lugar-texto p { margin-top: 0.3rem; font-size: 1rem; line-height: 1.35; }
+  .lugar-tipos, .lugar-largo { display: none; }
+}
