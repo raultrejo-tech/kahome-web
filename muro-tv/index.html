@@ -26,15 +26,18 @@
   <link rel="icon" type="image/jpeg" href="/assets/logo-circular.jpg">
   <link rel="apple-touch-icon" href="/assets/logo-circular.jpg">
 
+  <!-- El fondo de la escena va en CSS: se pide desde aquí para que salga primero -->
+  <link rel="preload" as="image" type="image/webp" href="/assets/muro-tv/base-m.webp" media="(max-width: 699.98px)" fetchpriority="high">
+  <link rel="preload" as="image" type="image/webp" href="/assets/muro-tv/base.webp" media="(min-width: 700px)" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Sofia+Sans+Extra+Condensed:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=20261229q">
-  <link rel="stylesheet" href="/tracking.css?v=20261229q">
-  <link rel="stylesheet" href="/v2.css?v=20261229q">
-  <link rel="stylesheet" href="/producto.css?v=20261229q">
-  <link rel="stylesheet" href="/tema.css?v=20261229q">
-  <link rel="stylesheet" href="/gesto.css?v=20261229q">
+  <link rel="stylesheet" href="/styles.css?v=20261229r">
+  <link rel="stylesheet" href="/tracking.css?v=20261229r">
+  <link rel="stylesheet" href="/v2.css?v=20261229r">
+  <link rel="stylesheet" href="/producto.css?v=20261229r">
+  <link rel="stylesheet" href="/tema.css?v=20261229r">
+  <link rel="stylesheet" href="/gesto.css?v=20261229r">
 
   <!-- Datos estructurados: el servicio (sin precios ni ofertas), sus preguntas y la ruta de navegación -->
   <script type="application/ld+json">
@@ -110,7 +113,7 @@
 <header class="header" id="header">
   <div class="header-inner container">
     <a href="/" class="header-logo" aria-label="Kahome Decoración — inicio">
-      <img src="/assets/logo-kahome.png" alt="Kahome Decoración — Profesionales en decoración" width="150" height="45">
+      <img src="/assets/logo-kahome.webp" alt="Kahome Decoración — Profesionales en decoración" width="150" height="45">
     </a>
     <nav class="nav" id="nav" aria-label="Navegación principal">
       <a href="/">Inicio</a>
@@ -141,12 +144,12 @@
         <a href="/" class="p-inicio"><span aria-hidden="true">←</span> Inicio</a>
       </div>
       <nav class="p-tabs" aria-label="Cambiar de producto">
-        <a href="/persianas/"><img src="/assets/obra-ventanal-jardin-persiana.jpg" alt="" width="900" height="1125" loading="lazy"><span>Persianas</span></a>
-        <a href="/cortinas/"><img src="/assets/cortinas-sheer-visillo-sala.jpeg" alt="" width="1201" height="1309" loading="lazy"><span>Cortinas</span></a>
-        <a href="/papel-tapiz/"><img src="/assets/papel-tapiz-espiga-sala.jpg" alt="" width="900" height="1125" loading="lazy"><span>Papel tapiz</span></a>
-        <a href="/piso-spc/"><img src="/assets/piso-spc.jpg" alt="" width="1200" height="750" loading="lazy"><span>Pisos</span></a>
-        <a href="/muro-tv/" class="is-page" aria-current="page"><img src="/assets/muro-tv/muro-tv.jpg" alt="" width="1200" height="628" loading="lazy"><span>Muros de TV</span></a>
-        <a href="/pasto-y-follaje/"><img src="/assets/pasto-follaje/pasto-follaje.jpg" alt="" width="1200" height="628" loading="lazy"><span>Pasto y follaje</span></a>
+        <a href="/persianas/"><img src="/assets/mini/persianas.webp" alt="" width="360" height="225" loading="lazy"><span>Persianas</span></a>
+        <a href="/cortinas/"><img src="/assets/mini/cortinas.webp" alt="" width="360" height="225" loading="lazy"><span>Cortinas</span></a>
+        <a href="/papel-tapiz/"><img src="/assets/mini/papel-tapiz.webp" alt="" width="360" height="225" loading="lazy"><span>Papel tapiz</span></a>
+        <a href="/piso-spc/"><img src="/assets/mini/piso-spc.webp" alt="" width="360" height="225" loading="lazy"><span>Pisos</span></a>
+        <a href="/muro-tv/" class="is-page" aria-current="page"><img src="/assets/mini/muro-tv.webp" alt="" width="360" height="225" loading="lazy"><span>Muros de TV</span></a>
+        <a href="/pasto-y-follaje/"><img src="/assets/mini/pasto-y-follaje.webp" alt="" width="360" height="225" loading="lazy"><span>Pasto y follaje</span></a>
       </nav>
       <nav class="crumbs" aria-label="Ruta">
         <ol>
@@ -413,11 +416,11 @@
     <button type="button" id="marketingReject" class="marketing-optout">No usar publicidad</button>
   </div>
 </section>
-<script src="/tracking.js?v=20261229q"></script>
+<script src="/tracking.js?v=20261229r"></script>
 <script src="/origen.js"></script>
-<script src="/producto.js?v=20261229q"></script>
-<script src="/subir.js?v=20261229q"></script>
-<script src="/gesto.js?v=20261229q"></script>
+<script src="/producto.js?v=20261229r"></script>
+<script src="/subir.js?v=20261229r"></script>
+<script src="/gesto.js?v=20261229r"></script>
 </body>
 </html>
 

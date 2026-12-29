@@ -30,12 +30,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Sofia+Sans+Extra+Condensed:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261229q">
-  <link rel="stylesheet" href="tracking.css?v=20261229q">
-  <link rel="stylesheet" href="v2.css?v=20261229q">
-  <link rel="stylesheet" href="tema.css?v=20261229q">
-  <link rel="stylesheet" href="gesto.css?v=20261229q">
-  <link rel="stylesheet" href="inicio.css?v=20261229q">
+  <link rel="stylesheet" href="styles.css?v=20261229r">
+  <link rel="stylesheet" href="tracking.css?v=20261229r">
+  <link rel="stylesheet" href="v2.css?v=20261229r">
+  <link rel="stylesheet" href="tema.css?v=20261229r">
+  <link rel="stylesheet" href="gesto.css?v=20261229r">
+  <link rel="stylesheet" href="inicio.css?v=20261229r">
 
   <!-- Datos estructurados para Google (rich results) -->
   <script type="application/ld+json">
@@ -115,7 +115,7 @@
 <header class="header" id="header">
   <div class="header-inner container">
     <a href="#inicio" class="header-logo" aria-label="Kahome Decoración — inicio">
-      <img src="assets/logo-kahome.png" alt="Kahome Decoración — Profesionales en decoración" width="150" height="45">
+      <img src="assets/logo-kahome.webp" alt="Kahome Decoración — Profesionales en decoración" width="150" height="45">
     </a>
     <nav class="nav" id="nav" aria-label="Navegación principal">
       <a href="#inicio">Inicio</a>
@@ -143,18 +143,21 @@
     <div class="container luz-productos">
       <p class="prod-titulo">Nuestros productos</p>
       <ul class="hero-prod" aria-label="Productos">
-        <li><a href="/persianas/"><img src="assets/obra-ventanal-jardin-persiana.jpg" alt="" width="900" height="1125"><span>Persianas</span></a></li>
-        <li><a href="/cortinas/"><img src="assets/cortinas-sheer-visillo-sala.jpeg" alt="" width="1201" height="1309"><span>Cortinas</span></a></li>
-        <li><a href="/papel-tapiz/"><img src="assets/papel-tapiz-espiga-sala.jpg" alt="" width="900" height="1125"><span>Papel tapiz</span></a></li>
-        <li><a href="/piso-spc/"><img src="assets/piso-spc.jpg" alt="" width="1200" height="750"><span>Pisos</span></a></li>
-        <li><a href="/muro-tv/"><img src="assets/muro-tv/muro-tv.jpg" alt="" width="1200" height="628"><span>Muros de TV</span></a></li>
-        <li><a href="/pasto-y-follaje/"><img src="assets/pasto-follaje/pasto-follaje.jpg" alt="" width="1200" height="628"><span>Pasto y follaje</span></a></li>
+        <li><a href="/persianas/"><img src="assets/mini/persianas.webp" alt="" width="360" height="225" loading="lazy"><span>Persianas</span></a></li>
+        <li><a href="/cortinas/"><img src="assets/mini/cortinas.webp" alt="" width="360" height="225" loading="lazy"><span>Cortinas</span></a></li>
+        <li><a href="/papel-tapiz/"><img src="assets/mini/papel-tapiz.webp" alt="" width="360" height="225" loading="lazy"><span>Papel tapiz</span></a></li>
+        <li><a href="/piso-spc/"><img src="assets/mini/piso-spc.webp" alt="" width="360" height="225" loading="lazy"><span>Pisos</span></a></li>
+        <li><a href="/muro-tv/"><img src="assets/mini/muro-tv.webp" alt="" width="360" height="225" loading="lazy"><span>Muros de TV</span></a></li>
+        <li><a href="/pasto-y-follaje/"><img src="assets/mini/pasto-y-follaje.webp" alt="" width="360" height="225" loading="lazy"><span>Pasto y follaje</span></a></li>
       </ul>
     </div>
     <div class="luz-escena" data-tela="blackout" data-gesto="y" data-min="0.12">
       <div class="luz-lienzo">
         <!-- Recorte de assets/obra-ventanal-jardin-persiana.jpg (obra de Kahome confirmada). La persiana de encima es simulada. -->
-        <img class="luz-foto" src="assets/ventana-jardin.jpg" alt="Ventanal de una casa hacia un jardín con palma y muro de piedra" width="1676" height="912" fetchpriority="high">
+        <picture>
+          <source media="(max-width: 959.98px)" srcset="assets/ventana-jardin-m.webp" width="1100" height="599">
+          <img class="luz-foto" src="assets/ventana-jardin.webp" alt="Ventanal de una casa hacia un jardín con palma y muro de piedra" width="1676" height="912" fetchpriority="high">
+        </picture>
         <div class="luz-sol"></div>
         <div class="luz-piso"></div>
         <div class="luz-cuarto"></div>
@@ -731,10 +734,10 @@
     <button type="button" id="marketingReject" class="marketing-optout">No usar publicidad</button>
   </div>
 </section>
-<script src="tracking.js?v=20261229q"></script>
+<script src="tracking.js?v=20261229r"></script>
 <script src="origen.js"></script>
-<script src="script2.js?v=20261229q"></script>
-<script src="subir.js?v=20261229q"></script>
-<script src="gesto.js?v=20261229q"></script>
+<script src="script2.js?v=20261229r"></script>
+<script src="subir.js?v=20261229r"></script>
+<script src="gesto.js?v=20261229r"></script>
 </body>
 </html>

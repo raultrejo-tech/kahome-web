@@ -199,11 +199,12 @@
 /* Papel tapiz: se cuelga lienzo por lienzo, de izquierda a derecha */
 .luz-escena--papel {
   --n: 4; --baja: 0.9; --bloqueo: 0;
-  background: url("assets/muro-viejo.jpg") 100% 0 / cover; /* pared dibujada, no es de un cliente */
+  background: url("assets/muro-viejo.webp") 100% 0 / cover; /* pared dibujada, no es de un cliente */
 }
 .luz-escena--papel > * { --pie: clamp(76px, 24cqh, 170px); } /* piso SPC, fijo: solo se mueve el papel */
 .luz-escena--papel .suelo { inset: auto 0 0; height: var(--pie); }
-.luz-escena--papel .suelo-plano { background: linear-gradient(rgba(20, 14, 10, 0.5), transparent 16%), url("assets/piso-miel.jpg") 50% 0 / max(33.4cqw, 76cqh) 100%; }
+.luz-escena--papel .suelo-plano { background: linear-gradient(rgba(20, 14, 10, 0.5), transparent 16%), url("assets/piso-miel.webp") 50% 0 / max(33.4cqw, 76cqh) 100%; }
+@media (max-width: 699.98px) { .luz-escena--papel { background-image: url("assets/muro-viejo-m.webp"); } }
 @media (min-width: 700px) { .luz-escena--papel { --n: 6; } }
 .lienzo {
   --baja-lienzo: clamp(0, var(--baja) * var(--n) - var(--i), 1);
@@ -215,7 +216,7 @@
 .lienzo { --papel: url("assets/papel-espiga.jpg"); --papel-ancho: max(100cqw, 355cqh); }
 .lienzo::before { content: ""; position: absolute; inset: 0; background: rgba(24, 16, 8, 0.18); }
 [data-tela="papel-hojas"] .lienzo { --papel: url("assets/papel-hojas.svg"); --papel-ancho: clamp(230px, 27cqw, 420px); --rollo: linear-gradient(#24452f, #8fae92 35%, #3f6b50 70%, #142a1e); }
-[data-tela="papel-mineral"] .lienzo { --papel: url("assets/papel-mineral.jpg"); --papel-ancho: max(100cqw, 224cqh); --rollo: linear-gradient(#4a626b, #b3c2c5 35%, #768f96 70%, #33464d); }
+[data-tela="papel-mineral"] .lienzo { --papel: url("assets/papel-mineral.webp"); --papel-ancho: max(100cqw, 224cqh); --rollo: linear-gradient(#4a626b, #b3c2c5 35%, #768f96 70%, #33464d); }
 [data-tela="papel-lineas"] .lienzo { --papel: url("assets/papel-lineas.svg"); --papel-ancho: clamp(240px, 27cqw, 430px); --rollo: linear-gradient(#a59e90, #fbf8f1 35%, #cfc8ba 70%, #8a8376); }
 [data-tela="papel-lineas"] .lienzo::before { display: none; }
 [data-tela="papel-lineas"] .luz-frase { color: var(--ink); text-shadow: 0 0 14px #e7e1d6, 0 0 5px #e7e1d6; }
@@ -250,7 +251,7 @@
   background:
     linear-gradient(105deg, transparent 52%, rgba(255, 214, 140, 0.24) 52.2% 66%, transparent 66.2% 69%, rgba(255, 214, 140, 0.24) 69.2% 83%, transparent 83.2%),
     linear-gradient(rgba(14, 26, 32, 0.46), rgba(14, 26, 32, 0.26)),
-    url("assets/papel-mineral.jpg") 0 0 / max(100cqw, 224cqh) auto;
+    url("assets/papel-mineral.webp") 0 0 / max(100cqw, 224cqh) auto;
 }
 @media (min-width: 700px) { .luz-escena--piso { --n: 12; } }
 .suelo { position: absolute; inset: var(--muro) 0 0; overflow: hidden; perspective: 300cqh; perspective-origin: 50% -30cqh; }
@@ -258,7 +259,7 @@
 .suelo-plano {
   position: absolute; top: 10px; left: 0; width: 100%; height: 150cqh;
   transform: rotateX(84deg); transform-origin: 50% 0; transform-style: preserve-3d;
-  background: url("assets/piso-viejo.jpg") 50% 0 / max(100cqw, 230cqh) auto;
+  background: url("assets/piso-viejo.webp") 50% 0 / max(100cqw, 230cqh) auto;
 }
 .tabla {
   --entra: clamp(0, var(--baja) * var(--n) - var(--i), 1);
@@ -270,9 +271,9 @@
 }
 .tabla:nth-child(n + 7) { display: none; }
 @media (min-width: 700px) { .tabla:nth-child(n + 7) { display: block; } }
-[data-tela="piso-miel"] { --tablas: url("assets/piso-miel.jpg"); }
-[data-tela="piso-claro"] { --tablas: url("assets/piso-claro.jpg"); }
-[data-tela="piso-gris"] { --tablas: url("assets/piso-gris.jpg"); }
+[data-tela="piso-miel"] { --tablas: url("assets/piso-miel.webp"); }
+[data-tela="piso-claro"] { --tablas: url("assets/piso-claro.webp"); }
+[data-tela="piso-gris"] { --tablas: url("assets/piso-gris.webp"); }
 /* luz de la ventana sobre el piso, y sombra al fondo */
 .suelo-sol {
   position: absolute; inset: var(--muro) 0 0; pointer-events: none;
