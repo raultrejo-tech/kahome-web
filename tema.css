@@ -169,7 +169,6 @@ main.legal h2 { font-size: 1.8rem; font-weight: 700; line-height: 1.05; }
 .project-card h3 { font: 700 clamp(2rem, 3vw, 2.7rem)/0.95 var(--titular); letter-spacing: 0; }
 .project-card figcaption p { color: inherit; font-size: 1rem; max-width: 40ch; }
 .obra-colonia { color: inherit; font-size: 0.95rem; font-weight: 500; letter-spacing: 0; text-transform: none; }
-.projects .project-card:nth-child(1) { --prod: var(--sand); --prod-texto: var(--ink); }
 @media (min-width: 640px) {
   .project-grid { grid-auto-flow: column; grid-auto-columns: 1fr; grid-template-columns: none; }
   .project-grid--two { grid-template-columns: none; }
@@ -237,7 +236,7 @@ section.obras { padding-bottom: 0; }
   .nav a[href="/"], .nav a[href="#inicio"], .nav-cta-largo { display: none; }
 }
 @media (min-width: 768px) and (max-width: 1099.98px) { .nav { gap: 0.8rem; } .nav a { font-size: 0.88rem; } .header-logo img { width: 112px; } }
-@media (min-width: 768px) and (max-width: 899.98px) { .nav a[href$="#proyectos"], .nav a[href$="#contacto"] { display: none; } }
+@media (min-width: 768px) and (max-width: 899.98px) { .nav a[href="/proyectos/"], .nav a[href$="#contacto"] { display: none; } }
 @media (max-width: 374.98px) { .p-tabs, .hero-prod { gap: 0.3rem; } .p-tabs span, .hero-prod span { font-size: 0.74rem; } }
 
 /* ---------- «Nuestros productos» (celular) y botón para volver arriba ---------- */
@@ -267,3 +266,25 @@ section.obras { padding-bottom: 0; }
 .nota-google a { display: inline-block; padding: 0.55rem 0; color: var(--ink); text-underline-offset: 4px; }
 .nota-google .stars { color: #966500; letter-spacing: 1px; }
 .nota-google a:focus-visible, .testimonial-grid:focus-visible { outline: 3px solid var(--sand-dark); outline-offset: 2px; }
+
+/* ---------- «Nuestros productos» en celular: igual en la portada y en cada producto, sin marcar ninguno ---------- */
+.p-tabs a, .luz .hero-prod a { border: 0; border-radius: 0; background: none; color: var(--ink); text-align: left; box-shadow: none; }
+.p-tabs img, .hero-prod img { aspect-ratio: 16 / 10; }
+.p-tabs span, .luz .hero-prod span { padding: 0.35rem 0; }
+.p-luz .p-tabs { margin-bottom: 0.9rem; }
+@media (max-width: 767.98px) {
+  .prod-cabeza { margin-bottom: 0.6rem; }
+  .prod-cabeza .p-inicio { margin-block: -0.7rem; } /* conserva el área de toque sin empujar el título */
+}
+
+/* ---------- Página de proyectos ---------- */
+.obras-pagina { padding-top: calc(var(--header-h) + 1.4rem); }
+.obras-pagina h1 { font: 700 clamp(3rem, 7vw, 6rem)/0.92 var(--titular); max-width: 14ch; }
+.obras-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 2.4rem 1.4rem; margin-top: 2rem; }
+.obra { margin: 0; }
+.obra img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+.obra figcaption { padding-top: 0.6rem; }
+.obra h2 { font: 700 clamp(1.9rem, 2.6vw, 2.4rem)/1 var(--titular); }
+.obra p { margin-top: 0.4rem; color: var(--ink-soft); }
+.obra-producto, .obra-wa { display: inline-flex; align-items: center; min-height: 44px; color: var(--sand-dark); font-weight: 600; text-underline-offset: 4px; }
+.obra-producto:focus-visible, .obra-wa:focus-visible { outline: 3px solid var(--sand-dark); outline-offset: 2px; }
