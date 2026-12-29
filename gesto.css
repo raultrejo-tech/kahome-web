@@ -242,7 +242,15 @@
 /* Piso SPC: cuarto en perspectiva; cada tabla entra desde el frente y se acomoda junto a la anterior */
 .luz-escena--piso {
   --n: 6; --baja: 0.72; --bloqueo: 0; --muro: 47%;
-  background: linear-gradient(105deg, rgba(255, 214, 140, 0) 52%, rgba(255, 214, 140, 0.2) 52.2% 66%, rgba(255, 214, 140, 0) 66.2% 69%, rgba(255, 214, 140, 0.2) 69.2% 83%, rgba(255, 214, 140, 0) 83.2%), var(--petroleo);
+  background: var(--petroleo);
+}
+/* papel tapiz en el muro, fijo: solo se mueve el piso. Encima, la luz de la ventana */
+.muro-papel {
+  position: absolute; inset: 0 0 calc(100% - var(--muro));
+  background:
+    linear-gradient(105deg, transparent 52%, rgba(255, 214, 140, 0.24) 52.2% 66%, transparent 66.2% 69%, rgba(255, 214, 140, 0.24) 69.2% 83%, transparent 83.2%),
+    linear-gradient(rgba(14, 26, 32, 0.46), rgba(14, 26, 32, 0.26)),
+    url("assets/papel-mineral.jpg") 0 0 / max(100cqw, 224cqh) auto;
 }
 @media (min-width: 700px) { .luz-escena--piso { --n: 12; } }
 .suelo { position: absolute; inset: var(--muro) 0 0; overflow: hidden; perspective: 300cqh; perspective-origin: 50% -30cqh; }
