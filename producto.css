@@ -106,10 +106,35 @@ html { scroll-padding-top: calc(var(--header-h) + 48px + 12px); }
 .tipo-card .tipo-lead { color: var(--sand-dark); font-weight: 500; font-size: 0.92rem; margin-top: 0.3rem; }
 .tipo-card p:not(.tipo-lead) { color: var(--ink-soft); font-size: 0.95rem; margin-top: 0.7rem; }
 .tipo-card { display: flex; flex-direction: column; align-items: flex-start; }
+.tipo-foto { width: calc(100% + 2.8rem); max-width: none; height: auto; aspect-ratio: 4 / 3; object-fit: cover; margin: -1.5rem -1.4rem 1.2rem; border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+.tipo-card p.tipo-ideal { width: 100%; margin-top: auto; color: var(--ink); }
+.tipo-ideal strong { display: block; margin-top: 1rem; padding-top: 0.8rem; border-top: 1px solid var(--cream-dark); font-size: 0.85rem; font-weight: 500; color: var(--sand-dark); }
 .tipo-card:target { border-color: var(--ink); box-shadow: var(--shadow); }
-.tipo-wa { margin-top: auto; padding-top: 0.9rem; min-height: 44px; color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--wa); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.tipo-wa { padding-top: 0.9rem; min-height: 44px; color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--wa); text-decoration-thickness: 2px; text-underline-offset: 5px; }
 .tipo-wa:focus-visible { outline: 3px solid var(--sand-dark); outline-offset: 2px; }
 .tipos .compare { margin-top: 3rem; }
+
+/* comparativa en celular: un tipo a la vez, con pestañas (las crea producto.js) */
+.compare-tabs { display: none; }
+@media (max-width: 767.98px) {
+  .compare-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.3rem; margin-top: 1.2rem; padding: 0.3rem; background: var(--cream); border-radius: var(--radius); }
+  .compare-tabs button {
+    min-height: 44px; padding: 0.3rem;
+    border: 0; border-radius: 10px;
+    background: none; color: var(--ink);
+    font: 500 0.95rem/1.2 var(--font);
+    cursor: pointer;
+  }
+  .compare-tabs button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+  .compare-tabs button:focus-visible { outline: 3px solid var(--sand-dark); outline-offset: 2px; }
+  .compare-tabs + .compare-wrap { margin-top: 0.8rem; overflow: hidden; }
+  .compare-tabs + .compare-wrap .compare-table { min-width: 0; }
+  .compare-tabs + .compare-wrap thead { display: none; }
+  .compare-tabs + .compare-wrap tbody th { width: 42%; white-space: normal; }
+  .compare-wrap[data-ver="1"] td:not(:nth-child(2)),
+  .compare-wrap[data-ver="2"] td:not(:nth-child(3)),
+  .compare-wrap[data-ver="3"] td:not(:nth-child(4)) { display: none; }
+}
 
 /* ---------- Cómo trabajamos: 5 pasos ---------- */
 

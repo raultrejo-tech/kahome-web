@@ -67,6 +67,29 @@
   window.addEventListener("scroll", markCurrent, { passive: true });
   window.addEventListener("resize", markCurrent);
 
+  /* ---- Comparativa en celular: pestañas para ver un tipo a la vez ----
+     Sin JS queda la tabla completa, que se desliza a los lados. */
+  const compara = document.querySelector(".compare-wrap");
+  if (compara) {
+    const tabs = document.createElement("div");
+    tabs.className = "compare-tabs";
+    tabs.setAttribute("role", "group");
+    tabs.setAttribute("aria-label", "Elige qué tipo ver");
+    const ver = (n) => {
+      compara.dataset.ver = n;
+      [...tabs.children].forEach((b, i) => b.setAttribute("aria-pressed", String(i + 1 === n)));
+    };
+    [...compara.querySelectorAll("thead th")].slice(1).forEach((th, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = th.dataset.corto || th.textContent;
+      b.addEventListener("click", () => ver(i + 1));
+      tabs.append(b);
+    });
+    compara.before(tabs);
+    ver(1);
+  }
+
   /* ---- Aparecer al hacer scroll (.reveal empieza oculto en styles.css) ---- */
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver(

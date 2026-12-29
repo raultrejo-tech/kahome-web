@@ -12,7 +12,7 @@
   --paper: #faf8f3;
   --white: #ffffff;
   --sand: #c8a97e;
-  --sand-dark: #a8875c;
+  --sand-dark: #785c35; /* textos dorados: contraste mínimo 4.6 sobre los fondos claros */
   --wa: #25d366;
   --radius: 14px;
   --radius-lg: 20px;
