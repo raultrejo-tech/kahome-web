@@ -29,10 +29,11 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Sofia+Sans+Extra+Condensed:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=20261229d">
   <link rel="stylesheet" href="tracking.css?v=20261229d">
   <link rel="stylesheet" href="v2.css?v=20261229d">
+  <link rel="stylesheet" href="inicio.css?v=1">
 
   <!-- Datos estructurados para Google (rich results) -->
   <script type="application/ld+json">
@@ -129,113 +130,99 @@
 
 <main>
 
-  <!-- ============ HERO ============ -->
-  <section class="hero" id="inicio">
-    <div class="container hero-grid">
-      <div class="hero-copy">
-        <p class="eyebrow reveal">Profesionales en decoración</p>
-        <h1 class="reveal">Cortinas, persianas y papel tapiz <em>a la medida</em> en Mérida</h1>
-        <p class="hero-sub reveal">Transformamos tus espacios en lugares espectaculares. Cuéntanos tu proyecto y te acompañamos de la idea a la instalación.</p>
-        <ul class="hero-prod reveal" aria-label="Productos">
-          <li><a href="/persianas/"><img src="assets/obra-ventanal-jardin-persiana.jpg" alt="" width="900" height="1125"><span>Persianas</span></a></li>
-          <li><a href="/cortinas/"><img src="assets/cortinas-sheer-visillo-sala.jpeg" alt="" width="1201" height="1309"><span>Cortinas</span></a></li>
-          <li><a href="/papel-tapiz/"><img src="assets/papel-tapiz-espiga-sala.jpg" alt="" width="900" height="1125"><span>Papel tapiz</span></a></li>
-        </ul>
-        <div class="hero-actions reveal">
+  <!-- ============ INICIO: la ventana (inicio.css, inicio.js) ============ -->
+  <section class="luz" id="inicio">
+    <div class="luz-escena" id="luz" data-tela="blackout">
+      <div class="luz-lienzo" id="luzLienzo">
+        <!-- Recorte de assets/obra-ventanal-jardin-persiana.jpg (obra de Kahome confirmada). La persiana de encima es simulada. -->
+        <img class="luz-foto" src="assets/ventana-jardin.jpg" alt="Ventanal de una casa hacia un jardín con palma y muro de piedra" width="1676" height="912" fetchpriority="high">
+        <div class="luz-sol"></div>
+        <div class="luz-piso"></div>
+        <div class="luz-cuarto"></div>
+        <div class="luz-persiana"><div class="luz-tela"></div></div>
+      </div>
+      <p class="luz-frase">El sol de las 4 ya no entra a tu sala</p>
+      <div class="luz-tirador" id="luzTirador" role="slider" tabindex="0" aria-label="Altura de la persiana" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70">
+        <svg viewBox="0 0 16 20" width="14" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l5-5 5 5M3 13l5 5 5-5"/></svg>
+        Súbela o bájala
+      </div>
+      <p class="luz-credito">Foto: obra de Kahome. Persiana simulada.</p>
+    </div>
+    <div class="container luz-pie">
+      <div class="luz-telas">
+        <div class="luz-telas-botones" role="group" aria-label="Prueba una tela">
+          <button type="button" data-pone-tela="blackout" aria-pressed="true">Blackout</button>
+          <button type="button" data-pone-tela="screen" aria-pressed="false">Screen</button>
+          <button type="button" data-pone-tela="sheer" aria-pressed="false">Sheer elegance</button>
+        </div>
+        <p class="luz-que" id="luzQue" aria-live="polite">Oscuridad total y más fresco. <a href="/persianas/#blackout">Ver blackout</a></p>
+      </div>
+      <div class="luz-titulo">
+        <h1>Cortinas, persianas y papel tapiz a la medida en Mérida</h1>
+        <div class="hero-actions">
           <a href="#" class="btn btn-wa btn-lg btn-wa-lg" data-wa-link>
             <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.33 4.95L2 22l5.3-1.39c1.45.79 3.08 1.21 4.74 1.21h.01c5.46 0 9.9-4.44 9.9-9.9 0-2.65-1.03-5.14-2.9-7.01A9.84 9.84 0 0 0 12.04 2zm0 18.15h-.01c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.26 8.26 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.17.25-.64.8-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.11-.22-.17-.47-.29z"/></svg>
             Cotiza por WhatsApp
           </a>
           <a href="#contactForm" class="btn btn-ghost btn-lg">Cotizador paso a paso</a>
         </div>
-        <ul class="hero-badges reveal" aria-label="Ventajas">
-          <li>Asesoría con muestras en tu espacio</li>
-          <li>Hecho a la medida</li>
-          <li>Instalación profesional</li>
+      </div>
+        <ul class="hero-prod" aria-label="Productos">
+          <li><a href="/persianas/"><img src="assets/obra-ventanal-jardin-persiana.jpg" alt="" width="900" height="1125"><span>Persianas</span></a></li>
+          <li><a href="/cortinas/"><img src="assets/cortinas-sheer-visillo-sala.jpeg" alt="" width="1201" height="1309"><span>Cortinas</span></a></li>
+          <li><a href="/papel-tapiz/"><img src="assets/papel-tapiz-espiga-sala.jpg" alt="" width="900" height="1125"><span>Papel tapiz</span></a></li>
         </ul>
-      </div>
-      <div class="hero-visual reveal">
-        <img src="assets/cortinas-tradicionales-hero.jpg" alt="Cortinas tradicionales en una sala" class="hero-img" width="960" height="1280" loading="eager">
-      </div>
-    </div>
-  </section>
-
-  <!-- Resumen indexable para buscadores -->
-  <section class="intro" aria-label="Acerca de Kahome">
-    <div class="container">
-      <p class="intro-text reveal"><strong>Kahome Decoración</strong> es una empresa de Mérida, Yucatán, especializada en <strong>cortinas tradicionales, persianas enrollables y papel tapiz a la medida</strong>. Te asesoramos, medimos e instalamos en casas y negocios de toda Mérida. También instalamos pisos SPC y otros acabados a la medida.</p>
     </div>
   </section>
 
   <!-- ============ PRODUCTOS ============ -->
-  <section class="section products" id="productos">
-    <div class="container">
-      <p class="eyebrow reveal">Nuestros productos</p>
-      <h2 class="reveal">Cortinas, persianas y papel tapiz a la medida en Mérida</h2>
-      <p class="section-sub reveal">Diseñados para el clima de Yucatán: menos calor, protección UV y materiales que aguantan la humedad. Elige un producto para ver sus tipos.</p>
-
-      <div class="prod-grid">
-
-        <article class="prod-card reveal">
-          <div class="prod-photo"><img src="assets/persianas-enrollables-blackout-oficina.jpeg" alt="Persianas enrollables blackout en una oficina" width="1280" height="960" loading="lazy" decoding="async"></div>
-          <div class="prod-body">
-            <h3><a href="/persianas/" class="prod-link">Persianas enrollables</a></h3>
-            <p>Frenan el sol yucateco sin renunciar a la vista ni a la luz.</p>
-            <ul class="prod-tipos" aria-label="Tipos">
-              <li><a href="/persianas/#screen">Screen</a></li>
-              <li><a href="/persianas/#blackout">Blackout</a></li>
-              <li><a href="/persianas/#sheer-elegance">Sheer elegance</a></li>
-            </ul>
-            <div class="prod-actions">
-              <span class="prod-ver" aria-hidden="true">Ver persianas <span>→</span></span>
-              <a href="#" class="prod-wa" data-wa-link data-wa-interes="Me interesan persianas a la medida">Cotizar por WhatsApp</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="prod-card reveal">
-          <div class="prod-photo"><img src="assets/obra-sala-cortina-ondulada.jpg" alt="Sala con cortina de onda perfecta y sheer instalada por Kahome" width="900" height="1125" loading="lazy" decoding="async"></div>
-          <div class="prod-body">
-            <h3><a href="/cortinas/" class="prod-link">Cortinas tradicionales</a></h3>
-            <p>Caída elegante que viste tus ventanas y frena el calor del día. También motorizadas.</p>
-            <ul class="prod-tipos" aria-label="Tipos">
-              <li><a href="/cortinas/#blackout">Blackout</a></li>
-              <li><a href="/cortinas/#sheer">Sheer o visillo</a></li>
-              <li><a href="/cortinas/#ondulada">Ondulada</a></li>
-            </ul>
-            <div class="prod-actions">
-              <span class="prod-ver" aria-hidden="true">Ver cortinas <span>→</span></span>
-              <a href="#" class="prod-wa" data-wa-link data-wa-interes="Me interesan cortinas a la medida">Cotizar por WhatsApp</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="prod-card reveal">
-          <!-- CONFIRMAR con Karla: que la foto del papel tapiz en espiga sea obra de Kahome -->
-          <div class="prod-photo"><img src="assets/papel-tapiz-espiga-sala.jpg" alt="Papel tapiz con diseño de espiga en el muro de una sala" width="900" height="1125" loading="lazy" decoding="async"></div>
-          <div class="prod-body">
-            <h3><a href="/papel-tapiz/" class="prod-link">Papel tapiz</a></h3>
-            <p>Textura y color que renuevan cualquier pared, con acabados resistentes a la humedad.</p>
-            <ul class="prod-tipos" aria-label="Tipos">
-              <li><a href="/papel-tapiz/#texturizado">Texturizado</a></li>
-              <li><a href="/papel-tapiz/#liso">Liso</a></li>
-              <li><a href="/papel-tapiz/#fibra-de-vidrio">Fibra de vidrio</a></li>
-            </ul>
-            <div class="prod-actions">
-              <span class="prod-ver" aria-hidden="true">Ver papel tapiz <span>→</span></span>
-              <a href="#" class="prod-wa" data-wa-link data-wa-interes="Me interesa el papel tapiz con instalación">Cotizar por WhatsApp</a>
-            </div>
-          </div>
-        </article>
-
+  <section class="lugar" id="productos" aria-label="Productos">
+    <article class="lugar-item lugar-item--persianas">
+      <div class="lugar-foto"><img src="assets/persianas-enrollables-blackout-oficina.jpeg" alt="Persianas enrollables blackout en una oficina" width="1280" height="960" loading="lazy" decoding="async"></div>
+      <div class="lugar-texto">
+        <h2><a href="/persianas/">Persianas</a></h2>
+        <p>Para la tele sin reflejos, la oficina sin brillos y la recámara a oscuras.</p>
+        <ul class="lugar-tipos" aria-label="Tipos">
+          <li><a href="/persianas/#screen">Screen</a></li>
+          <li><a href="/persianas/#blackout">Blackout</a></li>
+          <li><a href="/persianas/#sheer-elegance">Sheer elegance</a></li>
+        </ul>
+        <a href="#" class="lugar-wa" data-wa-link data-wa-interes="Me interesan persianas a la medida">Cotizar por WhatsApp</a>
       </div>
-
-      <p class="also-strip reveal"><strong>¿Buscas otro acabado?</strong> También instalamos pisos SPC y otros acabados a la medida. <button type="button" class="sol-quote" data-problem="otro">Cotizar otro acabado <span aria-hidden="true">→</span></button></p>
-
-      <!-- La tabla comparativa vive en /persianas/ -->
-      <p class="compare-note reveal">¿Dudas entre screen, blackout y sheer elegance? <a href="/persianas/#comparar">Compara las tres persianas</a>.</p>
-    </div>
+    </article>
+    <article class="lugar-item lugar-item--cortinas">
+      <div class="lugar-foto"><img src="assets/obra-sala-cortina-ondulada.jpg" alt="Sala con cortina de onda perfecta y sheer instalada por Kahome" width="900" height="1125" loading="lazy" decoding="async"></div>
+      <div class="lugar-texto">
+        <h2><a href="/cortinas/">Cortinas</a></h2>
+        <p>De piso a techo, con la caída que viste el cuarto y frena el calor. También motorizadas.</p>
+        <ul class="lugar-tipos" aria-label="Tipos">
+          <li><a href="/cortinas/#blackout">Blackout</a></li>
+          <li><a href="/cortinas/#sheer">Sheer o visillo</a></li>
+          <li><a href="/cortinas/#ondulada">Ondulada</a></li>
+        </ul>
+        <a href="#" class="lugar-wa" data-wa-link data-wa-interes="Me interesan cortinas a la medida">Cotizar por WhatsApp</a>
+      </div>
+    </article>
+    <article class="lugar-item lugar-item--papel">
+      <!-- CONFIRMAR con Karla: que la foto del papel tapiz en espiga sea obra de Kahome -->
+      <div class="lugar-foto"><img src="assets/papel-tapiz-espiga-sala.jpg" alt="Papel tapiz con diseño de espiga en el muro de una sala" width="900" height="1125" loading="lazy" decoding="async"></div>
+      <div class="lugar-texto">
+        <h2><a href="/papel-tapiz/">Papel tapiz</a></h2>
+        <p>Un muro distinto sin obra ni polvo.</p>
+        <ul class="lugar-tipos" aria-label="Tipos">
+          <li><a href="/papel-tapiz/#texturizado">Texturizado</a></li>
+          <li><a href="/papel-tapiz/#liso">Liso</a></li>
+          <li><a href="/papel-tapiz/#fibra-de-vidrio">Fibra de vidrio</a></li>
+        </ul>
+        <a href="#" class="lugar-wa" data-wa-link data-wa-interes="Me interesa el papel tapiz con instalación">Cotizar por WhatsApp</a>
+      </div>
+    </article>
   </section>
+  <div class="container lugar-mas">
+    <p class="compare-note reveal">¿Dudas entre screen, blackout y sheer elegance? <a href="/persianas/#comparar">Compara las tres persianas</a>.</p>
+    <p class="also-strip reveal"><strong>¿Buscas otro acabado?</strong> También instalamos pisos SPC y otros acabados a la medida. <button type="button" class="sol-quote" data-problem="otro">Cotizar otro acabado <span aria-hidden="true">→</span></button></p>
+    <p class="intro-text reveal"><strong>Kahome Decoración</strong> es una empresa de Mérida, Yucatán, especializada en <strong>cortinas tradicionales, persianas enrollables y papel tapiz a la medida</strong>. Te asesoramos, medimos e instalamos en casas y negocios de toda Mérida. También instalamos pisos SPC y otros acabados a la medida.</p>
+  </div>
 
   <!-- ============ SOLUCIONES (v2): reemplaza «Espacios en los que trabajamos» ============ -->
   <section class="section solutions" id="soluciones" aria-labelledby="solTitle">
@@ -648,5 +635,6 @@
 <script src="tracking.js?v=20261229d"></script>
 <script src="origen.js"></script>
 <script src="script2.js?v=20261229d"></script>
+<script src="inicio.js?v=1"></script>
 </body>
 </html>
