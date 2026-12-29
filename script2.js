@@ -81,6 +81,9 @@ const marcar = (name, value, on) => {
   if (input) input.checked = on;
 };
 
+const productoActual = () =>
+  Object.values(PRODUCTOS).find((p) => p.nombre === productoInteres) || {};
+
 // clave de PRODUCTOS, o "" para quitarlo; el aviso arriba del paso 1 dice qué se está cotizando
 function fijarProducto(clave) {
   const nuevo = PRODUCTOS[clave];
@@ -92,9 +95,12 @@ function fijarProducto(clave) {
 }
 
 document.getElementById("qInteresQuitar").addEventListener("click", () => {
-  form.querySelectorAll('input[name="prefiere"]').forEach((i) => (i.checked = false));
+  // quita también lo que el producto había marcado solo
+  const { prefiere, problema } = productoActual();
+  if (prefiere) marcar("prefiere", prefiere, false);
+  if (problema) marcar("problema", problema, false);
   fijarProducto("");
-  showStep(step);
+  showStep(problemasElegidos().length ? step : 0);
 });
 
 document.addEventListener("click", (e) => {
@@ -258,7 +264,7 @@ qBack.addEventListener("click", () => showStep(step - 1));
 form.addEventListener("change", (e) => {
   if (e.target.name === "problema") document.getElementById("qErrProblema").hidden = true;
   // si cambia de opinión (cortina ↔ persiana) manda lo que eligió, no la página de la que vino
-  if (e.target.name === "prefiere") fijarProducto("");
+  if (e.target.name === "prefiere" && productoActual().prefiere) fijarProducto("");
   updateMedidas();
   updatePreview();
 });

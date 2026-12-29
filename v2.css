@@ -49,7 +49,10 @@
 .sol-body { padding: 1.1rem 1.2rem 1.25rem; display: grid; grid-template-rows: auto 1fr auto auto; gap: 0.5rem; }
 .sol-card h3 { font-size: 1.15rem; }
 .sol-pain { color: var(--ink-soft); font-size: 0.93rem; }
-.sol-fix { font-size: 0.85rem; color: var(--sand-dark); font-weight: 500; }
+.sol-fix { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 0 1rem; font-size: 0.9rem; }
+.sol-fix a { position: relative; z-index: 1; padding: 0.4rem 0; color: var(--ink); text-decoration-color: var(--sand); text-underline-offset: 4px; }
+.sol-fix a:hover { text-decoration-color: var(--ink); }
+.sol-fix a:focus-visible { outline: 3px solid var(--sand-dark); outline-offset: 2px; }
 .sol-quote,
 .sol-ver {
   justify-self: start;
