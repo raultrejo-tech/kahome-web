@@ -129,7 +129,6 @@
   .header-logo img { width: 128px; }
   .nav { gap: 1rem; }
   .nav a { font-size: 0.92rem; }
-  .nav a[href$="#faq"] { display: none; }
   .nav-cta-largo { display: none; }
   .nav .nav-cta { white-space: nowrap; padding: 0.55rem 1.1rem; }
 }
