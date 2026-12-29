@@ -45,6 +45,11 @@
     navToggle.setAttribute("aria-expanded", String(open));
   });
   nav.querySelectorAll("a").forEach((a) => a.addEventListener("click", closeNav));
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || !nav.classList.contains("is-open")) return;
+    closeNav();
+    navToggle.focus();
+  });
 
   /* ---- Barra de secciones: marca la que se está viendo ---- */
   const sub = document.getElementById("pSub");

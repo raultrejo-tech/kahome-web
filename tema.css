@@ -261,3 +261,9 @@ section.obras { padding-bottom: 0; }
   .subir { right: 1rem; margin: 0; bottom: calc(82px + env(safe-area-inset-bottom, 0px) + var(--consent-h, 0px)); }
   .en-cotizador .subir { opacity: 0; visibility: hidden; } /* no estorba al llenar el cotizador */
 }
+
+/* ---------- Calificación de Google junto al primer botón ---------- */
+.nota-google { margin-top: 0.6rem; }
+.nota-google a { display: inline-block; padding: 0.55rem 0; color: var(--ink); text-underline-offset: 4px; }
+.nota-google .stars { color: #966500; letter-spacing: 1px; }
+.nota-google a:focus-visible, .testimonial-grid:focus-visible { outline: 3px solid var(--sand-dark); outline-offset: 2px; }

@@ -55,6 +55,11 @@ navToggle.addEventListener("click", () => {
   navToggle.setAttribute("aria-expanded", String(open));
 });
 nav.querySelectorAll("a").forEach((a) => a.addEventListener("click", closeNav));
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape" || !nav.classList.contains("is-open")) return;
+  closeNav();
+  navToggle.focus();
+});
 
 /* ---- «Cotizar esto» (soluciones) y producto con el que llega el visitante ---- */
 const PROBLEMAS = {

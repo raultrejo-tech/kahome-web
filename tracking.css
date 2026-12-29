@@ -67,7 +67,15 @@
 
 /* celular: aviso compacto, con el mismo texto y las mismas opciones */
 @media (max-width: 767px) {
-  .marketing-consent { padding: 10px 20px; font-size: 13px; line-height: 1.4; }
+  .marketing-consent { padding: 8px 20px 6px; font-size: 13px; line-height: 1.35; }
   .marketing-consent h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .marketing-actions { margin-top: 6px; }
+  .marketing-actions { margin-top: 4px; }
+}
+
+/* computadora: todo en una línea, para no tapar los botones de la primera pantalla */
+@media (min-width: 960px) {
+  .marketing-consent:not([hidden]) { display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding-block: 10px; }
+  .marketing-consent h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .marketing-actions { flex: none; flex-wrap: nowrap; margin-top: 0; }
+  .marketing-actions button { flex: none; white-space: nowrap; }
 }

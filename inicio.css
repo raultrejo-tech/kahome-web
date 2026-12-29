@@ -18,7 +18,7 @@
 .lugar { background: var(--paper); }
 .lugar-item { position: relative; display: grid; color: #fff; }
 .lugar-item img { width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: 50% 30%; }
-.lugar-foto { aspect-ratio: 5 / 4; overflow: hidden; }
+.lugar-foto { aspect-ratio: 16 / 9; overflow: hidden; }
 .lugar-texto { padding: 1.4rem 1.25rem 1.6rem; }
 .lugar-item h2 { font-size: clamp(3.2rem, 6vw, 5.2rem); }
 .lugar-item h2 a { color: inherit; text-decoration: none; }
@@ -62,3 +62,7 @@
 .lugar-mas .also-strip { margin: 0; padding: 0; border: 0; }
 .lugar-mas .compare-note { margin: 0; }
 .lugar-mas .intro-text { max-width: 78ch; margin: 0; text-align: left; }
+.luz-tambien { margin-top: 0.5rem; }
+.luz-titulo .nota-google { margin-top: 0.2rem; }
+.resenas { padding-bottom: 0; }
+.resenas .testimonial-grid { margin-top: 1.6rem; }

@@ -1,4 +1,4 @@
-/* KAHOME — botón para volver arriba, en todas las páginas (estilos en tema.css). Sale después de bajar una pantalla. */
+/* KAHOME — botón para volver arriba, en todas las páginas (estilos en tema.css). Sale al regresar hacia arriba, después de bajar una pantalla; al bajar se quita para no tapar enlaces. */
 (function () {
   const boton = document.createElement("button");
   boton.type = "button";
@@ -12,7 +12,14 @@
     document.querySelector(".header-logo").focus({ preventScroll: true });
   });
   document.body.append(boton);
-  const revisar = () => boton.classList.toggle("se-ve", window.scrollY > window.innerHeight);
+  let antes = window.scrollY;
+  const revisar = () => {
+    const y = window.scrollY;
+    if (y <= window.innerHeight) boton.classList.remove("se-ve");
+    else if (Math.abs(y - antes) < 8) return; // movimientos mínimos del dedo
+    else boton.classList.toggle("se-ve", y < antes);
+    antes = y;
+  };
   revisar();
   window.addEventListener("scroll", revisar, { passive: true });
 })();
