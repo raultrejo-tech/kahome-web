@@ -29,6 +29,7 @@
 .de-cortinas { --prod: var(--sand); --prod-texto: var(--ink); }
 .de-papel { --prod: var(--hoja); }
 .de-piso { --prod: var(--petroleo); }
+.de-muro { --prod: #6b3a1e; }
 
 /* ---------- Letra ---------- */
 
@@ -132,6 +133,9 @@ main.legal h2 { font-size: 1.8rem; font-weight: 700; line-height: 1.05; }
 
 .muestra--piso { background: var(--tablas) 0 30% / 100% auto; }
 .muestra--piso::before { display: none; }
+.muestra--muro { background: none; }
+.muestra--muro::before { display: none; }
+.muestra--muro img { width: 100%; height: 100%; object-fit: cover; }
 
 /* ---------- Comparativa ---------- */
 

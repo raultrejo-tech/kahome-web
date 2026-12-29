@@ -278,3 +278,56 @@
 .luz-escena--piso .luz-frase span { max-width: 62rem; }
 @media (min-width: 960px) { .luz-escena--piso .luz-frase { font-size: clamp(3rem, 7cqw, 6.4rem); } }
 .luz-escena--piso .luz-tirador { left: clamp(6rem, var(--baja) * 100cqw, calc(100% - 6rem)); top: calc(100% - 78px); }
+
+/* Muro de TV: render de una sala por capas (herramientas/sala-muro-tv.py).
+   base = pared vieja; las piezas son recortes del muro terminado sin luz; encima, el muro con la luz LED
+   encendida; al frente, la tele y los muebles. gesto.js arma las piezas y dice cuándo entra cada una. */
+.luz-escena--muro {
+  --baja: 1; --bloqueo: 0; --abierta: 1; background: #cbbfae;
+  --capa-base: url("assets/muro-tv/base.webp"); --capa-frente: url("assets/muro-tv/frente.webp");
+}
+.luz-escena--muro > * { --alto: max(100cqh, 50cqw); }
+[data-tela="muro-dos"] { --sin-luz: url("assets/muro-tv/dos.webp"); --con-luz: url("assets/muro-tv/dos-luz.webp"); }
+[data-tela="muro-placa"] { --sin-luz: url("assets/muro-tv/placa.webp"); --con-luz: url("assets/muro-tv/placa-luz.webp"); }
+[data-tela="muro-lambrin"] { --sin-luz: url("assets/muro-tv/lambrin.webp"); --con-luz: url("assets/muro-tv/lambrin-luz.webp"); }
+@media (max-width: 699.98px) {
+  .luz-escena--muro { --capa-base: url("assets/muro-tv/base-m.webp"); --capa-frente: url("assets/muro-tv/frente-m.webp"); }
+  [data-tela="muro-dos"] { --sin-luz: url("assets/muro-tv/dos-m.webp"); --con-luz: url("assets/muro-tv/dos-luz-m.webp"); }
+  [data-tela="muro-placa"] { --sin-luz: url("assets/muro-tv/placa-m.webp"); --con-luz: url("assets/muro-tv/placa-luz-m.webp"); }
+  [data-tela="muro-lambrin"] { --sin-luz: url("assets/muro-tv/lambrin-m.webp"); --con-luz: url("assets/muro-tv/lambrin-luz-m.webp"); }
+}
+.sala {
+  --pone: clamp(0, var(--baja) / 0.84, 1);
+  --luz: clamp(0, (var(--baja) - 0.86) / 0.12, 1);
+  position: absolute; left: 50%; top: calc((100cqh - var(--alto)) * 0.6);
+  width: calc(var(--alto) * 2); height: var(--alto);
+  transform: translateX(-50%);
+}
+.sala-capa { position: absolute; inset: 0; background: 0 0 / 100% 100% no-repeat; }
+.sala-base { background-image: var(--capa-base); }
+.sala-luz { background-image: var(--con-luz); opacity: var(--luz); }
+.sala-frente { background-image: var(--capa-frente); }
+.piezas { position: absolute; inset: 0 0 13.8%; overflow: hidden; perspective: 1400px; } /* el muro termina donde empieza el piso */
+.pieza {
+  --e: clamp(0, (var(--pone) - var(--s)) / var(--d), 1);
+  --falta: calc((1 - var(--e)) * (1 - var(--e)));
+  position: absolute; top: 0; bottom: 0; left: calc(var(--x) * 1%); width: calc(var(--w) * 1% + 0.6px);
+  background: var(--sin-luz) calc(var(--x) * var(--alto) * -0.02) 0 / calc(var(--alto) * 2) var(--alto) no-repeat;
+  opacity: clamp(0, var(--e) * 5, 1);
+}
+/* duela: llega de la derecha y embona con la anterior */
+.pieza--duela { transform: translateX(calc(var(--falta) * 26cqw)); }
+/* placa: se apoya en una orilla y se cierra contra el muro */
+.pieza--placa {
+  transform-origin: 0 50%; transform: rotateY(calc(var(--falta) * -78deg));
+  filter: brightness(calc(1 - var(--falta) * 0.35));
+  box-shadow: 0 0 calc(var(--falta) * 60px) rgba(20, 14, 10, 0.5);
+}
+/* la frase va en la pantalla de la tele */
+.luz-escena--muro .luz-frase {
+  left: 33.9%; top: 24.2%; width: 32.2%; height: 36%; transform: none;
+  display: grid; place-items: center; text-align: center; text-shadow: none;
+  font-size: calc(var(--alto) * 0.118); line-height: 0.9;
+}
+.luz-escena--muro .luz-tirador { left: clamp(6rem, var(--baja) * 100cqw, calc(100% - 6rem)); top: calc(100% - 36px); }
+.luz-escena--muro .luz-credito { top: 0; bottom: auto; }

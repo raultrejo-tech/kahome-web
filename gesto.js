@@ -1,5 +1,5 @@
 /* KAHOME — la escena que se mueve al inicio de cada página (estilos en gesto.css).
-   data-gesto="y": persiana que sube y baja. data-gesto="x": cortina que abre y cierra, o papel que se cuelga.
+   data-gesto="y": persiana que sube y baja. data-gesto="x": cortina que abre y cierra, papel que se cuelga o muro de TV que se arma.
    data-min: lo más abierto que llega. data-largo: parte del ancho que recorre el tirador (solo "x").
    Sin JS la escena queda quieta, y el tirador y los botones de tela no se ven. */
 (function () {
@@ -13,8 +13,57 @@
   let baja = parseFloat(getComputedStyle(escena).getPropertyValue("--baja"));
   let anim = 0;
   let final = baja;
-  const seInstala = botones.length > 0 && /^(papel|piso)/.test(botones[0].dataset.poneTela);
+  const seInstala = botones.length > 0 && /^(papel|piso|muro)/.test(botones[0].dataset.poneTela);
   const conMovimiento = window.matchMedia("(prefers-reduced-motion: no-preference)").matches;
+
+  const piezas = escena.querySelector(".piezas");
+
+  // Muro de TV: corta el muro terminado en duelas y placas y reparte su turno.
+  // El muro mide 30 módulos; cada placa mide 6. Solo cuentan las piezas que se alcanzan a ver.
+  function armarMuro() {
+    const tipo = escena.dataset.tela;
+    const sala = piezas.offsetWidth;
+    const orilla = Math.max(0, (sala - escena.offsetWidth) / 2 / sala) * 100;
+    const lista = [];
+    const pieza = (clase, desde, modulos, acerca) => {
+      const x = 50 + ((desde - 15) / 30) * 100 * acerca; // lo que sale del muro se ve un poco más grande
+      const w = (modulos / 30) * 100 * acerca;
+      lista.push({ clase, x, w, seVe: x + w > orilla && x < 100 - orilla });
+    };
+    if (tipo !== "muro-placa") {
+      for (let i = 0; i < 30; i++) if (tipo === "muro-lambrin" || i < 9 || i > 20) pieza("duela", i, 1, 1.0053);
+    }
+    if (tipo !== "muro-lambrin") {
+      for (let i = tipo === "muro-dos" ? 9 : 6; i < (tipo === "muro-dos" ? 21 : 24); i += 6) pieza("placa", i, 6, 1.0115);
+    }
+    // turnos: primero el lambrín y luego la placa; cada pieza empieza antes de que acabe la anterior
+    const turno = (clase, desde, hasta, encima) => {
+      const grupo = lista.filter((p) => p.clase === clase && p.seVe);
+      const paso = (hasta - desde) / (grupo.length + encima);
+      grupo.forEach((p, i) => { p.s = desde + i * paso; p.d = paso * (1 + encima); });
+    };
+    turno("duela", 0, tipo === "muro-dos" ? 0.55 : 1, 4);
+    turno("placa", tipo === "muro-dos" ? 0.5 : 0, 1, 0.5);
+    piezas.replaceChildren(
+      ...lista.filter((p) => p.seVe).map((p) => {
+        const el = document.createElement("div");
+        el.className = `pieza pieza--${p.clase}`;
+        for (const k of ["x", "w", "s", "d"]) el.style.setProperty(`--${k}`, p[k].toFixed(4));
+        return el;
+      })
+    );
+  }
+  if (piezas) {
+    armarMuro();
+    window.addEventListener("resize", armarMuro);
+    // las otras opciones se bajan cuando la página ya cargó, para que al elegirlas no parpadeen
+    window.addEventListener("load", () => {
+      const chico = window.matchMedia("(max-width: 699.98px)").matches ? "-m" : "";
+      botones.forEach((b) => ["", "-luz"].forEach((luz) => {
+        new Image().src = `/assets/muro-tv/${b.dataset.poneTela.replace("muro-", "")}${luz}${chico}.webp`;
+      }));
+    });
+  }
 
   function poner(v) {
     baja = Math.min(1, Math.max(MIN, v));
@@ -66,6 +115,7 @@
   botones.forEach((b) =>
     b.addEventListener("click", () => {
       escena.dataset.tela = b.dataset.poneTela;
+      if (piezas) armarMuro();
       botones.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
       const a = document.createElement("a");
       a.href = b.dataset.href;
@@ -74,7 +124,7 @@
       // papel o piso: se quita el anterior, se ve lo viejo y se instala el nuevo
       if (seInstala && conMovimiento) {
         poner(0);
-        mover(final, 1900);
+        mover(final, piezas ? 3200 : 1900);
       }
     })
   );
@@ -85,6 +135,6 @@
   // una sola entrada: la tela se cierra (o el papel se cuelga) al abrir la página
   if (!location.hash && conMovimiento) {
     poner(seInstala ? 0 : horizontal ? 0.25 : 0.3);
-    setTimeout(() => mover(final, 1500), 350);
+    setTimeout(() => mover(final, piezas ? 3200 : 1500), 350);
   }
 })();
