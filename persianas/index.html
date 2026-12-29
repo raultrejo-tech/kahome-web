@@ -27,11 +27,12 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=20261229d">
-  <link rel="stylesheet" href="/tracking.css?v=20261229d">
-  <link rel="stylesheet" href="/v2.css?v=20261229d">
-  <link rel="stylesheet" href="/producto.css?v=20261229d">
+  <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Sofia+Sans+Extra+Condensed:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css?v=20261229e">
+  <link rel="stylesheet" href="/tracking.css?v=20261229e">
+  <link rel="stylesheet" href="/v2.css?v=20261229e">
+  <link rel="stylesheet" href="/producto.css?v=20261229e">
+  <link rel="stylesheet" href="/tema.css?v=20261229e">
 
   <!-- Datos estructurados: el servicio (sin precios ni ofertas), sus preguntas y la ruta de navegación -->
   <script type="application/ld+json">
@@ -98,7 +99,7 @@
   }
   </script>
 </head>
-<body data-wa-interes="Me interesan persianas a la medida">
+<body class="de-persianas" data-wa-interes="Me interesan persianas a la medida">
 
 <header class="header" id="header">
   <div class="header-inner container">
@@ -141,7 +142,7 @@
           </ol>
         </nav>
         <p class="eyebrow">Persianas enrollables</p>
-        <h1>Persianas <em>a la medida</em> en Mérida</h1>
+        <h1>Persianas a la medida en Mérida</h1>
         <p class="hero-sub">Screen, blackout y sheer elegance para frenar el sol de la tarde, dormir a oscuras o ganar privacidad sin cerrarte a la vista. Te asesoramos con muestras, medimos e instalamos en toda Mérida.</p>
         <div class="hero-actions">
           <a href="#" class="btn btn-wa btn-lg btn-wa-lg" data-wa-link>
@@ -182,36 +183,33 @@
       <p class="section-sub reveal">La misma ventana no se viste igual en la recámara que en la oficina. Así elegimos la tela según el espacio.</p>
 
       <ul class="esp-grid">
-        <!-- PENDIENTE: foto de persiana blackout en una recámara (obra de Kahome) -->
-        <li class="esp-card esp-card--texto reveal">
+        <li class="esp-card reveal">
           <div class="esp-body">
             <h3>Recámara</h3>
             <p>Oscuridad total aunque amanezca a las seis, y un cuarto que guarda mejor el fresco del aire acondicionado.</p>
-            <span class="esp-fix">Blackout</span>
-          </div>
-        </li>
-        <!-- PENDIENTE: foto de persiana screen en una sala (obra de Kahome) -->
-        <li class="esp-card esp-card--texto reveal">
-          <div class="esp-body">
-            <h3>Sala</h3>
-            <p>Ver la tele sin reflejos y cuidar sillones y pisos del sol que entra por la tarde.</p>
-            <span class="esp-fix">Screen · sheer elegance</span>
+            <span class="esp-fix"><a href="#blackout">Blackout</a></span>
           </div>
         </li>
         <li class="esp-card reveal">
-          <div class="esp-photo"><img src="/assets/persianas-enrollables-blackout-oficina.jpeg" alt="Oficina con persianas enrollables blackout" width="1280" height="960" loading="lazy" decoding="async"></div>
+          <div class="esp-body">
+            <h3>Sala</h3>
+            <p>Ver la tele sin reflejos y cuidar sillones y pisos del sol que entra por la tarde.</p>
+            <span class="esp-fix"><a href="#screen">Screen</a> <a href="#sheer-elegance">Sheer elegance</a></span>
+          </div>
+        </li>
+        <li class="esp-card reveal">
           <div class="esp-body">
             <h3>Oficina</h3>
             <p>Luz pareja sobre el escritorio y la pantalla sin brillos. En la sala de juntas, blackout para proyectar.</p>
-            <span class="esp-fix">Screen · blackout</span>
+            <span class="esp-fix"><a href="#screen">Screen</a> <a href="#blackout">Blackout</a></span>
           </div>
         </li>
         <!-- PENDIENTE: otra foto de ventanal (la del ventanal al jardín ya está arriba y en las obras) -->
-        <li class="esp-card esp-card--texto reveal">
+        <li class="esp-card reveal">
           <div class="esp-body">
             <h3>Ventanal</h3>
             <p>Sombra cuando pega el sol de frente y la vista completa del jardín o la terraza en cuanto la subes.</p>
-            <span class="esp-fix">Screen</span>
+            <span class="esp-fix"><a href="#screen">Screen</a></span>
           </div>
         </li>
       </ul>
@@ -229,27 +227,31 @@
            <img class="tipo-foto" src="/assets/…" alt="…" width="…" height="…" loading="lazy" decoding="async"> -->
       <div class="tipo-grid">
         <article class="tipo-card reveal" id="screen">
+          <div class="muestra muestra--screen" aria-hidden="true"></div>
           <h3>Screen</h3>
           <p class="tipo-lead">Filtra el sol, conserva la vista</p>
           <p>Una malla que tamiza la luz y frena los rayos UV que deslavan muebles y pisos. Desde adentro sigues viendo el jardín o la calle.</p>
           <p class="tipo-ideal"><strong>Ideal para</strong> Salas, oficinas y ventanales al poniente</p>
-          <a href="#" class="tipo-wa" data-wa-link data-wa-interes="Me interesan persianas screen">Cotizar por WhatsApp <span aria-hidden="true">→</span><span class="sr-only"> · Screen</span></a>
+          <a href="#" class="tipo-wa" data-wa-link data-wa-interes="Me interesan persianas screen">Cotizar por WhatsApp<span class="sr-only">, Screen</span></a>
         </article>
         <article class="tipo-card reveal" id="blackout">
+          <div class="muestra muestra--blackout" aria-hidden="true"></div>
           <h3>Blackout</h3>
           <p class="tipo-lead">Oscuridad total, cuarto más fresco</p>
           <p>Tela opaca que bloquea la luz y el calor. La recámara queda a oscuras desde temprano y el aire acondicionado trabaja menos.</p>
           <p class="tipo-ideal"><strong>Ideal para</strong> Recámaras, cuartos de Airbnb y salas de TV</p>
-          <a href="#" class="tipo-wa" data-wa-link data-wa-interes="Me interesan persianas blackout">Cotizar por WhatsApp <span aria-hidden="true">→</span><span class="sr-only"> · Blackout</span></a>
+          <a href="#" class="tipo-wa" data-wa-link data-wa-interes="Me interesan persianas blackout">Cotizar por WhatsApp<span class="sr-only">, Blackout</span></a>
         </article>
         <article class="tipo-card reveal" id="sheer-elegance">
+          <div class="muestra muestra--sheer" aria-hidden="true"></div>
           <h3>Sheer elegance</h3>
           <p class="tipo-lead">Luz y sombra en una sola persiana</p>
           <p>Dos capas con franjas que se alinean o se cruzan: abiertas dejan pasar luz suave; cerradas dan sombra y privacidad. La más decorativa de las tres.</p>
           <p class="tipo-ideal"><strong>Ideal para</strong> Salas y comedores</p>
-          <a href="#" class="tipo-wa" data-wa-link data-wa-interes="Me interesan persianas sheer elegance">Cotizar por WhatsApp <span aria-hidden="true">→</span><span class="sr-only"> · Sheer elegance</span></a>
+          <a href="#" class="tipo-wa" data-wa-link data-wa-interes="Me interesan persianas sheer elegance">Cotizar por WhatsApp<span class="sr-only">, Sheer elegance</span></a>
         </article>
       </div>
+      <p class="tipos-nota">Telas simuladas sobre la foto de una obra de Kahome. En la visita ves las muestras reales.</p>
 
       <!-- Tabla de la portada, adaptada al calor y al sol de Yucatán -->
       <div class="compare reveal" id="comparar">
@@ -345,6 +347,7 @@
       <p class="eyebrow reveal">Obras en Mérida</p>
       <h2 class="reveal" id="obrasTitle">Persianas que ya instalamos</h2>
 
+    </div>
       <div class="project-grid project-grid--two">
         <figure class="project-card project-card--photo reveal">
           <img src="/assets/obra-ventanal-jardin-persiana.jpg" alt="Persiana enrollable en un ventanal hacia el jardín, instalada por Kahome" width="900" height="1125" loading="lazy" decoding="async">
@@ -367,7 +370,6 @@
         </figure>
         <!-- PENDIENTE: de 1 a 4 fotos más de obras de persianas (recámara, sala, Airbnb), con la colonia -->
       </div>
-    </div>
   </section>
 
   <!-- ============ PREGUNTAS FRECUENTES ============ -->
@@ -426,9 +428,9 @@
         <a href="/?producto=persianas#contactForm" class="btn btn-ghost btn-lg">Usar el cotizador paso a paso</a>
       </div>
       <ul class="p-otros reveal" aria-label="Otros productos">
-        <li><a href="/cortinas/">Cortinas a la medida →</a></li>
-        <li><a href="/papel-tapiz/">Papel tapiz con instalación →</a></li>
-        <li><a href="/#productos">← Ver todos los productos</a></li>
+        <li><a href="/cortinas/">Cortinas a la medida</a></li>
+        <li><a href="/papel-tapiz/">Papel tapiz con instalación</a></li>
+        <li><a href="/#productos">Ver todos los productos</a></li>
       </ul>
     </div>
   </section>
@@ -492,8 +494,8 @@
     <button type="button" id="marketingReject" class="marketing-optout">No usar publicidad</button>
   </div>
 </section>
-<script src="/tracking.js?v=20261229d"></script>
+<script src="/tracking.js?v=20261229e"></script>
 <script src="/origen.js"></script>
-<script src="/producto.js?v=20261229d"></script>
+<script src="/producto.js?v=20261229e"></script>
 </body>
 </html>

@@ -1,0 +1,216 @@
+/* ============================================================
+   KAHOME — tema «La luz de Mérida». Va después de todos los demás estilos
+   base (styles, tracking, v2, producto) y antes de gesto.css / inicio.css.
+   Aquí viven los colores, la letra y las secciones que comparten las páginas.
+   ============================================================ */
+
+:root {
+  --ink: #17211b;
+  --ink-soft: #47534b;
+  --paper: #f5f7f3;      /* cal */
+  --white: #ffffff;
+  --cream: #e4eae2;
+  --cream-dark: #c5d0c5;
+  --sand: #f0b93a;       /* sol de la tarde: fondos y líneas, nunca texto sobre claro */
+  --sand-dark: #2c5a40;  /* hoja: enlaces y foco */
+  --tela: #5f5148;       /* la persiana de la foto */
+  --hoja: #24402f;
+  --linea: rgba(23, 33, 27, 0.22);
+  --radius: 0;
+  --radius-lg: 0;
+  --shadow: none;
+  --shadow-lift: none;
+  --titular: "Sofia Sans Extra Condensed", "Jost", sans-serif;
+  /* color de cada producto; lo cambia <body class="de-…"> */
+  --prod: var(--tela);
+  --prod-texto: #fff;
+}
+.de-cortinas { --prod: var(--sand); --prod-texto: var(--ink); }
+.de-papel { --prod: var(--hoja); }
+
+/* ---------- Letra ---------- */
+
+h1, h2 { font-family: var(--titular); font-weight: 700; letter-spacing: 0; line-height: 0.95; }
+h1 em { color: inherit; }
+.section h2 { font-size: clamp(2.7rem, 6vw, 4.6rem); max-width: 20ch; text-wrap: balance; }
+.section-sub { font-size: 1.08rem; }
+.eyebrow { display: none; }
+.header, .header.is-solid { background: var(--paper); backdrop-filter: none; box-shadow: none; }
+.btn-primary:hover, #marketingAccept:hover { background: var(--hoja); }
+.marketing-consent h2 { font: 600 18px/1.3 var(--font); }
+main.legal h1 { font-size: clamp(2.7rem, 6vw, 4rem); font-weight: 700; line-height: 0.95; }
+main.legal h2 { font-size: 1.8rem; font-weight: 700; line-height: 1.05; }
+
+/* ---------- Soluciones: el problema en grande, una fila por caso ---------- */
+
+.solutions, .esp, .tipos, .obras, .faq { background: var(--paper); }
+.sol-grid {
+  display: block; overflow: visible;
+  margin: 2rem 0 0; padding: 0;
+  border-bottom: 1px solid var(--linea);
+}
+.sol-card {
+  display: grid; grid-template-columns: 104px 1fr; gap: 0 1.1rem; align-items: start;
+  padding-block: 1.2rem 0.7rem;
+  background: none; border-top: 1px solid var(--linea); overflow: visible;
+}
+.sol-photo { aspect-ratio: 1; }
+.sol-body { display: block; padding: 0; }
+.sol-card h3 { font: 700 clamp(2rem, 3.6vw, 3rem)/0.95 var(--titular); letter-spacing: 0; }
+.sol-pain { margin-top: 0.4rem; font-size: 1rem; }
+.sol-fix { margin-top: 0.3rem; font-size: 1rem; }
+.sol-fix a { display: inline-flex; align-items: center; min-height: 44px; padding: 0; text-decoration-color: var(--sand-dark); }
+.sol-ver { border: 0; }
+.sol-actions { justify-content: flex-start; gap: 0 1.4rem; }
+.sol-ver, .sol-actions .sol-quote { display: inline-flex; align-items: center; min-height: 44px; padding: 0; color: var(--sand-dark); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.sol-card:has(.sol-ver:focus-visible) { box-shadow: none; outline: 3px solid var(--sand-dark); outline-offset: 2px; }
+@media (hover: hover) {
+  .sol-card.is-visible:hover { transform: none; }
+  .sol-card:hover .sol-photo img { transform: none; }
+  .sol-card:hover h3 { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; text-decoration-color: var(--sand); }
+}
+@media (min-width: 960px) {
+  .sol-card { grid-template-columns: 200px 1fr; gap: 0 2.4rem; padding-block: 1.4rem; }
+  .sol-photo { aspect-ratio: 4 / 3; }
+  .sol-body { display: grid; grid-template-columns: 1.25fr 1fr; gap: 0 2.4rem; grid-template-rows: auto 1fr; }
+  .sol-body > * { grid-column: 1; }
+  .sol-fix { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
+  .sol-actions { grid-column: 2; grid-row: 3; }
+  .sol-pain { grid-row: 2 / span 2; }
+}
+.also-strip { border: 0; padding: 0; }
+
+/* ---------- Para qué espacio: lista, sin tarjetas ---------- */
+
+.esp-grid { display: block; margin-top: 2rem; border-bottom: 1px solid var(--linea); }
+.esp-card { display: block; padding-block: 1.1rem 0.8rem; background: none; border-top: 1px solid var(--linea); overflow: visible; }
+.esp-body { padding: 0; }
+.esp-card h3 { font: 700 clamp(2.4rem, 4.4vw, 3.6rem)/0.95 var(--titular); letter-spacing: 0; }
+.esp-card p { margin-top: 0.4rem; max-width: 46ch; font-size: 1rem; }
+.esp-fix { display: flex; flex-wrap: wrap; gap: 0 1.2rem; margin-top: 0.2rem; font-size: 1rem; }
+.esp-fix a { display: inline-flex; align-items: center; min-height: 44px; color: var(--sand-dark); font-weight: 600; text-underline-offset: 4px; }
+.esp-foto { width: 100%; height: auto; margin-top: 2rem; object-fit: cover; aspect-ratio: 4 / 3; }
+@media (min-width: 960px) {
+  .esp-body { display: grid; grid-template-columns: 1fr 1.5fr 0.9fr; gap: 2rem; align-items: baseline; }
+  .esp-card p, .esp-fix { margin: 0; }
+  .esp-card { padding-block: 1.5rem; }
+  .esp-con-foto { display: grid; grid-template-columns: 1.7fr 1fr; gap: 3.5rem; margin-top: 2rem; }
+  .esp-con-foto .esp-grid { margin: 0; }
+  .esp-con-foto .esp-body { grid-template-columns: 1fr 1.5fr; gap: 0 2rem; }
+  .esp-con-foto .esp-fix { grid-column: 2; }
+  .esp-con-foto .esp-foto { margin: 0; height: 100%; aspect-ratio: auto; min-height: 0; contain: size; }
+}
+
+/* ---------- Tipos ---------- */
+
+.tipo-grid { gap: 2.6rem; }
+@media (min-width: 900px) { .tipo-grid { gap: 2rem; } }
+.tipo-card { padding: 0; background: none; border: 0; }
+.tipo-card h3 { font: 700 clamp(2.2rem, 3.4vw, 2.9rem)/0.95 var(--titular); letter-spacing: 0; }
+.tipo-card .tipo-lead { font-size: 1rem; font-weight: 600; }
+.tipo-card p:not(.tipo-lead) { font-size: 1rem; }
+.tipo-card:target { box-shadow: none; }
+.tipo-card:target h3 { text-decoration: underline; text-decoration-color: var(--sand); text-decoration-thickness: 4px; text-underline-offset: 6px; }
+.tipo-foto { width: 100%; margin: 0 0 1.1rem; border-radius: 0; }
+.tipo-ideal strong { border-color: var(--linea); font-size: 0.95rem; font-weight: 600; }
+.tipo-wa { text-decoration-color: var(--sand-dark); }
+.tipos-nota { margin-top: 1.4rem; font-size: 0.9rem; color: var(--ink-soft); }
+
+/* muestras de persiana sobre la misma ventana (simuladas) */
+.muestra { position: relative; width: 100%; aspect-ratio: 4 / 3; margin-bottom: 1.1rem; overflow: hidden; background: url("assets/ventana-jardin.jpg") 58% 0 / auto 138%; }
+.muestra::before { content: ""; position: absolute; inset: 0 0 26%; border-bottom: 7px solid #443a33; }
+.muestra--screen::before {
+  background:
+    repeating-linear-gradient(0deg, rgba(20, 24, 22, 0.5) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(20, 24, 22, 0.5) 0 1px, transparent 1px 3px),
+    rgba(38, 42, 39, 0.5);
+}
+.muestra--blackout::before { background: var(--tela) url("assets/tela-persiana.jpg") bottom / cover; }
+.muestra--sheer::before { background: repeating-linear-gradient(0deg, #5b4d44 0 22px, rgba(91, 77, 68, 0.5) 22px 44px); }
+
+/* ---------- Comparativa ---------- */
+
+.compare h3 { font: 700 clamp(2rem, 3.6vw, 2.9rem)/0.95 var(--titular); letter-spacing: 0; }
+.compare-wrap { border: 0; border-block: 2px solid var(--ink); background: none; }
+.compare-table tbody th { text-transform: none; letter-spacing: 0; font-size: 1rem; }
+.compare-tabs { padding: 0; gap: 0; background: none; border: 1.5px solid var(--ink); }
+.compare-tabs button { border-radius: 0; }
+.compare-tabs button + button { border-left: 1.5px solid var(--ink); }
+
+/* ---------- Cómo trabajamos: sí es una secuencia, los números se quedan ---------- */
+
+.process-steps::before, .process-steps li:not(:last-child)::before { display: none; }
+.process-steps .step-num {
+  width: auto; height: auto; min-width: 2.2rem;
+  display: block; background: none; box-shadow: none; border: 0; border-radius: 0;
+  color: var(--sand-dark); font: 700 3.6rem/0.85 var(--titular);
+}
+.process-steps h3 { font-size: 1.2rem; }
+.process-steps p { font-size: 1rem; }
+
+/* ---------- Obras: fotos de orilla a orilla ---------- */
+
+.project-grid { gap: 0; grid-template-columns: 1fr; }
+.project-card { border: 0; background: var(--prod); color: var(--prod-texto); }
+.project-card:hover { transform: none; box-shadow: none; }
+.project-card--photo img { aspect-ratio: 1; object-position: 50% 0; }
+@media (hover: hover) { .project-card--photo:hover img { transform: none; } }
+.project-card figcaption { padding: 1.2rem 1.25rem 1.6rem; }
+.project-card h3 { font: 700 clamp(2rem, 3vw, 2.7rem)/0.95 var(--titular); letter-spacing: 0; }
+.project-card figcaption p { color: inherit; font-size: 1rem; max-width: 40ch; }
+.obra-colonia { color: inherit; font-size: 0.95rem; font-weight: 500; letter-spacing: 0; text-transform: none; }
+.projects .project-card:nth-child(1) { --prod: var(--sand); --prod-texto: var(--ink); }
+@media (min-width: 640px) {
+  .project-grid { grid-auto-flow: column; grid-auto-columns: 1fr; grid-template-columns: none; }
+  .project-grid--two { grid-template-columns: none; }
+  .project-card { display: grid; grid-template-rows: auto 1fr; }
+  .project-card--photo img { aspect-ratio: auto; height: clamp(320px, 74vh, 680px); }
+  .project-card figcaption { padding: 1.6rem 2rem 2rem; }
+  /* una sola obra: foto y texto lado a lado */
+  .project-card:only-child { grid-template: 1fr / 1.15fr 1fr; }
+  .project-card:only-child figcaption { align-self: end; padding: 3rem; }
+  .project-card:only-child h3 { font-size: clamp(3rem, 6vw, 5.4rem); }
+}
+.project-card img[src*="espiga"] { object-position: 50% 100%; } /* deja fuera la marca de agua de arriba */
+section.obras { padding-bottom: 0; }
+
+/* ---------- Reseñas ---------- */
+
+.testimonial-grid { gap: 2rem; }
+.testimonial { padding: 1.2rem 0 0; background: none; border-top: 2px solid var(--ink); }
+.testimonial p { font-size: 1.12rem; }
+.testimonial .stars, .location-rating .stars { color: #a87200; }
+.review-avatar { background: var(--sand); color: var(--ink); }
+.review-band { background: none; border: 0; border-top: 1px solid var(--linea); padding: 1.6rem 0 0; }
+
+/* ---------- Contacto y cotizador ---------- */
+
+.contact-promise { background: none; padding: 0; }
+.contact-next li > span { border: 0; font: 700 1.9rem/1 var(--titular); color: var(--sand-dark); }
+.q-tile span, .q-block, .q-win input, .field input, .field select, .field textarea, .q-howto { border-radius: 0; }
+.q-title { font: 700 2.1rem/1 var(--titular); }
+.q-note, .q-howto { background: var(--cream); border-radius: 0; }
+.q-tile input:focus-visible + span, .q-win input:focus, .field input:focus, .field select:focus, .field textarea:focus,
+.check-pill input:focus-visible + span { box-shadow: 0 0 0 3px rgba(44, 90, 64, 0.35); }
+.location h3 { font: 700 clamp(2.4rem, 4.4vw, 3.6rem)/0.95 var(--titular); letter-spacing: 0; }
+.location-section { background: var(--paper); }
+.location-note { padding: 0; background: none; border: 0; }
+
+/* ---------- Preguntas ---------- */
+
+.faq-item { border-color: var(--linea); }
+.faq-item summary { font-size: 1.15rem; }
+.faq-item p { font-size: 1.02rem; }
+
+/* ---------- Cierre y pie ---------- */
+
+.p-cierre { background: var(--prod); color: var(--prod-texto); text-align: left; }
+.p-cierre h2 { margin: 0; color: inherit; font-size: clamp(3.2rem, 8vw, 6.4rem); max-width: 14ch; }
+.p-cierre .section-sub { margin-inline: 0; color: inherit; }
+.p-cierre .hero-actions, .p-otros { justify-content: flex-start; }
+.p-cierre .btn-ghost { color: inherit; border-color: currentColor; }
+.p-cierre .btn-ghost:hover { background: rgba(255, 255, 255, 0.14); }
+.de-cortinas .p-cierre .btn-wa { background: var(--ink); color: #fff; } /* el verde no se separa del amarillo */
+.p-otros a, .p-otros a:hover { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; color: inherit; text-decoration: underline; text-underline-offset: 5px; }
+.footer-cols h2 { font: 700 1.7rem/1 var(--titular); letter-spacing: 0; text-transform: none; }
+.footer-tagline { letter-spacing: 0; text-transform: none; font-size: 1rem; }

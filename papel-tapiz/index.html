@@ -27,11 +27,12 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=20261229d">
-  <link rel="stylesheet" href="/tracking.css?v=20261229d">
-  <link rel="stylesheet" href="/v2.css?v=20261229d">
-  <link rel="stylesheet" href="/producto.css?v=20261229d">
+  <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Sofia+Sans+Extra+Condensed:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css?v=20261229e">
+  <link rel="stylesheet" href="/tracking.css?v=20261229e">
+  <link rel="stylesheet" href="/v2.css?v=20261229e">
+  <link rel="stylesheet" href="/producto.css?v=20261229e">
+  <link rel="stylesheet" href="/tema.css?v=20261229e">
 
   <!-- Datos estructurados: el servicio (sin precios ni ofertas), sus preguntas y la ruta de navegación -->
   <script type="application/ld+json">
@@ -96,7 +97,7 @@
   }
   </script>
 </head>
-<body data-wa-interes="Me interesa el papel tapiz con instalación">
+<body class="de-papel" data-wa-interes="Me interesa el papel tapiz con instalación">
 
 <header class="header" id="header">
   <div class="header-inner container">
@@ -139,7 +140,7 @@
           </ol>
         </nav>
         <p class="eyebrow">Papel tapiz</p>
-        <h1>Papel tapiz <em>con instalación</em> en Mérida</h1>
+        <h1>Papel tapiz con instalación en Mérida</h1>
         <p class="hero-sub">Un muro sin chiste se convierte en el punto focal de la sala, la cabecera de la recámara o la cara de tu recepción. Sin obra ni polvo: te asesoramos con muestras, medimos e instalamos en toda Mérida.</p>
         <div class="hero-actions">
           <a href="#" class="btn btn-wa btn-lg btn-wa-lg" data-wa-link>
@@ -180,35 +181,32 @@
 
       <ul class="esp-grid">
         <!-- PENDIENTE: otra foto de papel tapiz en una sala (la de espiga ya está arriba y en las obras) -->
-        <li class="esp-card esp-card--texto reveal">
+        <li class="esp-card reveal">
           <div class="esp-body">
             <h3>Sala</h3>
             <p>El muro detrás del sillón o de la tele, con textura o un diseño que le dé carácter a todo el espacio.</p>
-            <span class="esp-fix">Texturizado · con diseño</span>
+            <span class="esp-fix"><a href="#texturizado">Texturizado y con diseño</a></span>
           </div>
         </li>
-        <!-- PENDIENTE: foto de papel tapiz en una recámara (obra de Kahome) -->
-        <li class="esp-card esp-card--texto reveal">
+        <li class="esp-card reveal">
           <div class="esp-body">
             <h3>Recámara</h3>
             <p>El muro de la cabecera: una textura cálida que hace las veces de respaldo y vuelve el cuarto más acogedor.</p>
-            <span class="esp-fix">Texturizado · liso</span>
+            <span class="esp-fix"><a href="#texturizado">Texturizado</a> <a href="#liso">Liso</a></span>
           </div>
         </li>
-        <!-- PENDIENTE: foto de papel tapiz en una oficina (obra de Kahome) -->
-        <li class="esp-card esp-card--texto reveal">
+        <li class="esp-card reveal">
           <div class="esp-body">
             <h3>Oficina</h3>
             <p>Un acabado sobrio para la sala de juntas o el despacho, que aguante el uso diario.</p>
-            <span class="esp-fix">Liso · fibra de vidrio</span>
+            <span class="esp-fix"><a href="#liso">Liso</a> <a href="#fibra-de-vidrio">Fibra de vidrio</a></span>
           </div>
         </li>
-        <!-- PENDIENTE: foto de papel tapiz en una recepción o local (obra de Kahome) -->
-        <li class="esp-card esp-card--texto reveal">
+        <li class="esp-card reveal">
           <div class="esp-body">
             <h3>Recepción o local</h3>
             <p>El primer muro que ven tus clientes, con la imagen de tu negocio y sin cerrar por obra.</p>
-            <span class="esp-fix">Con diseño · fibra de vidrio</span>
+            <span class="esp-fix"><a href="#texturizado">Con diseño</a> <a href="#fibra-de-vidrio">Fibra de vidrio</a></span>
           </div>
         </li>
       </ul>
@@ -232,21 +230,21 @@
           <p class="tipo-lead">Textura y motivos que se notan</p>
           <p>Espiga, relieves y motivos decorativos para que el muro sea el centro del espacio.</p>
           <p class="tipo-ideal"><strong>Ideal para</strong> Salas, cabeceras de recámara y recepciones</p>
-          <a href="#" class="tipo-wa" data-wa-link data-wa-interes="Me interesa papel tapiz texturizado o con diseño">Cotizar por WhatsApp <span aria-hidden="true">→</span><span class="sr-only"> · Texturizado y con diseño</span></a>
+          <a href="#" class="tipo-wa" data-wa-link data-wa-interes="Me interesa papel tapiz texturizado o con diseño">Cotizar por WhatsApp<span class="sr-only">, Texturizado y con diseño</span></a>
         </article>
         <article class="tipo-card reveal" id="liso">
           <h3>Liso</h3>
           <p class="tipo-lead">Color parejo, acabado limpio</p>
           <p>Un tono uniforme para renovar el muro sin recargarlo. Funciona en oficinas y en espacios donde ya hay mucho que ver.</p>
           <p class="tipo-ideal"><strong>Ideal para</strong> Recámaras y oficinas</p>
-          <a href="#" class="tipo-wa" data-wa-link data-wa-interes="Me interesa papel tapiz liso">Cotizar por WhatsApp <span aria-hidden="true">→</span><span class="sr-only"> · Liso</span></a>
+          <a href="#" class="tipo-wa" data-wa-link data-wa-interes="Me interesa papel tapiz liso">Cotizar por WhatsApp<span class="sr-only">, Liso</span></a>
         </article>
         <article class="tipo-card reveal" id="fibra-de-vidrio">
           <h3>Fibra de vidrio</h3>
           <p class="tipo-lead">El más durable con la humedad</p>
           <p>Mayor durabilidad, ideal para el clima húmedo de Yucatán y para muros que se usan mucho.</p>
           <p class="tipo-ideal"><strong>Ideal para</strong> Oficinas, recepciones y locales</p>
-          <a href="#" class="tipo-wa" data-wa-link data-wa-interes="Me interesa papel tapiz de fibra de vidrio">Cotizar por WhatsApp <span aria-hidden="true">→</span><span class="sr-only"> · Fibra de vidrio</span></a>
+          <a href="#" class="tipo-wa" data-wa-link data-wa-interes="Me interesa papel tapiz de fibra de vidrio">Cotizar por WhatsApp<span class="sr-only">, Fibra de vidrio</span></a>
         </article>
       </div>
       <p class="compare-note reveal">¿No sabes cuál va en tu muro? <a href="#" data-wa-link>Mándanos una foto por WhatsApp</a> y te decimos.</p>
@@ -295,6 +293,7 @@
       <p class="eyebrow reveal">Obras en Mérida</p>
       <h2 class="reveal" id="obrasTitle">Muros que ya transformamos</h2>
 
+    </div>
       <div class="project-grid project-grid--two">
         <!-- CONFIRMAR con Karla: que la foto del papel tapiz en espiga sea obra de Kahome; si no, quitar esta tarjeta -->
         <figure class="project-card project-card--photo reveal">
@@ -310,7 +309,6 @@
         <!-- PENDIENTE: foto de obra de papel tapiz en una oficina o recepción, con la colonia -->
         <!-- PENDIENTE: de 1 a 3 fotos más de obras de papel tapiz (Raúl las va a conseguir) -->
       </div>
-    </div>
   </section>
 
   <!-- ============ PREGUNTAS FRECUENTES ============ -->
@@ -364,9 +362,9 @@
         <a href="/?producto=papel-tapiz#contactForm" class="btn btn-ghost btn-lg">Usar el cotizador paso a paso</a>
       </div>
       <ul class="p-otros reveal" aria-label="Otros productos">
-        <li><a href="/persianas/">Persianas a la medida →</a></li>
-        <li><a href="/cortinas/">Cortinas a la medida →</a></li>
-        <li><a href="/#productos">← Ver todos los productos</a></li>
+        <li><a href="/persianas/">Persianas a la medida</a></li>
+        <li><a href="/cortinas/">Cortinas a la medida</a></li>
+        <li><a href="/#productos">Ver todos los productos</a></li>
       </ul>
     </div>
   </section>
@@ -430,9 +428,9 @@
     <button type="button" id="marketingReject" class="marketing-optout">No usar publicidad</button>
   </div>
 </section>
-<script src="/tracking.js?v=20261229d"></script>
+<script src="/tracking.js?v=20261229e"></script>
 <script src="/origen.js"></script>
-<script src="/producto.js?v=20261229d"></script>
+<script src="/producto.js?v=20261229e"></script>
 </body>
 </html>
 

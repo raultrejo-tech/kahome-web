@@ -27,11 +27,12 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=20261229d">
-  <link rel="stylesheet" href="/tracking.css?v=20261229d">
-  <link rel="stylesheet" href="/v2.css?v=20261229d">
-  <link rel="stylesheet" href="/producto.css?v=20261229d">
+  <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Sofia+Sans+Extra+Condensed:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css?v=20261229e">
+  <link rel="stylesheet" href="/tracking.css?v=20261229e">
+  <link rel="stylesheet" href="/v2.css?v=20261229e">
+  <link rel="stylesheet" href="/producto.css?v=20261229e">
+  <link rel="stylesheet" href="/tema.css?v=20261229e">
 
   <!-- Datos estructurados: el servicio (sin precios ni ofertas), sus preguntas y la ruta de navegación -->
   <script type="application/ld+json">
@@ -98,7 +99,7 @@
   }
   </script>
 </head>
-<body data-wa-interes="Me interesan cortinas a la medida">
+<body class="de-cortinas" data-wa-interes="Me interesan cortinas a la medida">
 
 <header class="header" id="header">
   <div class="header-inner container">
@@ -141,7 +142,7 @@
           </ol>
         </nav>
         <p class="eyebrow">Cortinas tradicionales</p>
-        <h1>Cortinas <em>a la medida</em> en Mérida</h1>
+        <h1>Cortinas a la medida en Mérida</h1>
         <p class="hero-sub">Blackout para dormir a oscuras, sheer para una luz suave y la caída limpia de la onda perfecta. Telas que visten la ventana de piso a techo y frenan el calor del día. Te asesoramos con muestras, medimos e instalamos en toda Mérida.</p>
         <div class="hero-actions">
           <a href="#" class="btn btn-wa btn-lg btn-wa-lg" data-wa-link>
@@ -181,40 +182,39 @@
       <h2 class="reveal" id="espTitle">Una tela para cada cuarto</h2>
       <p class="section-sub reveal">Lo que funciona en la recámara estorba en la sala. Así elegimos la tela y la confección según el espacio.</p>
 
+      <div class="esp-con-foto">
       <ul class="esp-grid">
         <li class="esp-card reveal">
-          <div class="esp-photo"><img src="/assets/cortinas-blackout-sheer-recamara.jpeg" alt="Recámara con cortina blackout y sheer" width="1200" height="1600" loading="lazy" decoding="async"></div>
           <div class="esp-body">
             <h3>Recámara</h3>
             <p>Blackout para dormir aunque amanezca temprano y un sheer al frente para el día. El cuarto guarda mejor el fresco.</p>
-            <span class="esp-fix">Blackout · sheer</span>
+            <span class="esp-fix"><a href="#blackout">Blackout</a> <a href="#sheer">Sheer</a></span>
           </div>
         </li>
         <li class="esp-card reveal">
-          <div class="esp-photo"><img src="/assets/cortinas-sheer-visillo-sala.jpeg" alt="Sala con cortinas sheer que filtran la luz" width="1201" height="1309" loading="lazy" decoding="async"></div>
           <div class="esp-body">
             <h3>Sala</h3>
             <p>Luz suave todo el día y privacidad frente a la calle, sin vivir con la cortina cerrada.</p>
-            <span class="esp-fix">Sheer o visillo · onda perfecta</span>
-          </div>
-        </li>
-        <!-- PENDIENTE: foto de cortinas en una oficina (obra de Kahome) -->
-        <li class="esp-card esp-card--texto reveal">
-          <div class="esp-body">
-            <h3>Oficina</h3>
-            <p>Una cortina sobria en la sala de juntas o el despacho: controla la luz y le quita lo frío al espacio.</p>
-            <span class="esp-fix">Blackout · sheer</span>
+            <span class="esp-fix"><a href="#sheer">Sheer o visillo</a> <a href="#ondulada">Onda perfecta</a></span>
           </div>
         </li>
         <li class="esp-card reveal">
-          <div class="esp-photo"><img src="/assets/cortinas-tradicionales-hero.jpg" alt="Ventanal de piso a techo con sheer y cortina" width="960" height="1280" loading="lazy" decoding="async"></div>
+          <div class="esp-body">
+            <h3>Oficina</h3>
+            <p>Una cortina sobria en la sala de juntas o el despacho: controla la luz y le quita lo frío al espacio.</p>
+            <span class="esp-fix"><a href="#blackout">Blackout</a> <a href="#sheer">Sheer</a></span>
+          </div>
+        </li>
+        <li class="esp-card reveal">
           <div class="esp-body">
             <h3>Ventanal</h3>
             <p>De piso a techo, en doble riel: sheer para el día y cortina para la noche o el sol de la tarde.</p>
-            <span class="esp-fix">Doble: sheer + blackout</span>
+            <span class="esp-fix"><a href="#comparar">Doble: sheer y blackout</a></span>
           </div>
         </li>
       </ul>
+        <img class="esp-foto" src="/assets/cortinas-sheer-visillo-sala.jpeg" alt="Sala con cortinas sheer que filtran la luz" width="1201" height="1309" loading="lazy" decoding="async">
+      </div>
     </div>
   </section>
 
@@ -225,29 +225,31 @@
       <h2 class="reveal" id="tiposTitle">Blackout, sheer o visillo y ondulada</h2>
       <p class="section-sub reveal">Todas se confeccionan a la medida de tu ventana. Cambia la tela, cuánta luz deja pasar y cómo cae.</p>
 
-      <!-- PENDIENTE: una foto por tipo. Va al inicio de cada <article>, y en las tres tarjetas a la vez:
-           <img class="tipo-foto" src="/assets/…" alt="…" width="…" height="…" loading="lazy" decoding="async"> -->
+      <!-- Fotos de sheer y ondulada: recortes de assets/obra-sala-cortina-ondulada.jpg (obra confirmada). CONFIRMAR con Karla la de blackout. -->
       <div class="tipo-grid">
         <article class="tipo-card reveal" id="blackout">
+          <img class="tipo-foto" src="/assets/cortinas-blackout-sheer-recamara.jpeg" alt="Recámara con cortina blackout y sheer" width="1200" height="1600" loading="lazy" decoding="async">
           <h3>Blackout</h3>
           <p class="tipo-lead">Oscuridad total, cuarto más fresco</p>
           <p>Tela opaca que bloquea la luz y el calor. La recámara queda a oscuras desde temprano y el aire acondicionado trabaja menos.</p>
           <p class="tipo-ideal"><strong>Ideal para</strong> Recámaras, cuartos de Airbnb y salas de TV</p>
-          <a href="#" class="tipo-wa" data-wa-link data-wa-interes="Me interesan cortinas blackout">Cotizar por WhatsApp <span aria-hidden="true">→</span><span class="sr-only"> · Blackout</span></a>
+          <a href="#" class="tipo-wa" data-wa-link data-wa-interes="Me interesan cortinas blackout">Cotizar por WhatsApp<span class="sr-only">, Blackout</span></a>
         </article>
         <article class="tipo-card reveal" id="sheer">
+          <img class="tipo-foto" src="/assets/tipo-sheer.jpg" alt="Caída de una cortina sheer con luz de día" width="800" height="600" loading="lazy" decoding="async">
           <h3>Sheer o visillo</h3>
           <p class="tipo-lead">Luz suave y privacidad de día</p>
           <p>Tela ligera y translúcida que quita el golpe directo del sol y deja la luz pareja. De día no se ve hacia adentro; el cuarto se siente abierto.</p>
           <p class="tipo-ideal"><strong>Ideal para</strong> Salas, comedores y estancias</p>
-          <a href="#" class="tipo-wa" data-wa-link data-wa-interes="Me interesan cortinas sheer o visillo">Cotizar por WhatsApp <span aria-hidden="true">→</span><span class="sr-only"> · Sheer o visillo</span></a>
+          <a href="#" class="tipo-wa" data-wa-link data-wa-interes="Me interesan cortinas sheer o visillo">Cotizar por WhatsApp<span class="sr-only">, Sheer o visillo</span></a>
         </article>
         <article class="tipo-card reveal" id="ondulada">
+          <img class="tipo-foto" src="/assets/tipo-ondulada.jpg" alt="Ondas parejas de una cortina de onda perfecta" width="800" height="600" loading="lazy" decoding="async">
           <h3>Ondulada</h3>
           <p class="tipo-lead">Onda perfecta, caída limpia</p>
           <p>Una confección en ondas iguales de arriba abajo, abierta o cerrada. Va con blackout o con sheer y es la más contemporánea de las tres.</p>
           <p class="tipo-ideal"><strong>Ideal para</strong> Salas</p>
-          <a href="#" class="tipo-wa" data-wa-link data-wa-interes="Me interesan cortinas onduladas">Cotizar por WhatsApp <span aria-hidden="true">→</span><span class="sr-only"> · Ondulada</span></a>
+          <a href="#" class="tipo-wa" data-wa-link data-wa-interes="Me interesan cortinas onduladas">Cotizar por WhatsApp<span class="sr-only">, Ondulada</span></a>
         </article>
       </div>
 
@@ -345,6 +347,7 @@
       <p class="eyebrow reveal">Obras en Mérida</p>
       <h2 class="reveal" id="obrasTitle">Cortinas que ya instalamos</h2>
 
+    </div>
       <div class="project-grid">
         <figure class="project-card project-card--photo reveal">
           <img src="/assets/obra-sala-cortina-ondulada.jpg" alt="Sala con cortina de onda perfecta y sheer instalada por Kahome" width="900" height="1125" loading="lazy" decoding="async">
@@ -377,7 +380,6 @@
         </figure>
         <!-- PENDIENTE: de 1 a 3 fotos más de obras de cortinas, con la colonia -->
       </div>
-    </div>
   </section>
 
   <!-- ============ PREGUNTAS FRECUENTES ============ -->
@@ -434,9 +436,9 @@
         <a href="/?producto=cortinas#contactForm" class="btn btn-ghost btn-lg">Usar el cotizador paso a paso</a>
       </div>
       <ul class="p-otros reveal" aria-label="Otros productos">
-        <li><a href="/persianas/">Persianas a la medida →</a></li>
-        <li><a href="/papel-tapiz/">Papel tapiz con instalación →</a></li>
-        <li><a href="/#productos">← Ver todos los productos</a></li>
+        <li><a href="/persianas/">Persianas a la medida</a></li>
+        <li><a href="/papel-tapiz/">Papel tapiz con instalación</a></li>
+        <li><a href="/#productos">Ver todos los productos</a></li>
       </ul>
     </div>
   </section>
@@ -500,9 +502,9 @@
     <button type="button" id="marketingReject" class="marketing-optout">No usar publicidad</button>
   </div>
 </section>
-<script src="/tracking.js?v=20261229d"></script>
+<script src="/tracking.js?v=20261229e"></script>
 <script src="/origen.js"></script>
-<script src="/producto.js?v=20261229d"></script>
+<script src="/producto.js?v=20261229e"></script>
 </body>
 </html>
 

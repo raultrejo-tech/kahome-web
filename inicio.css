@@ -4,22 +4,6 @@
    agrega la ventana interactiva y los productos en grande.
    ============================================================ */
 
-:root {
-  --ink: #17211b;
-  --ink-soft: #47534b;
-  --paper: #f5f7f3;      /* cal */
-  --cream: #e4eae2;
-  --cream-dark: #c5d0c5;
-  --sand: #f0b93a;       /* sol de la tarde */
-  --sand-dark: #2c5a40;  /* hoja */
-  --tela: #5f5148;       /* la persiana de la foto */
-  --titular: "Sofia Sans Extra Condensed", "Jost", sans-serif;
-}
-
-h1, h2 { font-family: var(--titular); font-weight: 700; letter-spacing: 0; line-height: 0.95; }
-.section h2 { font-size: clamp(2.7rem, 6vw, 4.6rem); max-width: 20ch; }
-.eyebrow { display: none; }
-.header, .header.is-solid { background: var(--paper); backdrop-filter: none; box-shadow: none; }
 
 /* ---------- La ventana ---------- */
 
