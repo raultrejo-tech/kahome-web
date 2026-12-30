@@ -32,7 +32,7 @@
   .crumbs { display: none; }
   .p-hero { padding-top: calc(var(--header-h) + 0.6rem); }
 }
-@media (min-width: 768px) { .p-tabs, .prod-cabeza { display: none; } }
+@media (min-width: 768px) { .p-tabs, .prod-cabeza, .prod-abajo { display: none; } }
 
 /* ---------- Barra fija con las secciones de la página ---------- */
 

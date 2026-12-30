@@ -7,16 +7,18 @@
   const WHATSAPP = "5219993929306";
   // frase según de dónde llegó el visitante (origen.js); si no cargó, «Vi su página»
   const frase = (window.KAHOME_ORIGEN && window.KAHOME_ORIGEN.frase) || "Vi su página";
-  // cada página dice qué le interesa en <body data-wa-interes="Me interesan persianas a la medida">
-  const interes = document.body.dataset.waInteres || "Me interesan sus productos";
-  // un botón puede ser más específico con su propio data-wa-interes («Me interesan persianas screen»)
-  const waUrl = (que) =>
-    `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`¡Hola Kahome! ${frase}. ${que} y me gustaría una cotización.`)}`;
+  // cada página dice qué le interesa en <body data-wa-interes="Quiero cotizar persianas a la medida">
+  const interes = document.body.dataset.waInteres || "Quiero cotizar para mi casa";
+  // la foto que se le pide en el mensaje: <body data-wa-foto="mi ventana">
+  const foto = document.body.dataset.waFoto || "mi espacio";
+  // un botón puede ser más específico con su propio data-wa-interes («Quiero cotizar persianas screen»)
+  const waUrl = (que, foto) =>
+    `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`¡Hola Kahome! ${frase}. ${que}; les mando foto de ${foto}.`)}`;
 
   // en el navegador de Facebook/Instagram se abre en la misma pestaña (igual que en la portada)
   const enAppDeMeta = /FBAN|FBAV|FB_IAB|Instagram/i.test(navigator.userAgent);
   document.querySelectorAll("[data-wa-link]").forEach((el) => {
-    el.href = waUrl(el.dataset.waInteres || interes);
+    el.href = waUrl(el.dataset.waInteres || interes, el.dataset.waFoto || foto);
     if (enAppDeMeta) return;
     el.target = "_blank";
     el.rel = "noopener";

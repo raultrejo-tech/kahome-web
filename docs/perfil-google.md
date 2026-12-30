@@ -25,7 +25,7 @@ Kahome Decoración es un showroom de decoración en Montes de Amé, Mérida. Hac
 - **Dirección:** Calle 79 #315 x 40 y 42, Montes de Amé, 97115 Mérida, Yucatán.
 - **Teléfono:** 999 392 9306.
 - **Área de servicio:** solo Mérida.
-- **Horario:** lunes a viernes, 10:00–14:00 y 15:00–18:00 (dos turnos, igual que el sitio desde el 29 nov 2026). Sábado: dejarlo cerrado; «con cita» se menciona en publicaciones y por WhatsApp.
+- **Horario:** lunes a viernes de 10:00 a 18:00 y sábado de 10:00 a 13:00 (horario oficial, Raúl, 29 dic 2026).
 
 ## 5. Servicios (sin precio)
 | Servicio | Descripción |

@@ -8,16 +8,16 @@ const FRASE_ORIGEN = (window.KAHOME_ORIGEN && window.KAHOME_ORIGEN.frase) || "Vi
 
 const CONFIG = {
   whatsapp: "5219993929306",
-  mensajeDefault: `¡Hola Kahome! ${FRASE_ORIGEN} y me gustaría recibir más información sobre sus productos.`,
+  mensajeDefault: `¡Hola Kahome! ${FRASE_ORIGEN}. Quiero cotizar para mi casa; les mando foto del espacio.`,
 };
 
 const waUrl = (texto) =>
   `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(texto)}`;
 
-// mensaje de un botón: con data-wa-interes dice el producto («Me interesan persianas a la medida»)
+// mensaje de un botón: con data-wa-interes dice el producto («Quiero cotizar persianas a la medida»)
 const mensajeDe = (el) =>
   el.dataset.waInteres
-    ? `¡Hola Kahome! ${FRASE_ORIGEN}. ${el.dataset.waInteres} y me gustaría una cotización.`
+    ? `¡Hola Kahome! ${FRASE_ORIGEN}. ${el.dataset.waInteres}; les mando foto de ${el.dataset.waFoto || "mi espacio"}.`
     : CONFIG.mensajeDefault;
 
 /* ---- Links directos a WhatsApp (botón flotante, canal de contacto) ---- */
@@ -64,7 +64,7 @@ document.addEventListener("keydown", (e) => {
 /* ---- «Cotizar esto» (soluciones) y producto con el que llega el visitante ---- */
 const PROBLEMAS = {
   sol: { nombre: "Sol y calor de la tarde", medida: "ventanas" },
-  oscuro: { nombre: "Dormir en oscuridad total", medida: "ventanas" },
+  oscuro: { nombre: "Dormir en oscuridad", medida: "ventanas" },
   privacidad: { nombre: "Privacidad sin perder luz", medida: "ventanas" },
   piso: { nombre: "Piso nuevo o con humedad", medida: "piso" },
   muro: { nombre: "Renovar un muro", medida: "muro" },

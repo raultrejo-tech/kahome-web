@@ -128,3 +128,13 @@ test('form integration occurs after validation and does not include form data', 
   assert.equal((formSource.match(/kahome:whatsapp-form/g) || []).length, 1);
   assert.ok(!source.includes('form.nombre') && !source.includes('form.telefono') && !source.includes('form.mensaje'));
 });
+
+test('opt-out lasts 15 days; Entendido lasts 180', () => {
+  const day = 24 * 60 * 60 * 1000;
+  const at = (accepted, days) => setup({ saved: JSON.stringify({ accepted, savedAt: Date.now() - days * day }) });
+  assert.equal(at(false, 14).scripts.length, 0);
+  assert.equal(at(false, 14).elements.get('marketingConsent').hidden, true);
+  assert.equal(at(false, 16).scripts.length, 1);
+  assert.equal(at(false, 16).elements.get('marketingConsent').hidden, false);
+  assert.equal(at(true, 16).elements.get('marketingConsent').hidden, true);
+});

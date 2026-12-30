@@ -30,12 +30,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Sofia+Sans+Extra+Condensed:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261229v">
-  <link rel="stylesheet" href="tracking.css?v=20261229v">
-  <link rel="stylesheet" href="v2.css?v=20261229v">
-  <link rel="stylesheet" href="tema.css?v=20261229v">
-  <link rel="stylesheet" href="gesto.css?v=20261229v">
-  <link rel="stylesheet" href="inicio.css?v=20261229v">
+  <link rel="stylesheet" href="styles.css?v=20261229w">
+  <link rel="stylesheet" href="tracking.css?v=20261229w">
+  <link rel="stylesheet" href="v2.css?v=20261229w">
+  <link rel="stylesheet" href="tema.css?v=20261229w">
+  <link rel="stylesheet" href="gesto.css?v=20261229w">
+  <link rel="stylesheet" href="inicio.css?v=20261229w">
 
   <!-- Datos estructurados para Google (rich results) -->
   <script type="application/ld+json">
@@ -73,13 +73,13 @@
         "@type": "OpeningHoursSpecification",
         "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
         "opens": "10:00",
-        "closes": "14:00"
+        "closes": "18:00"
       },
       {
         "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-        "opens": "15:00",
-        "closes": "18:00"
+        "dayOfWeek": "Saturday",
+        "opens": "10:00",
+        "closes": "13:00"
       }
     ],
     "priceRange": "$$",
@@ -139,18 +139,6 @@
 
   <!-- ============ INICIO: la ventana (inicio.css, gesto.js) ============ -->
   <section class="luz" id="inicio">
-    <!-- Solo en celular: en pantalla grande los productos ya se ven en el menú -->
-    <div class="container luz-productos">
-      <p class="prod-titulo">Nuestros productos</p>
-      <ul class="hero-prod" aria-label="Productos">
-        <li><a href="/persianas/"><img src="assets/mini/persianas.webp" alt="" width="360" height="225" loading="lazy"><span>Persianas</span></a></li>
-        <li><a href="/cortinas/"><img src="assets/mini/cortinas.webp" alt="" width="360" height="225" loading="lazy"><span>Cortinas</span></a></li>
-        <li><a href="/papel-tapiz/"><img src="assets/mini/papel-tapiz.webp" alt="" width="360" height="225" loading="lazy"><span>Papel tapiz</span></a></li>
-        <li><a href="/piso-spc/"><img src="assets/mini/piso-spc.webp" alt="" width="360" height="225" loading="lazy"><span>Pisos</span></a></li>
-        <li><a href="/muro-tv/"><img src="assets/mini/muro-tv.webp" alt="" width="360" height="225" loading="lazy"><span>Muros de TV</span></a></li>
-        <li><a href="/pasto-y-follaje/"><img src="assets/mini/pasto-y-follaje.webp" alt="" width="360" height="225" loading="lazy"><span>Pasto y follaje</span></a></li>
-      </ul>
-    </div>
     <div class="luz-escena" data-tela="blackout" data-gesto="y" data-min="0.12">
       <div class="luz-lienzo">
         <!-- Recorte de assets/obra-ventanal-jardin-persiana.jpg (obra de Kahome confirmada). La persiana de encima es simulada. -->
@@ -163,7 +151,7 @@
         <div class="luz-cuarto"></div>
         <div class="luz-persiana"><div class="luz-tela"></div></div>
       </div>
-      <p class="luz-frase">El sol de las 4 ya no entra a tu casa <span class="luz-apoyo">Controla la entrada de luz</span></p>
+      <p class="luz-frase">El sol de las 4 ya no entra a tu casa <span class="luz-apoyo">Persianas, cortinas y papel tapiz en Mérida</span></p>
       <div class="luz-tirador" role="slider" tabindex="0" aria-label="Altura de la persiana" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70" data-valor="Persiana {n}% abajo">
         <svg viewBox="0 0 16 20" width="14" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l5-5 5 5M3 13l5 5 5-5"/></svg>
         Súbela o bájala
@@ -173,11 +161,11 @@
     <div class="container luz-pie">
       <div class="luz-telas">
         <div class="luz-telas-botones" role="group" aria-label="Prueba una tela">
-          <button type="button" data-pone-tela="blackout" data-texto="Oscuridad total y más fresco." data-enlace="Ver blackout" data-href="/persianas/#blackout" aria-pressed="true">Blackout</button>
+          <button type="button" data-pone-tela="blackout" data-texto="Bloquea la luz y refresca el cuarto." data-enlace="Ver blackout" data-href="/persianas/#blackout" aria-pressed="true">Blackout</button>
           <button type="button" data-pone-tela="screen" data-texto="Filtra el sol y conserva la vista." data-enlace="Ver screen" data-href="/persianas/#screen" aria-pressed="false">Screen</button>
           <button type="button" data-pone-tela="sheer" data-texto="Muévela y las franjas se cruzan." data-enlace="Ver sheer elegance" data-href="/persianas/#sheer-elegance" aria-pressed="false">Sheer elegance</button>
         </div>
-        <p class="luz-que" aria-live="polite">Oscuridad total y más fresco. <a href="/persianas/#blackout">Ver blackout</a></p>
+        <p class="luz-que" aria-live="polite">Bloquea la luz y refresca el cuarto. <a href="/persianas/#blackout">Ver blackout</a></p>
       </div>
       <div class="luz-titulo">
         <h1>Cortinas, persianas y papel tapiz a la medida en Mérida</h1>
@@ -193,6 +181,18 @@
         </div>
       </div>
     </div>
+    <!-- Solo en celular: en pantalla grande los productos ya se ven en el menú -->
+    <div class="container luz-productos">
+      <p class="prod-titulo">Nuestros productos</p>
+      <ul class="hero-prod" aria-label="Productos">
+        <li><a href="/persianas/"><img src="assets/mini/persianas.webp" alt="" width="360" height="225" loading="lazy"><span>Persianas</span></a></li>
+        <li><a href="/cortinas/"><img src="assets/mini/cortinas.webp" alt="" width="360" height="225" loading="lazy"><span>Cortinas</span></a></li>
+        <li><a href="/papel-tapiz/"><img src="assets/mini/papel-tapiz.webp" alt="" width="360" height="225" loading="lazy"><span>Papel tapiz</span></a></li>
+        <li><a href="/piso-spc/"><img src="assets/mini/piso-spc.webp" alt="" width="360" height="225" loading="lazy"><span>Pisos</span></a></li>
+        <li><a href="/muro-tv/"><img src="assets/mini/muro-tv.webp" alt="" width="360" height="225" loading="lazy"><span>Muros de TV</span></a></li>
+        <li><a href="/pasto-y-follaje/"><img src="assets/mini/pasto-y-follaje.webp" alt="" width="360" height="225" loading="lazy"><span>Pasto y follaje</span></a></li>
+      </ul>
+    </div>
   </section>
 
   <!-- ============ PRODUCTOS ============ -->
@@ -201,13 +201,13 @@
       <div class="lugar-foto"><img src="assets/persianas-enrollables-blackout-oficina.jpeg" alt="Persianas enrollables blackout en una oficina" width="1280" height="960" loading="lazy" decoding="async"></div>
       <div class="lugar-texto">
         <h2><a href="/persianas/">Persianas</a></h2>
-        <p>Para la tele sin reflejos<span class="lugar-largo">, la oficina sin brillos y la recámara a oscuras</span>.</p>
+        <p>Para la tele sin reflejos<span class="lugar-largo">, la oficina sin brillos y la recámara en oscuridad</span>.</p>
         <ul class="lugar-tipos" aria-label="Tipos">
           <li><a href="/persianas/#screen">Screen</a></li>
           <li><a href="/persianas/#blackout">Blackout</a></li>
           <li><a href="/persianas/#sheer-elegance">Sheer elegance</a></li>
         </ul>
-        <a href="#" class="lugar-wa" data-wa-link data-wa-interes="Me interesan persianas a la medida">Cotizar<span class="lugar-largo"> por WhatsApp</span></a>
+        <a href="#" class="lugar-wa" data-wa-link data-wa-interes="Quiero cotizar persianas a la medida" data-wa-foto="mi ventana">Cotizar<span class="lugar-largo"> por WhatsApp</span></a>
       </div>
     </article>
     <article class="lugar-item lugar-item--cortinas">
@@ -220,7 +220,7 @@
           <li><a href="/cortinas/#sheer">Sheer o visillo</a></li>
           <li><a href="/cortinas/#ondulada">Ondulada</a></li>
         </ul>
-        <a href="#" class="lugar-wa" data-wa-link data-wa-interes="Me interesan cortinas a la medida">Cotizar<span class="lugar-largo"> por WhatsApp</span></a>
+        <a href="#" class="lugar-wa" data-wa-link data-wa-interes="Quiero cotizar cortinas a la medida" data-wa-foto="mi ventana">Cotizar<span class="lugar-largo"> por WhatsApp</span></a>
       </div>
     </article>
     <article class="lugar-item lugar-item--papel">
@@ -234,7 +234,7 @@
           <li><a href="/papel-tapiz/#liso">Liso</a></li>
           <li><a href="/papel-tapiz/#fibra-de-vidrio">Fibra de vidrio</a></li>
         </ul>
-        <a href="#" class="lugar-wa" data-wa-link data-wa-interes="Me interesa el papel tapiz con instalación">Cotizar<span class="lugar-largo"> por WhatsApp</span></a>
+        <a href="#" class="lugar-wa" data-wa-link data-wa-interes="Quiero cotizar papel tapiz con instalación" data-wa-foto="mi muro">Cotizar<span class="lugar-largo"> por WhatsApp</span></a>
       </div>
     </article>
     <article class="lugar-item lugar-item--piso">
@@ -248,7 +248,7 @@
           <li><a href="/piso-spc/#claro">Claro</a></li>
           <li><a href="/piso-spc/#gris">Gris</a></li>
         </ul>
-        <a href="#" class="lugar-wa" data-wa-link data-wa-interes="Me interesa el piso SPC con instalación">Cotizar<span class="lugar-largo"> por WhatsApp</span></a>
+        <a href="#" class="lugar-wa" data-wa-link data-wa-interes="Quiero cotizar piso SPC con instalación" data-wa-foto="mi piso">Cotizar<span class="lugar-largo"> por WhatsApp</span></a>
       </div>
     </article>
     <article class="lugar-item lugar-item--piso lugar-item--muro">
@@ -262,7 +262,7 @@
           <li><a href="/muro-tv/#placa">Placa tipo mármol</a></li>
           <li><a href="/muro-tv/#lambrin">Lambrín</a></li>
         </ul>
-        <a href="#" class="lugar-wa" data-wa-link data-wa-interes="Me interesa un muro de TV con instalación">Cotizar<span class="lugar-largo"> por WhatsApp</span></a>
+        <a href="#" class="lugar-wa" data-wa-link data-wa-interes="Quiero cotizar un muro de TV con instalación" data-wa-foto="mi muro">Cotizar<span class="lugar-largo"> por WhatsApp</span></a>
       </div>
     </article>
     <article class="lugar-item lugar-item--piso lugar-item--patio">
@@ -276,7 +276,7 @@
           <li><a href="/pasto-y-follaje/#pasto">Pasto artificial</a></li>
           <li><a href="/pasto-y-follaje/#follaje">Follaje artificial</a></li>
         </ul>
-        <a href="#" class="lugar-wa" data-wa-link data-wa-interes="Me interesa pasto o follaje artificial con instalación">Cotizar<span class="lugar-largo"> por WhatsApp</span></a>
+        <a href="#" class="lugar-wa" data-wa-link data-wa-interes="Quiero cotizar pasto o follaje artificial con instalación" data-wa-foto="mi espacio">Cotizar<span class="lugar-largo"> por WhatsApp</span></a>
       </div>
     </article>
   </section>
@@ -364,9 +364,9 @@
           </div>
         </li>
         <li class="sol-card reveal">
-          <div class="sol-photo"><img src="assets/cortinas-blackout-sheer-recamara.jpeg" alt="Recámara con cortina blackout y sheer" width="1200" height="1600" loading="lazy" decoding="async"></div>
+          <div class="sol-photo"><img src="assets/cortinas-blackout-sheer-recamara.jpeg" alt="Cuarto con cortina blackout y sheer" width="1200" height="1600" loading="lazy" decoding="async"></div>
           <div class="sol-body">
-            <h3>Dormir en oscuridad total</h3>
+            <h3>Dormir en oscuridad</h3>
             <p class="sol-pain">Luz desde las 6 de la mañana o huéspedes que se quejan en las reseñas.</p>
             <p class="sol-fix"><a href="/persianas/#blackout">Persiana blackout</a> <a href="/cortinas/#blackout">Cortina blackout</a></p>
             <div class="sol-actions">
@@ -404,7 +404,7 @@
         <!-- REEMPLAZAR: confirmar con Karla la promesa de tiempo de respuesta antes de publicar -->
         <div class="contact-promise reveal">
           <span class="promise-dot" aria-hidden="true"></span>
-          <div><strong>Te contestamos el mismo día hábil</strong><small>Lunes a viernes, de 10:00 a 14:00 y de 15:00 a 18:00 h</small></div>
+          <div><strong>Te contestamos el mismo día hábil</strong><small>Lunes a viernes de 10 a 18 h y sábados de 10 a 13 h</small></div>
         </div>
 
         <ol class="contact-next reveal" aria-label="Qué pasa después de enviar">
@@ -435,9 +435,9 @@
           <p class="q-hint">Puedes elegir varias.</p>
           <div class="q-tiles">
             <label class="q-tile"><input type="checkbox" name="problema" value="sol"><span><b>Sol y calor de la tarde</b><small>Persiana screen UV, blackout térmico</small></span></label>
-            <label class="q-tile"><input type="checkbox" name="problema" value="oscuro"><span><b>Dormir en oscuridad total</b><small>Blackout enrollable o cortina</small></span></label>
+            <label class="q-tile"><input type="checkbox" name="problema" value="oscuro"><span><b>Dormir en oscuridad</b><small>Blackout enrollable o cortina</small></span></label>
             <label class="q-tile"><input type="checkbox" name="problema" value="privacidad"><span><b>Privacidad sin perder luz</b><small>Sheer elegance, screen, visillo</small></span></label>
-            <label class="q-tile"><input type="checkbox" name="problema" value="piso"><span><b>Piso nuevo o con humedad</b><small>Piso SPC 100% impermeable</small></span></label>
+            <label class="q-tile"><input type="checkbox" name="problema" value="piso"><span><b>Piso nuevo o con humedad</b><small>Piso SPC resistente a la humedad</small></span></label>
             <label class="q-tile"><input type="checkbox" name="problema" value="muro"><span><b>Renovar un muro</b><small>Papel tapiz texturizado o liso</small></span></label>
             <label class="q-tile"><input type="checkbox" name="problema" value="tv"><span><b>Muro de TV</b><small>Placa tipo mármol, lambrín o los dos</small></span></label>
             <label class="q-tile"><input type="checkbox" name="problema" value="patio"><span><b>Pasto o follaje</b><small>Artificial, para el piso o el muro</small></span></label>
@@ -566,7 +566,7 @@
           <ul class="location-details">
             <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span><span class="sr-only">Dirección: </span>Calle 79 #315 x 40 y 42, Montes de Amé, 97115 Mérida, Yucatán</span></li>
             <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span><span class="sr-only">Teléfono: </span><a href="tel:+529993929306" class="location-phone">999 392 9306</a></span></li>
-            <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><span class="sr-only">Horario: </span>Lunes a viernes · 10 a 14 h y 15 a 18 h<br>Sábados con cita previa</span></li>
+            <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><span class="sr-only">Horario: </span>Lunes a viernes · 10 a 18 h<br>Sábados · 10 a 13 h</span></li>
           </ul>
           <p class="location-note"><a href="#" data-wa-link><strong>Agenda tu cita por WhatsApp</strong></a> y te atendemos sin prisas, con asesoría dedicada.</p>
           <a href="https://maps.app.goo.gl/dJadkimDuMhJVmNC7" target="_blank" rel="noopener" class="btn btn-ghost">Cómo llegar</a>
@@ -624,7 +624,7 @@
         <h2>Contacto</h2>
         <a href="#" data-wa-link>WhatsApp</a>
         <a href="tel:+529993929306">Llamar · 999 392 9306</a>
-        <p>Lunes a viernes · 10 a 14 h y 15 a 18 h<br>Sábados con cita previa</p>
+        <p>Lunes a viernes · 10 a 18 h<br>Sábados · 10 a 13 h</p>
         <p>Calle 79 #315 x 40 y 42, Montes de Amé</p>
       </div>
       <nav aria-label="Redes sociales y reseñas">
@@ -667,10 +667,10 @@
     <button type="button" id="marketingReject" class="marketing-optout">No usar publicidad</button>
   </div>
 </section>
-<script src="tracking.js?v=20261229v"></script>
+<script src="tracking.js?v=20261229w"></script>
 <script src="origen.js"></script>
-<script src="script2.js?v=20261229v"></script>
-<script src="subir.js?v=20261229v"></script>
-<script src="gesto.js?v=20261229v"></script>
+<script src="script2.js?v=20261229w"></script>
+<script src="subir.js?v=20261229w"></script>
+<script src="gesto.js?v=20261229w"></script>
 </body>
 </html>

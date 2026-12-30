@@ -21,7 +21,7 @@ An app ID is not a web pixel ID.
 
 The banner informs on entry ("Entendido" / "No usar publicidad") and links to
 `aviso-de-privacidad.html`. With no saved choice the pixel loads immediately.
-Choices expire after 180 days (the banner then shows again) and can be changed
+Opting out lasts 15 days and "Entendido" 180; then the pixel loads by default and the banner shows again. Choices can be changed
 from the footer. Opting out stops future events and expires first-party `_fbp`
 and `_fbc` cookies; it does not erase past events or third-party cookies.
 Automatic configuration is disabled before initialization and no advanced

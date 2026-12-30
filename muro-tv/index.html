@@ -32,12 +32,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Sofia+Sans+Extra+Condensed:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=20261229v">
-  <link rel="stylesheet" href="/tracking.css?v=20261229v">
-  <link rel="stylesheet" href="/v2.css?v=20261229v">
-  <link rel="stylesheet" href="/producto.css?v=20261229v">
-  <link rel="stylesheet" href="/tema.css?v=20261229v">
-  <link rel="stylesheet" href="/gesto.css?v=20261229v">
+  <link rel="stylesheet" href="/styles.css?v=20261229w">
+  <link rel="stylesheet" href="/tracking.css?v=20261229w">
+  <link rel="stylesheet" href="/v2.css?v=20261229w">
+  <link rel="stylesheet" href="/producto.css?v=20261229w">
+  <link rel="stylesheet" href="/tema.css?v=20261229w">
+  <link rel="stylesheet" href="/gesto.css?v=20261229w">
 
   <!-- Datos estructurados: el servicio (sin precios ni ofertas), sus preguntas y la ruta de navegación -->
   <script type="application/ld+json">
@@ -89,7 +89,7 @@
       { "@type": "Question", "name": "¿Cuánto tardan en instalarlo?",
         "acceptedAnswer": { "@type": "Answer", "text": "Depende del tamaño del muro, del acabado que elijas y de cómo esté la pared. Al confirmar tu pedido te damos la fecha de instalación por escrito." } },
       { "@type": "Question", "name": "¿Puedo ver una muestra antes de decidir?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Sí. Puedes ver los acabados en nuestro showroom de Montes de Amé, de lunes a viernes o el sábado con cita, o te llevamos muestras a la visita de medición, que es sin costo." } },
+        "acceptedAnswer": { "@type": "Answer", "text": "Sí. Puedes ver los acabados en nuestro showroom de Montes de Amé, de lunes a viernes de 10 a 18 h y sábados de 10 a 13 h, o te llevamos muestras a la visita de medición, que es sin costo." } },
       { "@type": "Question", "name": "¿En qué zonas instalan?",
         "acceptedAnswer": { "@type": "Answer", "text": "Atendemos toda Mérida." } },
       { "@type": "Question", "name": "¿La cotización tiene costo?",
@@ -108,7 +108,7 @@
   }
   </script>
 </head>
-<body class="de-muro" data-wa-interes="Me interesa un muro de TV con instalación">
+<body class="de-muro" data-wa-interes="Quiero cotizar un muro de TV con instalación" data-wa-foto="mi muro">
 
 <header class="header" id="header">
   <div class="header-inner container">
@@ -138,19 +138,6 @@
   <!-- ============ INICIO ============ -->
   <section class="luz p-luz" id="inicio">
     <div class="container p-antes">
-      <!-- Solo en celular: en pantalla grande «Inicio» y los productos ya se ven en el menú -->
-      <div class="prod-cabeza">
-        <p class="prod-titulo">Nuestros productos</p>
-        <a href="/" class="p-inicio"><span aria-hidden="true">←</span> Inicio</a>
-      </div>
-      <nav class="p-tabs" aria-label="Cambiar de producto">
-        <a href="/persianas/"><img src="/assets/mini/persianas.webp" alt="" width="360" height="225" loading="lazy"><span>Persianas</span></a>
-        <a href="/cortinas/"><img src="/assets/mini/cortinas.webp" alt="" width="360" height="225" loading="lazy"><span>Cortinas</span></a>
-        <a href="/papel-tapiz/"><img src="/assets/mini/papel-tapiz.webp" alt="" width="360" height="225" loading="lazy"><span>Papel tapiz</span></a>
-        <a href="/piso-spc/"><img src="/assets/mini/piso-spc.webp" alt="" width="360" height="225" loading="lazy"><span>Pisos</span></a>
-        <a href="/muro-tv/" class="is-page" aria-current="page"><img src="/assets/mini/muro-tv.webp" alt="" width="360" height="225" loading="lazy"><span>Muros de TV</span></a>
-        <a href="/pasto-y-follaje/"><img src="/assets/mini/pasto-y-follaje.webp" alt="" width="360" height="225" loading="lazy"><span>Pasto y follaje</span></a>
-      </nav>
       <nav class="crumbs" aria-label="Ruta">
         <ol>
           <li><a href="/">Inicio</a></li>
@@ -178,7 +165,7 @@
       <div class="luz-telas">
         <div class="luz-telas-botones" role="group" aria-label="Prueba un acabado">
           <button type="button" data-pone-tela="muro-dos" data-texto="Lambrín a los lados y la placa al centro, detrás de la tele." data-enlace="Ver opciones" data-href="#los-dos" aria-pressed="true">Los dos</button>
-          <button type="button" data-pone-tela="muro-placa" data-texto="Clara y elegante, con vetas que llenan el muro." data-enlace="Ver opciones" data-href="#placa" aria-pressed="false">Placa mármol</button>
+          <button type="button" data-pone-tela="muro-placa" data-texto="Clara y elegante, con vetas que llenan el muro." data-enlace="Ver opciones" data-href="#placa" aria-pressed="false">Tipo mármol</button>
           <button type="button" data-pone-tela="muro-lambrin" data-texto="Tiras con relieve que toman la luz de lado." data-enlace="Ver opciones" data-href="#lambrin" aria-pressed="false">Lambrín</button>
         </div>
         <p class="luz-que" aria-live="polite">Lambrín a los lados y la placa al centro, detrás de la tele. <a href="#los-dos">Ver opciones</a></p>
@@ -200,6 +187,21 @@
           <li>Instalación profesional</li>
         </ul>
       </div>
+    </div>
+    <div class="container prod-abajo">
+      <!-- Solo en celular: en pantalla grande «Inicio» y los productos ya se ven en el menú -->
+      <div class="prod-cabeza">
+        <p class="prod-titulo">Nuestros productos</p>
+        <a href="/" class="p-inicio"><span aria-hidden="true">←</span> Inicio</a>
+      </div>
+      <nav class="p-tabs" aria-label="Cambiar de producto">
+        <a href="/persianas/"><img src="/assets/mini/persianas.webp" alt="" width="360" height="225" loading="lazy"><span>Persianas</span></a>
+        <a href="/cortinas/"><img src="/assets/mini/cortinas.webp" alt="" width="360" height="225" loading="lazy"><span>Cortinas</span></a>
+        <a href="/papel-tapiz/"><img src="/assets/mini/papel-tapiz.webp" alt="" width="360" height="225" loading="lazy"><span>Papel tapiz</span></a>
+        <a href="/piso-spc/"><img src="/assets/mini/piso-spc.webp" alt="" width="360" height="225" loading="lazy"><span>Pisos</span></a>
+        <a href="/muro-tv/" class="is-page" aria-current="page"><img src="/assets/mini/muro-tv.webp" alt="" width="360" height="225" loading="lazy"><span>Muros de TV</span></a>
+        <a href="/pasto-y-follaje/"><img src="/assets/mini/pasto-y-follaje.webp" alt="" width="360" height="225" loading="lazy"><span>Pasto y follaje</span></a>
+      </nav>
     </div>
   </section>
 
@@ -223,9 +225,9 @@
           <div class="muestra muestra--muro"><img src="/assets/muro-tv/dos-ficha.webp" alt="Render de una sala con muro de TV: los dos" width="900" height="675" loading="lazy" decoding="async"></div>
           <h3>Los dos</h3>
           <p class="tipo-lead">El contraste que más luce</p>
-          <p>La madera enmarca y la placa resalta la tele. Juntas dan calidez y luz.</p>
+          <p>El lambrín tipo madera enmarca y la placa tipo mármol resalta la tele. Juntos dan calidez y luz.</p>
           <p class="tipo-ideal"><strong>Ideal para</strong> Salas y muros grandes</p>
-          <a href="#" class="tipo-wa" data-wa-link data-wa-interes="Me interesa un muro de TV con placa tipo mármol y lambrín">Cotizar por WhatsApp<span class="sr-only">, los dos</span></a>
+          <a href="#" class="tipo-wa" data-wa-link data-wa-interes="Quiero cotizar un muro de TV con placa tipo mármol y lambrín">Cotizar por WhatsApp<span class="sr-only">, los dos</span></a>
         </article>
         <article class="tipo-card reveal" id="placa">
           <div class="muestra muestra--muro"><img src="/assets/muro-tv/placa-ficha.webp" alt="Render de una sala con muro de TV: placa tipo mármol" width="900" height="675" loading="lazy" decoding="async"></div>
@@ -233,7 +235,7 @@
           <p class="tipo-lead">Claro y elegante</p>
           <p>Placas grandes con vetas suaves. El brillo refleja la luz y abre el espacio.</p>
           <p class="tipo-ideal"><strong>Ideal para</strong> Salas chicas o con poca luz</p>
-          <a href="#" class="tipo-wa" data-wa-link data-wa-interes="Me interesa un muro de TV con placa tipo mármol">Cotizar por WhatsApp<span class="sr-only">, placa tipo mármol</span></a>
+          <a href="#" class="tipo-wa" data-wa-link data-wa-interes="Quiero cotizar un muro de TV con placa tipo mármol">Cotizar por WhatsApp<span class="sr-only">, placa tipo mármol</span></a>
         </article>
         <article class="tipo-card reveal" id="lambrin">
           <div class="muestra muestra--muro"><img src="/assets/muro-tv/lambrin-ficha.webp" alt="Render de una sala con muro de TV: lambrín" width="900" height="675" loading="lazy" decoding="async"></div>
@@ -241,7 +243,7 @@
           <p class="tipo-lead">Cálido y con relieve</p>
           <p>Tiras verticales tipo madera. Hacen ver más alto el muro y cambian con la luz.</p>
           <p class="tipo-ideal"><strong>Ideal para</strong> Recámaras y cuartos de tele</p>
-          <a href="#" class="tipo-wa" data-wa-link data-wa-interes="Me interesa un muro de TV con lambrín">Cotizar por WhatsApp<span class="sr-only">, lambrín</span></a>
+          <a href="#" class="tipo-wa" data-wa-link data-wa-interes="Quiero cotizar un muro de TV con lambrín">Cotizar por WhatsApp<span class="sr-only">, lambrín</span></a>
         </article>
       </div>
       <p class="tipos-nota">Imágenes simuladas. Los modelos disponibles te los mostramos con muestras.</p>
@@ -324,7 +326,7 @@
       <!-- PENDIENTE: confirmar con Karla que haya muestras de placa y lambrín en el showroom -->
       <details class="faq-item reveal">
         <summary>¿Puedo ver una muestra antes de decidir?</summary>
-        <p>Sí. Puedes ver los acabados en nuestro showroom de Montes de Amé, de lunes a viernes o el sábado con cita, o te llevamos muestras a la visita de medición, que es sin costo.</p>
+        <p>Sí. Puedes ver los acabados en nuestro showroom de Montes de Amé, de lunes a viernes de 10 a 18 h y sábados de 10 a 13 h, o te llevamos muestras a la visita de medición, que es sin costo.</p>
       </details>
       <details class="faq-item reveal">
         <summary>¿En qué zonas instalan?</summary>
@@ -375,7 +377,7 @@
         <h2>Contacto</h2>
         <a href="#" data-wa-link>WhatsApp</a>
         <a href="tel:+529993929306">Llamar · 999 392 9306</a>
-        <p>Lunes a viernes · 10 a 14 h y 15 a 18 h<br>Sábados con cita previa</p>
+        <p>Lunes a viernes · 10 a 18 h<br>Sábados · 10 a 13 h</p>
         <p>Calle 79 #315 x 40 y 42, Montes de Amé</p>
       </div>
       <nav aria-label="Redes sociales y reseñas">
@@ -418,11 +420,11 @@
     <button type="button" id="marketingReject" class="marketing-optout">No usar publicidad</button>
   </div>
 </section>
-<script src="/tracking.js?v=20261229v"></script>
+<script src="/tracking.js?v=20261229w"></script>
 <script src="/origen.js"></script>
-<script src="/producto.js?v=20261229v"></script>
-<script src="/subir.js?v=20261229v"></script>
-<script src="/gesto.js?v=20261229v"></script>
+<script src="/producto.js?v=20261229w"></script>
+<script src="/subir.js?v=20261229w"></script>
+<script src="/gesto.js?v=20261229w"></script>
 </body>
 </html>
 

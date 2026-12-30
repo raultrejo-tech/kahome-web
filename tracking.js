@@ -5,7 +5,10 @@
   "use strict";
   const PIXEL_ID = "1837394670614069"; // Kahome Web (portfolio Kahome mx, KahomeMX Ads), creado el 22 nov 2026.
   const CONSENT_KEY = "kahome.marketing-consent.v1";
-  const MAX_AGE = 180 * 24 * 60 * 60 * 1000;
+  const DAY = 24 * 60 * 60 * 1000;
+  // "No usar publicidad" dura 15 días (Raúl, 29 dic 2026); "Entendido", 180.
+  // Al vencer se vuelve a mostrar el aviso. Mantener igual en aviso-de-privacidad.html, punto 6.
+  const maxAge = (accepted) => (accepted ? 180 : 15) * DAY;
   const banner = document.getElementById("marketingConsent");
   const settings = document.getElementById("marketingSettings");
   const acceptButton = document.getElementById("marketingAccept");
@@ -19,7 +22,7 @@
       const saved = JSON.parse(localStorage.getItem(CONSENT_KEY));
       if (saved && typeof saved.accepted === "boolean" &&
           Number.isFinite(saved.savedAt) && saved.savedAt <= Date.now() &&
-          Date.now() - saved.savedAt < MAX_AGE) return saved.accepted;
+          Date.now() - saved.savedAt < maxAge(saved.accepted)) return saved.accepted;
     } catch (_) { /* Storage may be unavailable or contain an old value. */ }
     return null;
   }
