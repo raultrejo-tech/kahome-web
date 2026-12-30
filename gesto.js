@@ -116,13 +116,21 @@
     tirador.setAttribute("aria-valuetext", tirador.dataset.valor.replace("{n}", pct));
   }
 
-  // el patio se queda un momento como está, para que se entienda, y arranca despacio
+  // al abrir la página, el patio se queda un instante como está, para que se entienda, y arranca despacio
   const suave = piezas && escena.dataset.tela.startsWith("patio");
-  const curva = suave ? (k) => (1 - Math.cos(Math.PI * k)) / 2 : (k) => 1 - Math.pow(1 - k, 3);
-  const espera = suave ? 900 : 0;
+  let curva = suave ? (k) => (1 - Math.cos(Math.PI * k)) / 2 : (k) => 1 - Math.pow(1 - k, 3);
+  const espera = suave ? 250 : 0;
   const dura = suave ? 4200 : 3200;
 
-  function mover(hasta, ms, pausa = 0) {
+  // persiana o cortina: dónde quedó (o a dónde va) y la tela que falta poner mientras se abre
+  let destino = final;
+  let telaPendiente = null;
+  function ponerTela() {
+    if (telaPendiente) escena.dataset.tela = telaPendiente;
+    telaPendiente = null;
+  }
+
+  function mover(hasta, ms, pausa = 0, alLlegar = null) {
     cancelAnimationFrame(anim);
     const desde = baja;
     const t0 = performance.now() + pausa;
@@ -130,6 +138,7 @@
       const k = Math.min(1, Math.max(0, (t - t0) / ms));
       poner(desde + (hasta - desde) * curva(k));
       if (k < 1) anim = requestAnimationFrame(paso);
+      else if (alLlegar) alLlegar();
     };
     anim = requestAnimationFrame(paso);
   }
@@ -143,13 +152,16 @@
     const enTirador = tirador.contains(e.target);
     if (e.button !== 0 || (!enTirador && e.pointerType !== "mouse")) return;
     cancelAnimationFrame(anim);
+    ponerTela();
     arrastre = { desde: punto(e), baja };
     escena.setPointerCapture(e.pointerId);
     e.preventDefault();
     tirador.focus({ preventScroll: true });
   });
   escena.addEventListener("pointermove", (e) => {
-    if (arrastre) poner(arrastre.baja + (punto(e) - arrastre.desde) / recorrido());
+    if (!arrastre) return;
+    poner(arrastre.baja + (punto(e) - arrastre.desde) / recorrido());
+    destino = baja;
   });
   ["pointerup", "pointercancel"].forEach((n) => escena.addEventListener(n, () => (arrastre = null)));
 
@@ -158,12 +170,17 @@
     if (v === undefined) return;
     e.preventDefault();
     cancelAnimationFrame(anim);
+    ponerTela();
     poner(v);
+    destino = baja;
   });
 
   botones.forEach((b) =>
     b.addEventListener("click", () => {
-      escena.dataset.tela = b.dataset.poneTela;
+      const otra = (telaPendiente || escena.dataset.tela) !== b.dataset.poneTela;
+      telaPendiente = b.dataset.poneTela;
+      const abreYCierra = otra && !seInstala && conMovimiento;
+      if (!abreYCierra) ponerTela();
       if (piezas) armar();
       botones.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
       const a = document.createElement("a");
@@ -172,14 +189,25 @@
       que.replaceChildren(`${b.dataset.texto} `, a);
       // papel o piso: se quita el anterior, se ve lo viejo y se instala el nuevo
       if (seInstala && conMovimiento) {
+        if (suave) curva = (k) => Math.sin((Math.PI / 2) * k); // al elegir, el patio responde de inmediato
         poner(0);
-        mover(final, piezas ? dura : 1900, espera);
+        mover(final, piezas ? dura : 1900);
+      }
+      // persiana o cortina: se abre rápido con la tela anterior y se cierra con la nueva, hasta donde estaba
+      if (abreYCierra) {
+        const vuelve = destino < 0.4 ? final : destino; // si estaba casi abierta, se cierra para que se vea la tela
+        mover(Math.max(MIN, horizontal ? 0.25 : 0.3), 320, 0, () => {
+          ponerTela();
+          destino = vuelve;
+          mover(vuelve, 900);
+        });
       }
     })
   );
 
   escena.classList.add("lista");
   final = baja;
+  destino = final;
   poner(final);
   // una sola entrada: la tela se cierra (o el papel se cuelga) al abrir la página
   if (!location.hash && conMovimiento) {

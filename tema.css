@@ -290,3 +290,41 @@ section.obras { padding-bottom: 0; }
 .obra p { margin-top: 0.4rem; color: var(--ink-soft); }
 .obra-producto, .obra-wa { display: inline-flex; align-items: center; min-height: 44px; color: var(--sand-dark); font-weight: 600; text-underline-offset: 4px; }
 .obra-producto:focus-visible, .obra-wa:focus-visible { outline: 3px solid var(--sand-dark); outline-offset: 2px; }
+
+/* ---------- Efecto al pasar el cursor o tocar un producto ----------
+   La foto se acerca, aparece una flecha y el nombre se subraya en mostaza.
+   Tarjetas grandes de la portada (.lugar-item) y miniaturas de cada producto (.p-tabs). */
+.lugar-item img, .p-tabs img { transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), clip-path 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.lugar-item h2 a, .p-tabs span {
+  background: linear-gradient(var(--subraya, var(--sand)), var(--subraya, var(--sand))) 0 100% / 0 3px no-repeat;
+  transition: background-size 0.4s ease;
+}
+.lugar-item--cortinas { --subraya: var(--ink); } /* sobre fondo mostaza */
+.p-tabs a { position: relative; }
+.p-tabs span { justify-self: start; }
+.lugar-foto::after, .p-tabs a:not(.is-page)::after {
+  content: ""; position: absolute; top: 0.9rem; right: 0.9rem;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--sand) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2317211b' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / 52% no-repeat;
+  opacity: 0; transform: translateX(-14px); pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.p-tabs a:not(.is-page)::after { top: 0.4rem; right: 0.4rem; width: 28px; height: 28px; }
+@media (hover: hover) {
+  .lugar-item:hover img { transform: scale(1.08); }
+  .lugar-item--papel:hover img { transform: scale(1.27); }
+  .p-tabs a:not(.is-page):hover img { transform: scale(1.1); clip-path: inset(4.55%); } /* se acerca sin salirse de su lugar */
+  .lugar-item:hover h2 a, .p-tabs a:not(.is-page):hover span { background-size: 100% 3px; }
+  .lugar-item:hover .lugar-foto::after, .p-tabs a:not(.is-page):hover::after { opacity: 1; transform: none; }
+}
+/* con teclado y al tocar en el teléfono (ahí no hay cursor) */
+.lugar-item:has(h2 a:focus-visible) .lugar-foto::after, .p-tabs a:not(.is-page):focus-visible::after,
+.lugar-item:active .lugar-foto::after, .p-tabs a:not(.is-page):active::after { opacity: 1; transform: none; }
+.lugar-item:active h2 a, .p-tabs a:not(.is-page):active span { background-size: 100% 3px; }
+.lugar-item:active img { transform: scale(1.05); }
+.lugar-item--papel:active img { transform: scale(1.23); }
+@media (prefers-reduced-motion: reduce) {
+  .lugar-item img, .p-tabs img, .lugar-item h2 a, .p-tabs span, .lugar-foto::after, .p-tabs a::after { transition: none !important; }
+  .lugar-item:not(.lugar-item--papel) img, .p-tabs a img { transform: none !important; clip-path: none !important; }
+  .lugar-item--papel img { transform: scale(1.18) !important; }
+}

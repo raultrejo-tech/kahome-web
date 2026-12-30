@@ -23,3 +23,6 @@
   revisar();
   window.addEventListener("scroll", revisar, { passive: true });
 })();
+
+// iPhone solo muestra el efecto al tocar (:active) si la página escucha toques
+document.addEventListener("touchstart", () => {}, { passive: true });
